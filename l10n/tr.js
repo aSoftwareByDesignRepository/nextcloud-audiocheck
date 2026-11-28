@@ -197,7 +197,7 @@ OC.L10N.register(
 	"Continue listening and shelves" : "Dinlemeye devam ve raflar",
 	"Continue where you left off" : "Kaldığınız yerden devam edin",
 	"Continue where you left off ({count})" : "Kaldığınız yerden devam edin ({count})",
-	"Continue where you left off on each track" : "Her parçada kaldığınız yerden devam edin",
+	"Continue where you left off on each track" : "Her parçada kaldığınız yerden devam et",
 	"Continue where you left off — each file resumes at your saved position." : "Kaldığınız yerden devam edin — her dosya kaydedilen konumunuzdan sürdürülür.",
 	"Controls" : "Denetimler",
 	"Copy all settings and personal library data between a test and a production instance — one encrypted file, dry-run before anything is written." : "Bir test ve bir üretim ortamı arasında tüm ayarları ve kişisel kitaplık verilerini kopyalayın — tek şifreli dosya, yazmadan önce deneme çalıştırması.",
