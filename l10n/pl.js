@@ -159,7 +159,7 @@ OC.L10N.register(
 	"Chapter {n}" : "Rozdział {n}",
 	"Chapter: {title}" : "Rozdział: {title}",
 	"Chapters" : "Rozdziały",
-	"Check Partner" : "Przejdź do partnera",
+	"Check Partner" : "Check Partner",
 	"Choose a folder" : "Wybierz folder",
 	"Choose a folder from your files to index audio. Use Add folder above to get started." : "Wybierz folder z plików do indeksu audio. Użyj Add folder powyżej, aby rozpocząć.",
 	"Choose a passphrase of at least 12 characters." : "Wybierz frazę o długości co najmniej 12 znaków.",
