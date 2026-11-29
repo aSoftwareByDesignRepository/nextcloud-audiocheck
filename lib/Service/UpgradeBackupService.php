@@ -411,10 +411,16 @@ class UpgradeBackupService
 	private function deleteSnapshotFolderIfExists(string $snapshotId): void
 	{
 		try {
-			$this->getSnapshotFolder($snapshotId)->delete();
+			$folder = $this->getSnapshotFolder($snapshotId);
+		} catch (\Throwable) {
+			return;
+		}
+		try {
+			$folder->delete();
 		} catch (\Throwable $e) {
-			// non-fatal: snapshot already gone or locked — removal is best-effort.
-			$this->logger->debug('Snapshot folder delete skipped for ' . $snapshotId . ': ' . $e->getMessage());
+			// best-effort: called from rollback paths — a leaked partial
+			// snapshot folder is preferable to masking the original failure.
+			$this->logger->warning('Failed to delete leftover upgrade backup snapshot folder.', ['exception' => $e]);
 		}
 	}
 
@@ -617,11 +623,11 @@ class UpgradeBackupService
 
 		$destPath = $this->getAppDataPath($folderName);
 		try {
-			$this->rootFolder->get($destPath)->delete();
-		} catch (NotFoundException $e) {
-			// non-fatal: destination absent — nothing to replace before restore.
-			$this->logger->debug('Restore destination absent for ' . $folderName . ': ' . $e->getMessage());
+			$existing = $this->rootFolder->get($destPath);
+		} catch (NotFoundException) {
+			$existing = null;
 		}
+		$existing?->delete();
 
 		try {
 			$source = $snapshotFolder->get($folderName);
