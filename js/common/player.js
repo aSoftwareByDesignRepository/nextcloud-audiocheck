@@ -207,7 +207,7 @@
 	// Durable, cross-device queue persistence. sessionStorage above stays as the
 	// instant same-tab cache; the server is the source of truth that survives a
 	// browser restart, a new tab, cleared storage, or another device.
-	const QUEUE_ENDPOINT = '/apps/audiocheck/api/queue';
+	const QUEUE_ENDPOINT = '/apps/audiocheck/api/queue'; // urlgate:ok feeds AudioCheckApi (OC.generateUrl in common/api.js)
 	let serverPersistTimer = null;
 	let lastServerSig = '';
 	let queuePlaybackPolicy = AudioCheckQueuePlaybackMode.DEFAULT_PLAYBACK_POLICY;
@@ -1202,9 +1202,7 @@
 			return;
 		}
 		const url = (window.AudioCheckGlobalPlayer && window.AudioCheckGlobalPlayer.nowPlayingUrl)
-			|| (typeof OC !== 'undefined' && OC.generateUrl
-				? OC.generateUrl('/apps/audiocheck/now-playing')
-				: '/apps/audiocheck/now-playing');
+			|| OC.generateUrl('/apps/audiocheck/now-playing');
 		window.location.href = url;
 	}
 
