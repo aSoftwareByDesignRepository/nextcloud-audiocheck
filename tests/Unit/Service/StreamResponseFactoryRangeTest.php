@@ -114,4 +114,27 @@ final class StreamResponseFactoryRangeTest extends TestCase
 		$response = $factory->createFromFile($file, 'bytes=2000-', null, '"stale-etag"');
 		$this->assertSame(\OCP\AppFramework\Http::STATUS_OK, $response->getStatus());
 	}
+
+	public function testCallbackNeverSetsHttpResponseCodeAfterHeadersSent(): void
+	{
+		// Regression (live log 2026-12-10, 155x on /api/stream/252):
+		// App::main() sends the status header from the Response constructor
+		// before callback() runs, so setHttpResponseCode() in the callback
+		// always triggered "Calling http_response_code() after header(...)
+		// has no effect". The status must come from the constructor only.
+		[$factory, $file] = $this->makeFactoryAndFile();
+
+		$response = $factory->createFromFile($file, null, null, null);
+		$output = $this->createMock(\OCP\AppFramework\Http\IOutput::class);
+		$output->expects($this->never())->method('setHttpResponseCode');
+
+		ob_start();
+		try {
+			$response->callback($output);
+		} finally {
+			ob_end_clean();
+		}
+
+		$this->assertSame(\OCP\AppFramework\Http::STATUS_OK, $response->getStatus());
+	}
 }

@@ -602,6 +602,7 @@ Melhoramos este app com o uso real. Relatórios de bugs, atritos e ideias ajudam
 			<step>OCA\AudioCheck\Repair\UninstallDropTables</step>
 		</uninstall>
 		<pre-migration>
+			<step>OCA\AudioCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\AudioCheck\Repair\BackupBeforeUpdate</step>
 		</pre-migration>
 </repair-steps>

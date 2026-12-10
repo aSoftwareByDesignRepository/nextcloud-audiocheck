@@ -48,6 +48,7 @@ use OCP\Group\Events\GroupDeletedEvent;
 use OCP\L10N\IFactory;
 use OCP\User\Events\UserDeletedEvent;
 use OCP\Util;
+use OCA\AudioCheck\Repair\VerifyDeployedTree;
 
 class Application extends App implements IBootstrap
 {
@@ -60,6 +61,9 @@ class Application extends App implements IBootstrap
 
 	public function register(IRegistrationContext $context): void
 	{
+		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
+			return new VerifyDeployedTree();
+		});
 		$context->registerService(AccessControlService::class, function ($c): AccessControlService {
 			return new AccessControlService(
 				$c->query(\OCP\IConfig::class),
@@ -303,6 +307,7 @@ class Application extends App implements IBootstrap
 				$c->query(\OCP\Security\Bruteforce\IThrottler::class),
 				$c->query(\OCP\IGroupManager::class),
 				$c->query(\OCP\IUserSession::class),
+				$c->query(IFactory::class),
 			);
 		});
 	}

@@ -61,12 +61,14 @@ class RangeStreamResponse extends Response implements ICallbackResponse
 
 	public function callback(IOutput $output): void
 	{
+		// Do NOT call $output->setHttpResponseCode() here: App::main() sends
+		// the status header (from the Response constructor) BEFORE invoking
+		// callback(), so http_response_code() at this point only emits
+		// "Calling http_response_code() after header(...) has no effect"
+		// on every stream request. The constructor status already took effect.
 		if (!is_resource($this->stream)) {
-			$output->setHttpResponseCode(Http::STATUS_NOT_FOUND);
 			return;
 		}
-
-		$output->setHttpResponseCode($this->statusCode);
 
 		if ($this->range !== null) {
 			$this->seekTo($this->range['start']);
@@ -129,7 +131,9 @@ class NotModifiedStreamResponse extends Response implements ICallbackResponse
 
 	public function callback(IOutput $output): void
 	{
-		$output->setHttpResponseCode(Http::STATUS_NOT_MODIFIED);
+		// No-op: 304 responses are empty, and App::main() never invokes the
+		// callback for them. Status already sent from the constructor;
+		// calling setHttpResponseCode() after header() would only warn.
 	}
 }
 
