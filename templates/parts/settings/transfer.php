@@ -98,8 +98,17 @@ $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastRec
 			</p>
 		</fieldset>
 		<div class="ac-form-row">
-			<label for="ac-transfer-file"><?php p($l->t('Transfer file')); ?></label>
-			<input type="file" id="ac-transfer-file" name="file" accept=".nctransfer,application/json" class="ac-file-input">
+			<label id="ac-transfer-file-label" for="ac-transfer-file"><?php p($l->t('Transfer file')); ?></label>
+			<div class="ac-transfer-dropzone" id="ac-transfer-dropzone"
+				role="button" tabindex="0"
+				aria-labelledby="ac-transfer-file-label"
+				aria-describedby="ac-transfer-file-name">
+				<?php /* IconCatalog 'upload' is not synced into every consumer — inline the same Lucide stroke. */ ?>
+				<svg class="ac-transfer-dropzone__icon" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+				<span class="ac-transfer-dropzone__title"><?php p($l->t('Click to choose a transfer file')); ?></span>
+				<span class="ac-transfer-dropzone__subtitle" id="ac-transfer-file-name" role="status" aria-live="polite"><?php p($l->t('or drag and drop the .nctransfer file here')); ?></span>
+			</div>
+			<input type="file" id="ac-transfer-file" name="file" accept=".nctransfer,application/json" class="ac-visually-hidden" tabindex="-1">
 		</div>
 		<div class="ac-form-row">
 			<label for="ac-transfer-import-passphrase"><?php p($l->t('File passphrase')); ?></label>
