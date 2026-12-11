@@ -267,7 +267,9 @@ class Application extends App implements IBootstrap
 				$c->query(\Psr\Log\LoggerInterface::class),
 			);
 		});
-		$context->registerService(\OCA\AudioCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\AudioCheck\ConfigTransfer\TransferPendingStore($c->query(IRootFolder::class), $c->query(\OCP\IConfig::class), 'audiocheck'));
+		$context->registerService(\OCA\AudioCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\AudioCheck\ConfigTransfer\TransferPendingStore($c->query(IRootFolder::class), $c->query(\OCP\IConfig::class), 'audiocheck',
+			$c->query(\Psr\Log\LoggerInterface::class),
+		));
 		$context->registerService(\OCA\AudioCheck\ConfigTransfer\TransferReceiptStore::class, fn ($c) => new \OCA\AudioCheck\ConfigTransfer\TransferReceiptStore($c->query(\OCP\IConfig::class), 'audiocheck'));
 		$context->registerService(\OCA\AudioCheck\ConfigTransfer\TransferService::class, function ($c): \OCA\AudioCheck\ConfigTransfer\TransferService {
 			return new \OCA\AudioCheck\ConfigTransfer\TransferService(
