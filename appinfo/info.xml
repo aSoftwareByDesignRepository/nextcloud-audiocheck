@@ -19,7 +19,7 @@
 	<summary lang="pt">Ouçam música e audiolivros dos vossos ficheiros no Nextcloud com retomada, filas, capítulos e playlists.</summary>
 	<summary lang="ru">Слушайте музыку и аудиокниги из ваших файлов Nextcloud с продолжением прослушивания, очередями, переходами по главам и плейлистами.</summary>
 	<summary lang="tr">Dinleyin müziğinizi ve sesli kitaplarınızı Nextcloud Files alanınızdan; kaldığınız yerden devam etme, kuyruklar, bölüm atlamaları ve çalma listeleriyle birlikte kullanın.</summary>
-	<summary lang="zh-hans">播放您 Nextcloud Files 中的有声书与音乐：续播、队列、章节、播放列表</summary>
+	<summary lang="zh-hans">收听您 Nextcloud Files 中的音乐和有声书，并可续播、排队播放、跳转章节和创建播放列表</summary>
 	<summary lang="zh-hant">播放您 Nextcloud Files 中的有聲書與音樂：續播、佇列、章節、播放清單</summary>
 	<description><![CDATA[
 # Listen to your music and audiobooks from your Nextcloud Files
@@ -609,47 +609,47 @@ Melhoramos esta aplicação com a utilização real. Relatórios de erros, arest
 - MySQL 或 PostgreSQL
 	]]></description>
 	<description lang="zh-hans"><![CDATA[
-# AudioCheck: Nextcloud 里的您的音频库
+# 收听您 Nextcloud Files 中的音乐和有声书
 
-您的音频文件已经在 Files 里。AudioCheck 索引您选择的文件夹，并在实时权限检查下进行流式播放。
+将音频文件保存在 Files 中，在 AudioCheck 中选择要索引的文件夹，并通过实时权限检查流式播放这些文件。
 
-本应用以 AGPL-3.0-or-later **免费**提供。发布包中此网页应用没有席位许可证。
+免费使用 AudioCheck — 无许可证费（AGPL-3.0-or-later），随附包中的此网页应用无需许可席位。
 
-## 您得到什么
+## 您获得的功能
 
-- 音乐与有声书各自的库根；合集、专辑和文件夹浏览
-- 多文件有声书合成一个队列；续播位置按账户存在您的服务器上
-- 持久的播放队列；打开时可选续播；主页和仪表板小部件上的"继续收听"
-- 播放列表；与 Files 星标同步的收藏
-- M4B 章节跳转（以及带标记的章节元数据）；0.5×–4.0× 倍速
-- Files 操作：在 AudioCheck 中播放 / 将文件夹作为专辑播放
-- 按艺术家、作者、流派、系列、文件夹、标签和收藏浏览
-- 可选的访问限制（Nextcloud 管理员始终保有访问）
-- 界面语言：德语（Sie 敬称）、英语、法语、西班牙语、丹麦语、荷兰语、意大利语、波兰语、瑞典语、挪威语（书面）和巴西葡萄牙语（所有界面字符串都在 `l10n` 中）
-- 面向 WCAG 2.1 AA 的无障碍基础（非第三方认证）
+- **分别整理音乐和有声书库根**：浏览合集、专辑和文件夹
+- **将多文件有声书按一个队列播放**：按账户在您的服务器上保存续播位置
+- **保留持久的播放队列**：打开时可选择续播，并在主页和仪表板小部件上使用“继续收听”
+- **创建播放列表并同步收藏**：将 Favorites 与 Files 星标同步
+- **跳转 M4B 章节并设置播放速度**：支持带标记的章节元数据，并可将播放速度设置为 0.5× 至 4.0×
+- **通过 Files 操作直接播放**：使用“在 AudioCheck 中播放”或“将文件夹作为专辑播放”
+- **按多维条件浏览内容**：按艺术家、作者、流派、系列、文件夹、标签和收藏浏览
+- **可选地限制访问权限**：Nextcloud 管理员始终保留访问权限
+- **选择您的界面语言**：德语（Sie 敬称）、英语、法语、西班牙语、丹麦语、荷兰语、意大利语、波兰语、瑞典语、挪威语 Bokmål 和巴西葡萄牙语（所有随附界面字符串均位于 `l10n` 中）
+- **使用面向 WCAG 2.1 AA 目标构建的无障碍基础**：此应用不作第三方认证声明
 
 ## 格式
 
-**服务器端索引并流式传输：** MP3、MP4/M4A/M4B（包括标记为 video/mp4 的播客）、OGG、Opus、FLAC、WAV、AAC 及其他常见 `audio/*` 类型。
+**在服务器上建立索引并流式传输的格式：** MP3、MP4/M4A/M4B（包括标记为 video/mp4 的播客）、OGG、Opus、FLAC、WAV、AAC 以及其他常见 `audio/*` 类型。
 
-**浏览器播放**取决于浏览器：MP3、M4A、M4B、AAC、OGG、Opus 和 WAV 通常可用；FLAC 及部分格式可能需要换浏览器。
+**浏览器播放**取决于浏览器：MP3、M4A、M4B、AAC、OGG、Opus 和 WAV 通常可播放；FLAC 和某些其他格式可能需要更换浏览器。
 
 ## 快速开始
 
-1. 打开**库**，添加音乐和有声书文件夹，然后**立即扫描**（或 `occ audiocheck:scan`）。
-2. 在**设置**中，如需该行为请开启**从上次位置继续**。
-3. 打开**音乐**或**有声书**，按播放。
+1. 打开**库**，添加音乐和有声书文件夹，然后单击**立即扫描**（或使用 `occ audiocheck:scan`）。
+2. 在**设置**中，如需此行为，请启用**从上次停止处继续**。
+3. 打开**音乐**或**有声书**，然后按播放。
 
 ## 诚实的边界
 
-- 播放字节经过带实时权限检查的单一文件访问闸门；被撤销的分享会停止播放。本应用播放时不发出任何出站 HTTP 请求。
-- 从 AudioCheck 完整浏览器导航离开后，浏览器可能需要一次点击才能继续音频。
-- 扫描深度有限制（32 层文件夹）。播放列表播放/随机有文档化曲数上限（2000）。
-- 声明的数据库：仅 MySQL 和 PostgreSQL。
+- 播放数据通过单一文件访问闸门传输，并进行实时权限检查；分享被撤销后播放即停止。本应用播放时不发出任何出站 HTTP 请求。
+- 离开 AudioCheck 并完整进行浏览器导航后，浏览器可能要求您单击一次才能恢复音频播放。
+- 扫描深度上限为 32 层文件夹。播放列表播放/随机播放的曲目上限已在文档中明确，为 2000 首。
+- 声明支持的数据库：仅 MySQL 和 PostgreSQL。
 
 ## 欢迎反馈
 
-我们用真实使用来改进这个应用。错误报告、粗糙之处和想法都有帮助。请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues）或致信 info@software-by-design.de。您的反馈直接决定我们接下来做什么。
+我们通过真实使用改进此应用。错误报告、未完善之处和想法都有帮助。请在 GitHub 提交 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues），或致信 info@software-by-design.de。您的反馈直接影响我们接下来建设的功能。
 
 ## 环境要求
 
