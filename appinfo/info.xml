@@ -11,7 +11,7 @@
 	<summary lang="fr">Écoutez de la musique et des livres audio depuis vos fichiers Nextcloud Files avec reprise, files d’attente, sauts de chapitres et listes de lecture</summary>
 	<summary lang="es">Escuche música y audiolibros desde sus archivos de Nextcloud con reanudación, colas, saltos de capítulo y listas de reproducción.</summary>
 	<summary lang="da">Lydbøger og musik fra dine Nextcloud-filer: genoptag, køer, kapitler, playlister</summary>
-	<summary lang="nl">Luisterboeken en muziek uit uw Nextcloud-bestanden: hervatten, wachtrijen, hoofdstukken, playlists</summary>
+	<summary lang="nl">Luister naar muziek en luisterboeken uit uw bestanden in Nextcloud Files, met hervatten, wachtrijen, sprongen tussen hoofdstukken en playlists</summary>
 	<summary lang="it">Audiolibri e musica dai file Nextcloud: ripresa, code, capitoli, playlist</summary>
 	<summary lang="pl">Audiobooki i muzyka z plików Nextcloud: wznawianie, kolejki, rozdziały, playlisty</summary>
 	<summary lang="sv">Ljudböcker och musik från dina Nextcloud-filer: återuppta, köer, kapitel, spellistor</summary>
@@ -266,47 +266,47 @@ Vi forbedrer denne app med brug i praksis. Fejlrapporter, friktioner og idéer h
 - MySQL eller PostgreSQL
 	]]></description>
 	<description lang="nl"><![CDATA[
-# AudioCheck: uw audiobibliotheek in Nextcloud
+# Luister naar uw muziek en luisterboeken vanuit uw Nextcloud Files
 
-Uw audiobestanden staan al in Files. AudioCheck indexeert de door u gekozen mappen en streamt ze met live-permissiecontroles.
+Bewaar uw audiobestanden in Files, kies in AudioCheck welke mappen u wilt indexeren en stream ze met live controles van de machtigingen.
 
-De app is **gratis** onder AGPL-3.0-or-later. Er is in het meegeleverde pakket geen sitelicentie voor deze webapp.
+Gebruik AudioCheck gratis — geen licentiekosten (AGPL-3.0-or-later) en geen licentie per seat voor deze webapp in het meegeleverde pakket.
 
 ## Wat u krijgt
 
-- Aparte roots voor muziek en audioboeken; verzamelingen, albums en mapnavigatie
-- Audioboeken met meerdere bestanden als één wachtrij; hervatten wordt per account op uw server opgeslagen
-- Duurzame afspeelwachtrij; optioneel hervatten bij openen; luister verder op Home en in de widget van het dashboard
-- Playlists; favorieten gesynchroniseerd met de sterren van Files
-- Sprongen in hoofdstukken op M4B (en gelabelde hoofdstukmetadata); afspeelsnelheid 0,5×–4,0×
-- Acties in Files: Afspelen in AudioCheck / Map afspelen als album
-- Bladeren op artiesten, auteurs, genres, series, mappen, tags en favorieten
-- Optionele toegangsbeperking (Nextcloud-beheerders behouden altijd toegang)
-- Talen van de interface: Duits (Sie-Form), Engels, Frans, Spaans, Deens, Nederlands, Italiaans, Pools, Zweeds, Noors Bokmål en Braziliaans Portugees (elke meegeleverde UI-string staat in `l10n`)
-- Toegankelijkheidsfundamenten gericht op WCAG 2.1 AA (geen certificering door derden)
+- **Scheid de bibliotheekmappen voor muziek en luisterboeken**; blader door collecties, albums en mappen
+- **Speel luisterboeken met meerdere bestanden af als één wachtrij**; sla het hervatpunt per account op uw server op
+- **Bewaar een duurzame afspeelwachtrij**; hervat bij het openen als u dat wilt; gebruik Verder luisteren op Home en in de widget op het dashboard
+- **Maak playlists aan**; synchroniseer Favorieten met de sterren in Files
+- **Spring tussen hoofdstukken** in M4B (en in getagde hoofdstukmetadata); stel de afspeelsnelheid in van 0,5× tot 4,0×
+- **Gebruik Files-acties**: Afspelen in AudioCheck / Map afspelen als album
+- **Blader op artiesten, auteurs, genres, series, mappen, tags en favorieten**
+- **Beperk de toegang optioneel** (Nextcloud-beheerders behouden altijd toegang)
+- **Kies uw taal voor de interface**: Duits (Sie-vorm), Engels, Frans, Spaans, Deens, Nederlands, Italiaans, Pools, Zweeds, Noors Bokmål en Braziliaans Portugees (alle meegeleverde UI-strings staan in `l10n`)
+- **Bouw voort op een toegankelijkheidsbasis** gericht op WCAG 2.1 AA (geen certificering door derden)
 
 ## Formaten
 
-**Geïndexeerd en gestreamd op de server:** MP3, MP4/M4A/M4B (incl. podcasts gelabeld als video/mp4), OGG, Opus, FLAC, WAV, AAC en andere gangbare `audio/*`-types.
+**Geïndexeerd en gestreamd op de server:** MP3, MP4/M4A/M4B (inclusief podcasts getag als video/mp4), OGG, Opus, FLAC, WAV, AAC en andere gangbare typen `audio/*`.
 
-**Afspeeloptie in de browser** hangt af van de browser: MP3, M4A, M4B, AAC, OGG, Opus en WAV werken meestal; FLAC en sommige andere formaten hebben mogelijk een andere browser nodig.
+**Het afspelen in de browser** hangt af van de browser: MP3, M4A, M4B, AAC, OGG, Opus en WAV werken meestal; voor FLAC en sommige andere formaten hebt u mogelijk een andere browser nodig.
 
-## Starten
+## Aan de slag
 
-1. Open **Bibliotheek**, voeg muziek- en audioboekmappen toe en kies daarna **Scan nu** (of `occ audiocheck:scan`).
-2. Activeer in **Instellingen** **Hervat waar u gebleven was** als u dat gedrag wilt.
-3. Open **Muziek** of **Audioboeken** en druk op **Afspelen**.
+1. Open **Bibliotheek**, voeg mappen voor muziek en luisterboeken toe en kies daarna **Scan nu** (of `occ audiocheck:scan`).
+2. Schakel in **Instellingen** de optie **Hervat waar u gebleven was** in als u dat gedrag wilt.
+3. Open **Muziek** of **Luisterboeken** en druk op **Afspelen**.
 
 ## Eerlijke grenzen
 
-- Afspelen bytes gaan via één enkele bestands-toegangspoort met live permissiecontroles; ingetrokken shares stoppen het afspelen. De app doet geen uitgaande HTTP-calls voor afspelen.
-- Na volledige browsenavigatie weg van AudioCheck kunnen browsers een klik vereisen om audio te hervatten.
-- De scan-diepte is beperkt (32 mapniveaus). Afspelen/shuffle van playlists heeft een gedocumenteerde tracklimiet (2000).
+- De afspeelbytes lopen via één toegangspoort voor bestanden, met live controles van de machtigingen; ingetrokken shares stoppen het afspelen. De app doet voor het afspelen geen uitgaande HTTP-aanroepen.
+- Na een volledige browsernavigatie weg van AudioCheck kan het zijn dat browsers een klik vereisen om de audio te hervatten.
+- De scandiepte is beperkt tot 32 mapniveaus. Het afspelen en willekeurig afspelen van playlists heeft een gedocumenteerde limiet van 2000 nummers.
 - Gedeclareerde databases: alleen MySQL en PostgreSQL.
 
 ## Feedback welkom
 
-We verbeteren deze app met gebruik in de praktijk. Bugmeldingen, struikelblokken en ideeën helpen. Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues) of mail naar info@software-by-design.de. Uw feedback bepaalt mede wat we als volgende bouwen.
+Wij verbeteren deze app op basis van gebruik in de praktijk. Meldingen van fouten, onhandigheden en ideeën helpen ons vooruit. Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues) of schrijf naar info@software-by-design.de. Uw feedback bepaalt direct wat wij als volgende bouwen.
 
 ## Vereisten
 
