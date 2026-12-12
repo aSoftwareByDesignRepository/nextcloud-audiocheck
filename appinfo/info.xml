@@ -16,7 +16,7 @@
 	<summary lang="pl">Proszę słuchać muzyki i audiobooków z plików Państwa Nextcloud dzięki wznawianiu odtwarzania, kolejkom, przeskakiwaniu między rozdziałami oraz playlistom.</summary>
 	<summary lang="sv">Ljudböcker och musik från dina Nextcloud-filer: återuppta, köer, kapitel, spellistor</summary>
 	<summary lang="nb">Lydbøker og musikk fra Nextcloud-filene: gjenoppta, køer, kapitler, spillelister</summary>
-	<summary lang="pt">Audiolivros e música dos seus ficheiros Nextcloud: retomar, filas, capítulos, playlists</summary>
+	<summary lang="pt">Ouçam música e audiolivros dos vossos ficheiros no Nextcloud com retomada, filas, capítulos e playlists.</summary>
 	<summary lang="ru">Аудиокниги и музыка из ваших Nextcloud Files: продолжение, очереди, главы, плейлисты</summary>
 	<summary lang="tr">Nextcloud Files'ınızdan sesli kitap ve müzik çalın: kaldığı yerden devam, kuyruklar, bölümler, çalma listeleri</summary>
 	<summary lang="zh-hans">播放您 Nextcloud Files 中的有声书与音乐：续播、队列、章节、播放列表</summary>
@@ -511,47 +511,47 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 - MySQL eller PostgreSQL
 	]]></description>
 	<description lang="pt"><![CDATA[
-# AudioCheck, a sua biblioteca de áudio no Nextcloud
+# Ouçam a vossa música e os vossos audiolivros a partir dos ficheiros do vosso Nextcloud
 
-Os seus ficheiros de áudio já estão em Ficheiros. O AudioCheck indexa as pastas que escolher e transmite-as com verificação de permissões em tempo real.
+Mantenham os ficheiros de áudio no Files, escolham as pastas a indexar no AudioCheck e transmitam-os com verificações de permissões em tempo real.
 
-A aplicação é **gratuita** sob AGPL-3.0-or-later. Não há licença por posto para esta aplicação web no pacote fornecido.
+Utilizem o AudioCheck gratuitamente — sem taxa de licença (AGPL-3.0-or-later) e sem licença por lugar para esta aplicação web no pacote fornecido.
 
-## O que obtém
+## O que obtêm
 
-- Raízes separadas para música e audiolivros; coleções, álbuns e navegação por pastas
-- Audiolivros multi-ficheiro como uma única fila; retomada guardada no servidor por conta
-- Fila de reprodução duradoura; retomada opcional ao abrir; Continuar a ouvir no Início e no widget do painel
-- Playlists; favoritos sincronizados com as estrelas de Ficheiros
-- Saltos de capítulo em M4B (e metadados de capítulos etiquetados); velocidade 0,5×–4,0×
-- Ações em Ficheiros: Reproduzir no AudioCheck / Reproduzir pasta como álbum
-- Navegar por artistas, autores, géneros, séries, pastas, etiquetas e favoritos
-- Restrição de acesso opcional (os administradores Nextcloud mantêm sempre o acesso)
-- Idiomas da interface: alemão (forma Sie), inglês, francês, espanhol, dinamarquês, neerlandês, italiano, polaco, sueco, norueguês bokmål e português brasileiro (cada cadeia de UI enviada vive em `l10n`)
-- Fundamentos de acessibilidade com objetivo WCAG 2.1 AA (não é uma certificação de terceiros)
+- **Organizem raízes separadas para a biblioteca de música e de audiolivros**; naveguem por coleções, álbuns e pastas
+- **Reproduzam audiolivros com vários ficheiros como uma única fila**; guardem a retomada por conta no vosso servidor
+- **Mantenham uma fila de reprodução duradoura**; retomem ao abrir, se assim o escolherem; utilizem Continuar a ouvir no Início e no widget do painel
+- **Criem playlists**; sincronizem os Favoritos com as estrelas do Files
+- **Saltem entre capítulos em M4B** (e em metadados de capítulos etiquetados); definam a velocidade de reprodução de 0,5× a 4,0×
+- **Utilizem ações do Files**: Reproduzir no AudioCheck / Reproduzir pasta como álbum
+- **Naveguem por artistas, autores, géneros, séries, pastas, etiquetas e favoritos**
+- **Restrijam o acesso opcionalmente** (os administradores do Nextcloud mantêm sempre o acesso)
+- **Escolham o idioma da interface**: alemão (forma Sie), inglês, francês, espanhol, dinamarquês, neerlandês, italiano, polaco, sueco, norueguês Bokmål e português brasileiro (todas as strings da interface incluídas vivem em `l10n`)
+- **Beneficiem de fundamentos de acessibilidade orientados para WCAG 2.1 AA** (não uma certificação de terceiros)
 
 ## Formatos
 
 **Indexado e transmitido no servidor:** MP3, MP4/M4A/M4B (incluindo podcasts etiquetados como video/mp4), OGG, Opus, FLAC, WAV, AAC e outros tipos comuns `audio/*`.
 
-**Reprodução no navegador** depende do navegador: MP3, M4A, M4B, AAC, OGG, Opus e WAV costumam funcionar; FLAC e alguns outros podem precisar de outro navegador.
+**A reprodução no navegador** depende do navegador: MP3, M4A, M4B, AAC, OGG, Opus e WAV funcionam normalmente; FLAC e alguns outros podem exigir um navegador diferente.
 
-## Começar
+## Comecem aqui
 
-1. Abra **Biblioteca**, adicione pastas de música e audiolivros e depois **Analisar agora** (ou `occ audiocheck:scan`).
-2. Em **Definições**, ative **Retomar onde parou** se quiser esse comportamento.
-3. Abra **Música** ou **Audiolivros** e prima Reproduzir.
+1. Abram **Biblioteca**, adicionem pastas de música e de audiolivros e depois **Analisar agora** (ou `occ audiocheck:scan`).
+2. Em **Definições**, ativem **Retomar onde parou** se quiserem esse comportamento.
+3. Abram **Música** ou **Audiolivros** e primam Reproduzir.
 
-## Limites claros
+## Limites honestos
 
-- Os bytes de reprodução passam por um único portão de acesso a ficheiros com verificação de permissões em tempo real; partilhas revogadas param a reprodução. A aplicação não faz chamadas HTTP de saída para reprodução.
-- Após navegação completa para fora do AudioCheck, os navegadores podem exigir um clique para retomar o áudio.
-- A profundidade de análise é limitada (32 níveis de pastas). A reprodução/mistura de playlists tem um limite documentado de faixas (2000).
+- Os bytes de reprodução passam por um único ponto de acesso a ficheiros com verificações de permissões em tempo real; partilhas revogadas interrompem a reprodução. A aplicação não efetua chamadas HTTP de saída para a reprodução.
+- Depois de uma navegação completa do navegador para fora do AudioCheck, os navegadores podem exigir um clique para retomar o áudio.
+- A profundidade de análise é limitada (32 níveis de pastas). A reprodução / mistura de playlists tem um limite documentado de faixas (2000).
 - Bases de dados declaradas: apenas MySQL e PostgreSQL.
 
-## Feedback bem-vindo
+## O vosso feedback é bem-vindo
 
-Melhoramos este app com o uso real. Relatórios de bugs, atritos e ideias ajudam. Abra um GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues) ou escreva para info@software-by-design.de. O seu feedback molda diretamente o que construímos a seguir.
+Melhoramos esta aplicação com a utilização real. Relatórios de erros, arestas e ideias ajudam. Abram um GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues) ou escrevam para info@software-by-design.de. O vosso feedback determina diretamente o que construímos a seguir.
 
 ## Requisitos
 
