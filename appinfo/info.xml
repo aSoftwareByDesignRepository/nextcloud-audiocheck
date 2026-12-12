@@ -15,7 +15,7 @@
 	<summary lang="it">Ascolti musica e audiolibri dai Suoi file Nextcloud Files con ripresa, code, salti di capitolo e playlist.</summary>
 	<summary lang="pl">Proszę słuchać muzyki i audiobooków z plików Państwa Nextcloud dzięki wznawianiu odtwarzania, kolejkom, przeskakiwaniu między rozdziałami oraz playlistom.</summary>
 	<summary lang="sv">Lyssna på musik och ljudböcker från era filer i Nextcloud med återupptagning, köer, kapitelhopp och spellistor.</summary>
-	<summary lang="nb">Lydbøker og musikk fra Nextcloud-filene: gjenoppta, køer, kapitler, spillelister</summary>
+	<summary lang="nb">Lytt til musikk og lydbøker fra deres Nextcloud Files med gjenopptakelse, køer, kapittelhopp og spillelister</summary>
 	<summary lang="pt">Ouçam música e audiolivros dos vossos ficheiros no Nextcloud com retomada, filas, capítulos e playlists.</summary>
 	<summary lang="ru">Аудиокниги и музыка из ваших Nextcloud Files: продолжение, очереди, главы, плейлисты</summary>
 	<summary lang="tr">Nextcloud Files'ınızdan sesli kitap ve müzik çalın: kaldığı yerden devam, kuyruklar, bölümler, çalma listeleri</summary>
@@ -462,47 +462,47 @@ Vi förbättrar den här appen med verklig användning. Felrapporter, ojämnhete
 - MySQL eller PostgreSQL
 	]]></description>
 	<description lang="nb"><![CDATA[
-# AudioCheck: ditt lydbibliotek i Nextcloud
+# Lytt til deres musikk og lydbøker fra deres Nextcloud Files
 
-Lydfilene dine ligger allerede i Files. AudioCheck indekserer mappene du velger og streamer dem med live sjekk av tillatelser.
+Oppbevar lydfilene deres i Files, velg mappene som skal indekseres i AudioCheck, og strømm dem med løpende kontroller av tillatelser.
 
-Appen er **gratis** under AGPL-3.0-or-later. Det finnes ingen seat-lisens for denne webappen i pakken som leveres.
+Bruk AudioCheck gratis — ingen lisensavgift (AGPL-3.0-or-later) og ingen setelisens for denne nettappen i den leverte pakken.
 
-## Det du får
+## Dette får dere
 
-- Separate røtter for musikk og lydbøker; samlinger, album og mappevisning
-- Lydbøker i flere filer som én kø; gjenopptakelse lagres på serveren din per konto
-- Robust avspillingskø; valgfri gjenopptakelse ved åpning; fortsett å lytte på Hjem og i widgeten for dashbord
-- Spillelister; favoritter synkronisert med stjernene i Files
-- Kapittelhopp på M4B (og merket kapittelmetadata); avspillingshastighet 0,5×–4,0×
-- Handlinger i Files: spill i AudioCheck / spill mappe som album
+- Organiser separate biblioteksrøtter for musikk og lydbøker; bla i samlinger, album og mapper
+- Spill lydbøker i flere filer som én kø; lagre gjenopptakelsesposisjonen per konto på serveren deres
+- Behold en varig avspillingskø; gjenoppta ved åpning dersom dere velger det; bruk Fortsett å lytte på Hjem og i dashbordwidgeten
+- Opprett spillelister; synkroniser favoritter med stjernene i Files
+- Hopp mellom kapitler i M4B (og i merket kapittelmetadata); still avspillingshastigheten fra 0,5× til 4,0×
+- Files-handlinger: Spill i AudioCheck / Spill mappen som album
 - Bla etter artister, forfattere, sjangre, serier, mapper, tagger og favoritter
-- Valgfri tilgangsbegrensning (Nextcloud-administratorer beholder alltid tilgang)
-- UI-språk: tysk (Sie-Form), engelsk, fransk, spansk, dansk, nederlandsk, italiensk, polsk, svensk, norsk bokmål og brasiliansk portugisisk (hver levert UI-streng ligger i `l10n`)
-- Grunnlag for tilgjengelighet rettet mot WCAG 2.1 AA (ikke en tredjepartsertifisering)
+- Begrens tilgangen valgfritt (Nextcloud-administratorer beholder alltid tilgangen)
+- Velg UI-språket deres: tysk (Sie-form), engelsk, fransk, spansk, dansk, nederlandsk, italiensk, polsk, svensk, norsk bokmål og brasiliansk portugisisk (hver levert UI-streng ligger i `l10n`)
+- Grunnlag for tilgjengelighet rettet mot WCAG 2.1 AA (ingen tredjepartssertifisering)
 
 ## Formater
 
-**Indeksert og streamet på serveren:** MP3, MP4/M4A/M4B (inkludert podkaster merket som video/mp4), OGG, Opus, FLAC, WAV, AAC og andre vanlige `audio/*`-typer.
+**Indeksert og strømt på serveren:** MP3, MP4/M4A/M4B (inkludert podkaster merket som video/mp4), OGG, Opus, FLAC, WAV, AAC og andre vanlige `audio/*`-typer.
 
-**Avspilling i nettleseren** avhenger av nettleseren: MP3, M4A, M4B, AAC, OGG, Opus og WAV fungerer vanligvis; FLAC og noen andre formater kan trenge en annen nettleser.
+**Avspilling i nettleseren** avhenger av nettleseren: MP3, M4A, M4B, AAC, OGG, Opus og WAV fungerer vanligvis; FLAC og enkelte andre formater kan kreve en annen nettleser.
 
 ## Kom i gang
 
 1. Åpne **Bibliotek**, legg til mapper for musikk og lydbøker, og velg deretter **Skann nå** (eller `occ audiocheck:scan`).
-2. I **Innstillinger**, aktiver **Gjenoppta der avspillingen stoppet** hvis du ønsker den oppførselen.
-3. Åpne **Musikk** eller **Lydbøker** og trykk **Spill**.
+2. Aktiver **Gjenoppta der dere sluttet å lytte** i **Innstillinger** dersom dere ønsker den oppførselen.
+3. Åpne **Musikk** eller **Lydbøker** og trykk Spill.
 
-## Ærlige begrensninger
+## Ærlige grenser
 
-- Avspillingsbytes går gjennom én enkelt filtilgangsport med live sjekk av tillatelser; tilbakekalte delinger stopper avspilling. Appen gjør ingen utgående HTTP-kall for avspilling.
+- Avspillingsdata går gjennom én enkelt filtilgangsport med løpende kontroller av tillatelser; tilbakekalte delinger stopper avspillingen. Appen gjør ingen utgående HTTP-kall for avspilling.
 - Etter full nettlesernavigering bort fra AudioCheck kan nettlesere kreve et klikk for å gjenoppta lyden.
-- Skannedybden er begrenset (32 mappenivåer). Avspilling/«shuffle» av spillelister har en dokumentert sporgrense (2000).
+- Skannedybden er begrenset (32 mappenivåer). Avspilling og stokking av spillelister har en dokumentert sporgrense (2000).
 - Deklarerte databaser: kun MySQL og PostgreSQL.
 
-## Feedback er velkommen
+## Tilbakemeldinger er velkomne
 
-Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer hjelper. Åpne en GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues) eller skriv til info@software-by-design.de. Tilbakemeldingen deres former direkte det vi bygger videre.
+Vi forbedrer denne appen gjennom bruk i praksis. Feilrapporter, grove kanter og idéer hjelper. Åpne et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues) eller skriv til info@software-by-design.de. Tilbakemeldingene deres former direkte det vi bygger videre.
 
 ## Krav
 
