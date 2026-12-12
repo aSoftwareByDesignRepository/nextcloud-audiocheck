@@ -9,7 +9,7 @@
 	<summary>Listen to music and audiobooks from your Nextcloud Files with resume, queues, chapter jumps and playlists</summary>
 	<summary lang="de">Spielen Sie Hörbücher und Musik aus Ihren Nextcloud-Dateien ab – mit Fortsetzung, Warteschlange, Kapiteln und Playlists</summary>
 	<summary lang="fr">Écoutez de la musique et des livres audio depuis vos fichiers Nextcloud Files avec reprise, files d’attente, sauts de chapitres et listes de lecture</summary>
-	<summary lang="es">Audiolibros y música desde sus archivos Nextcloud: reanudación, colas, capítulos, listas</summary>
+	<summary lang="es">Escuche música y audiolibros desde sus archivos de Nextcloud con reanudación, colas, saltos de capítulo y listas de reproducción.</summary>
 	<summary lang="da">Lydbøger og musik fra dine Nextcloud-filer: genoptag, køer, kapitler, playlister</summary>
 	<summary lang="nl">Luisterboeken en muziek uit uw Nextcloud-bestanden: hervatten, wachtrijen, hoofdstukken, playlists</summary>
 	<summary lang="it">Audiolibri e musica dai file Nextcloud: ripresa, code, capitoli, playlist</summary>
@@ -168,47 +168,47 @@ Nous améliorons cette application grâce à l’usage réel. Les rapports de bu
 - MySQL ou PostgreSQL
 	]]></description>
 	<description lang="es"><![CDATA[
-# AudioCheck: su biblioteca de audio dentro de Nextcloud
+# Escuche su música y sus audiolibros desde sus archivos de Nextcloud
 
-Sus archivos de audio ya están en Files. AudioCheck indexa las carpetas que elija y hace streaming con comprobaciones de permisos en tiempo real.
+Conserve sus archivos de audio en Files, elija las carpetas que AudioCheck debe indexar y escúchelos en streaming con comprobaciones de permisos en tiempo real.
 
-La aplicación es **gratuita** con AGPL-3.0-or-later. En el paquete entregado no hay licencia por asiento para esta aplicación web.
+Utilice AudioCheck sin coste — sin canon de licencia (AGPL-3.0-or-later) y sin licencia por puesto para esta aplicación web en el paquete entregado.
 
-## Lo que obtiene
+## Qué obtiene
 
-- Raíces separadas para música y audiolibros; colecciones, álbumes y navegación por carpetas
-- Audiolibros de varios archivos como una sola cola; la reanudación se guarda en su servidor por cuenta
-- Cola de reproducción duradera; reanudación opcional al abrir; continúe escuchando en Inicio y en el widget del panel
-- Listas de reproducción; favoritos sincronizados con las estrellas de Files
-- Saltos de capítulo en M4B (y metadatos de capítulos etiquetados); velocidad de reproducción 0,5×–4,0×
-- Acciones en Files: reproducir en AudioCheck / reproducir la carpeta como álbum
-- Navegar por artistas, autores, géneros, series, carpetas, etiquetas y favoritos
-- Restricción de acceso opcional (los administradores de Nextcloud conservan siempre el acceso)
-- Idiomas de la interfaz: alemán (Sie-Form), inglés, francés, español, danés, neerlandés, italiano, polaco, sueco, noruego bokmål y portugués brasileño (cada cadena de UI enviada está en `l10n`)
+- Organice raíces separadas para música y audiolibros; explore colecciones, álbumes y carpetas
+- Reproduzca audiolibros de varios archivos como una sola cola; guarde la reanudación por cuenta en su servidor
+- Conserve una cola de reproducción duradera; reanude al abrir si lo elige; utilice Continuar escuchando en Inicio y en el widget del panel
+- Cree listas de reproducción; sincronice Favoritos con las estrellas de Files
+- Salte entre capítulos en M4B (y metadatos de capítulos etiquetados); ajuste la velocidad de reproducción de 0,5× a 4,0×
+- Acciones en Files: Reproducir en AudioCheck / Reproducir carpeta como álbum
+- Explore por artistas, autores, géneros, series, carpetas, etiquetas y favoritos
+- Restrinja el acceso opcionalmente (las administraciones de Nextcloud conservan siempre el acceso)
+- Elija el idioma de su interfaz: alemán (Sie-Form), inglés, francés, español, danés, neerlandés, italiano, polaco, sueco, noruego bokmål y portugués brasileño (cada cadena de interfaz entregada está en `l10n`)
 - Fundamentos de accesibilidad orientados a WCAG 2.1 AA (no es una certificación de terceros)
 
 ## Formatos
 
-**Indexado y en streaming en el servidor:** MP3, MP4/M4A/M4B (incluidos podcasts etiquetados como video/mp4), OGG, Opus, FLAC, WAV, AAC y otros tipos comunes `audio/*`.
+**Indexados y reproducidos en streaming en el servidor:** MP3, MP4/M4A/M4B (incluidos podcasts etiquetados como video/mp4), OGG, Opus, FLAC, WAV, AAC y otros tipos comunes `audio/*`.
 
-**Reproducción en el navegador** depende del navegador: normalmente funcionan MP3, M4A, M4B, AAC, OGG, Opus y WAV; FLAC y algunos otros formatos pueden requerir otro navegador.
+**Reproducción en el navegador:** depende del navegador: normalmente funcionan MP3, M4A, M4B, AAC, OGG, Opus y WAV; FLAC y otros formatos pueden requerir otro navegador.
 
-## Empezar
+## Primeros pasos
 
-1. Abra **Biblioteca**, agregue carpetas de música y audiolibros y luego **Scan ahora** (o `occ audiocheck:scan`).
-2. En **Ajustes**, active **Retire donde se fue** si desea ese comportamiento.
-3. Abra **Música** o **Audiolibros** y pulse **Jugar**.
+1. Abra **Biblioteca**, añada carpetas de música y audiolibros y pulse después **Escanear ahora** (o `occ audiocheck:scan`).
+2. En **Ajustes**, active **Reanudar donde lo dejó** si desea ese comportamiento.
+3. Abra **Música** o **Audiolibros** y pulse Reproducir.
 
 ## Límites claros
 
-- Los bytes de reproducción pasan por una única puerta de acceso a archivos con comprobaciones de permisos en tiempo real; las comparticiones revocadas detienen la reproducción. La aplicación no realiza llamadas HTTP salientes para la reproducción.
-- Tras una navegación completa fuera de AudioCheck, el navegador puede exigir un clic para reanudar el audio.
-- La profundidad de escaneo está limitada (32 niveles de carpetas). La reproducción/mezcla de listas de reproducción tiene un límite de pistas documentado (2000).
+- Los datos de reproducción pasan por una única puerta de acceso a archivos con comprobaciones de permisos en tiempo real; las comparticiones revocadas detienen la reproducción. La aplicación no realiza llamadas HTTP salientes para la reproducción.
+- Tras una navegación completa fuera de AudioCheck, el navegador puede exigirle un clic para reanudar el audio.
+- La profundidad de escaneo está limitada (32 niveles de carpetas). La reproducción y mezcla de listas de reproducción tiene un límite de pistas documentado (2000).
 - Bases de datos declaradas: solo MySQL y PostgreSQL.
 
-## Comentarios bienvenidos
+## Sus comentarios son bienvenidos
 
-Mejoramos esta app con el uso real. Informes de errores, fricciones e ideas ayudan. Abra un GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues) o escriba a info@software-by-design.de. Su feedback da forma directa a lo que construimos después.
+Mejoramos esta aplicación con el uso real. Los informes de errores, las asperezas y las ideas ayudan. Abra un GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues) o escriba a info@software-by-design.de. Sus comentarios determinan directamente lo que construimos a continuación.
 
 ## Requisitos
 
