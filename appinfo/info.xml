@@ -17,6 +17,10 @@
 	<summary lang="sv">Ljudböcker och musik från dina Nextcloud-filer: återuppta, köer, kapitel, spellistor</summary>
 	<summary lang="nb">Lydbøker og musikk fra Nextcloud-filene: gjenoppta, køer, kapitler, spillelister</summary>
 	<summary lang="pt">Audiolivros e música dos seus ficheiros Nextcloud: retomar, filas, capítulos, playlists</summary>
+	<summary lang="ru">Аудиокниги и музыка из ваших Nextcloud Files: продолжение, очереди, главы, плейлисты</summary>
+	<summary lang="tr">Nextcloud Files'ınızdan sesli kitap ve müzik çalın: kaldığı yerden devam, kuyruklar, bölümler, çalma listeleri</summary>
+	<summary lang="zh-hans">播放您 Nextcloud Files 中的有声书与音乐：续播、队列、章节、播放列表</summary>
+	<summary lang="zh-hant">播放您 Nextcloud Files 中的有聲書與音樂：續播、佇列、章節、播放清單</summary>
 	<description><![CDATA[
 # AudioCheck: your audio library inside Nextcloud
 
@@ -555,6 +559,202 @@ Melhoramos este app com o uso real. Relatórios de bugs, atritos e ideias ajudam
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL ou PostgreSQL
+	]]></description>
+	<description lang="zh-hant"><![CDATA[
+# AudioCheck: Nextcloud 裡的您的音訊庫
+
+您的音訊檔案已經在 Files 裡。AudioCheck 索引您選擇的資料夾，並在即時權限檢查下進行串流播放。
+
+本應用以 AGPL-3.0-or-later **免費**提供。發佈包中此網頁應用沒有席位授權。
+
+## 您得到什麼
+
+- 音樂與有聲書各自的庫根；合集、專輯和資料夾瀏覽
+- 多檔案有聲書合成一個佇列；續播位置按帳戶存在您的伺服器上
+- 持久的播放佇列；開啟時可選續播；首頁和儀表板小工具上的「繼續收聽」
+- 播放清單；與 Files 星號同步的收藏
+- M4B 章節跳轉（以及帶標記的章節中繼資料）；0.5×–4.0× 倍速
+- Files 操作：在 AudioCheck 中播放 / 將資料夾作為專輯播放
+- 按藝術家、作者、流派、系列、資料夾、標籤和收藏瀏覽
+- 可選的存取限制（Nextcloud 管理員始終保有存取）
+- 介面語言：德語（Sie 敬稱）、英語、法語、西班牙語、丹麥語、荷蘭語、義大利語、波蘭語、瑞典語、挪威語（書面）和巴西葡萄牙語（所有介面字串都在 `l10n` 中）
+- 面向 WCAG 2.1 AA 的無障礙基礎（非第三方認證）
+
+## 格式
+
+**伺服器端索引並串流：** MP3、MP4/M4A/M4B（包括標記為 video/mp4 的播客）、OGG、Opus、FLAC、WAV、AAC 及其他常見 `audio/*` 類型。
+
+**瀏覽器播放**取決於瀏覽器：MP3、M4A、M4B、AAC、OGG、Opus 和 WAV 通常可用；FLAC 及部分格式可能需要換瀏覽器。
+
+## 快速開始
+
+1. 開啟**庫**，新增音樂和有聲書資料夾，然後**立即掃描**（或 `occ audiocheck:scan`）。
+2. 在**設定**中，如需該行為請開啟**從上次位置繼續**。
+3. 開啟**音樂**或**有聲書**，按播放。
+
+## 誠實的邊界
+
+- 播放位元組經過帶即時權限檢查的單一檔案存取閘門；被撤銷的分享會停止播放。本應用播放時不發出任何出站 HTTP 請求。
+- 從 AudioCheck 完整瀏覽器導航離開後，瀏覽器可能需要一次點擊才能繼續音訊。
+- 掃描深度有限制（32 層資料夾）。播放清單播放/隨機有文件化曲數上限（2000）。
+- 聲明的資料庫：僅 MySQL 和 PostgreSQL。
+
+## 歡迎回饋
+
+我們用真實使用來改進這個應用。錯誤報告、粗糙之處和想法都有幫助。請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues）或致信 info@software-by-design.de。您的回饋直接決定我們接下來做什麼。
+
+## 環境需求
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="zh-hans"><![CDATA[
+# AudioCheck: Nextcloud 里的您的音频库
+
+您的音频文件已经在 Files 里。AudioCheck 索引您选择的文件夹，并在实时权限检查下进行流式播放。
+
+本应用以 AGPL-3.0-or-later **免费**提供。发布包中此网页应用没有席位许可证。
+
+## 您得到什么
+
+- 音乐与有声书各自的库根；合集、专辑和文件夹浏览
+- 多文件有声书合成一个队列；续播位置按账户存在您的服务器上
+- 持久的播放队列；打开时可选续播；主页和仪表板小部件上的"继续收听"
+- 播放列表；与 Files 星标同步的收藏
+- M4B 章节跳转（以及带标记的章节元数据）；0.5×–4.0× 倍速
+- Files 操作：在 AudioCheck 中播放 / 将文件夹作为专辑播放
+- 按艺术家、作者、流派、系列、文件夹、标签和收藏浏览
+- 可选的访问限制（Nextcloud 管理员始终保有访问）
+- 界面语言：德语（Sie 敬称）、英语、法语、西班牙语、丹麦语、荷兰语、意大利语、波兰语、瑞典语、挪威语（书面）和巴西葡萄牙语（所有界面字符串都在 `l10n` 中）
+- 面向 WCAG 2.1 AA 的无障碍基础（非第三方认证）
+
+## 格式
+
+**服务器端索引并流式传输：** MP3、MP4/M4A/M4B（包括标记为 video/mp4 的播客）、OGG、Opus、FLAC、WAV、AAC 及其他常见 `audio/*` 类型。
+
+**浏览器播放**取决于浏览器：MP3、M4A、M4B、AAC、OGG、Opus 和 WAV 通常可用；FLAC 及部分格式可能需要换浏览器。
+
+## 快速开始
+
+1. 打开**库**，添加音乐和有声书文件夹，然后**立即扫描**（或 `occ audiocheck:scan`）。
+2. 在**设置**中，如需该行为请开启**从上次位置继续**。
+3. 打开**音乐**或**有声书**，按播放。
+
+## 诚实的边界
+
+- 播放字节经过带实时权限检查的单一文件访问闸门；被撤销的分享会停止播放。本应用播放时不发出任何出站 HTTP 请求。
+- 从 AudioCheck 完整浏览器导航离开后，浏览器可能需要一次点击才能继续音频。
+- 扫描深度有限制（32 层文件夹）。播放列表播放/随机有文档化曲数上限（2000）。
+- 声明的数据库：仅 MySQL 和 PostgreSQL。
+
+## 欢迎反馈
+
+我们用真实使用来改进这个应用。错误报告、粗糙之处和想法都有帮助。请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues）或致信 info@software-by-design.de。您的反馈直接决定我们接下来做什么。
+
+## 环境要求
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="tr"><![CDATA[
+# AudioCheck: Nextcloud'unuzun içindeki ses kütüphaneniz
+
+Ses dosyalarınız zaten Files'ta yaşıyor. AudioCheck seçtiğiniz klasörleri indeksler ve canlı izin kontrolleriyle akıtır.
+
+Uygulama AGPL-3.0-or-later altında **ücretsizdir**. Gönderilen pakette bu web uygulaması için koltuk lisansı yoktur.
+
+## Ne elde edersiniz
+
+- Müzik ve sesli kitap için ayrı kütüphane kökleri; koleksiyonlar, albümler ve klasör gezintisi
+- Çok dosyalı sesli kitaplar tek kuyruk olarak; devam noktası hesap başına sunucunuzda saklanır
+- Dayanıklı oynatma kuyruğu; açılışta isteğe bağlı devam; Ana sayfa ve pano widget'ında Dinlemeye devam et
+- Çalma listeleri; Files yıldızlarıyla senkron Favoriler
+- M4B'de bölüm atlamaları (ve etiketli bölüm metaverisi); 0,5×–4,0× oynatma hızı
+- Files eylemleri: AudioCheck'te çal / Klasörü albüm olarak çal
+- Sanatçı, yazar, tür, seri, klasör, etiket ve favorilere göre gezinti
+- İsteğe bağlı erişim kısıtlaması (Nextcloud yöneticileri her zaman erişimi korur)
+- Arayüz dilleri: Almanca (Sie-Form), İngilizce, Fransızca, İspanyolca, Danca, Felemenkçe, İtalyanca, Lehçe, İsveççe, Norveççe Bokmål ve Brezilya Portekizcesi (gönderilen tüm arayüz dizgileri `l10n` içinde yaşar)
+- WCAG 2.1 AA hedefli erişilebilirlik temelleri (üçüncü taraf sertifikasyon değil)
+
+## Biçimler
+
+**Sunucuda indekslenir ve akıtılır:** MP3, MP4/M4A/M4B (video/mp4 etiketli podcast'ler dahil), OGG, Opus, FLAC, WAV, AAC ve diğer yaygın `audio/*` türleri.
+
+**Tarayıcı oynatması** tarayıcıya bağlıdır: MP3, M4A, M4B, AAC, OGG, Opus ve WAV genelde çalışır; FLAC ve bazıları farklı bir tarayıcı gerektirebilir.
+
+## Başlarken
+
+1. **Kütüphane**'yi açın, müzik ve sesli kitap klasörleri ekleyin, sonra **Şimdi tara** (veya `occ audiocheck:scan`).
+2. **Ayarlar**'da bu davranışı istiyorsanız **Kaldığın yerden devam et**'i açın.
+3. **Müzik** veya **Sesli kitaplar**'ı açın ve Oynat'a basın.
+
+## Dürüst sınırlar
+
+- Oynatma baytları canlı izin kontrollü tek bir dosya erişim kapısından geçer; geri alınan paylaşımlar oynatmayı durdurur. Uygulama oynatma için giden HTTP çağrısı yapmaz.
+- AudioCheck'ten tam tarayıcı gezintisiyle ayrıldıktan sonra tarayıcılar sesi sürdürmek için bir tık isteyebilir.
+- Tarama derinliği sınırlıdır (32 klasör seviyesi). Çalma listesi oynatma/karıştırmada belgelenmiş bir parça tavanı (2000) vardır.
+- Bildirilen veritabanları: yalnızca MySQL ve PostgreSQL.
+
+## Geri bildirim bekliyoruz
+
+Bu uygulamayı gerçek kullanımla iyileştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. GitHub'da sorun açın (https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz bundan sonra ne inşa edeceğimizi doğrudan şekillendirir.
+
+## Gereksinimler
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL veya PostgreSQL
+	]]></description>
+	<description lang="ru"><![CDATA[
+# AudioCheck: ваша аудиобиблиотека внутри Nextcloud
+
+Ваши аудиофайлы уже живут в Files. AudioCheck индексирует выбранные вами папки и стримит их с живой проверкой прав.
+
+Приложение **бесплатное** по AGPL-3.0-or-later. Для этого веб-приложения в поставляемом пакете нет платной лицензии на места.
+
+## Что вы получаете
+
+- Отдельные корни библиотек для музыки и аудиокниг; коллекции, альбомы и просмотр папок
+- Многофайловые аудиокниги как одна очередь; продолжение хранится на вашем сервере для каждого аккаунта
+- Устойчивая очередь воспроизведения; опциональное продолжение при открытии; «Продолжить прослушивание» на главной и в виджете дашборда
+- Плейлисты; избранное, синхронизированное со звёздами Files
+- Переходы по главам на M4B (и размеченные главы в метаданных); скорость воспроизведения 0,5×–4,0×
+- Действия Files: «Играть в AudioCheck» / «Играть папку как альбом»
+- Просмотр по исполнителям, авторам, жанрам, сериям, папкам, тегам и избранному
+- Опциональное ограничение доступа (админы Nextcloud всегда сохраняют доступ)
+- Языки интерфейса: немецкий (Sie-Form), английский, французский, испанский, датский, голландский, итальянский, польский, шведский, норвежский букмол и бразильский португальский (все строки интерфейса живут в `l10n`)
+- Основы доступности, ориентированные на WCAG 2.1 AA (без сторонней сертификации)
+
+## Форматы
+
+**Индексируются и стримятся на сервере:** MP3, MP4/M4A/M4B (включая подкасты, размеченные как video/mp4), OGG, Opus, FLAC, WAV, AAC и другие распространённые типы `audio/*`.
+
+**Воспроизведение в браузере** зависит от браузера: MP3, M4A, M4B, AAC, OGG, Opus и WAV обычно работают; FLAC и некоторые другие могут потребовать другого браузера.
+
+## Начало работы
+
+1. Откройте **Библиотеку**, добавьте папки с музыкой и аудиокнигами, затем **Сканировать сейчас** (или `occ audiocheck:scan`).
+2. В **Настройках** включите **Продолжать с места остановки**, если хотите такое поведение.
+3. Откройте **Музыку** или **Аудиокниги** и нажмите Play.
+
+## Честные границы
+
+- Байты воспроизведения идут через единый гейт доступа к файлам с живой проверкой прав; отозванные шары останавливают воспроизведение. Приложение не делает исходящих HTTP-вызовов для проигрывания.
+- После полного ухода из AudioCheck браузерной навигацией браузеры могут требовать клик для возобновления звука.
+- Глубина сканирования ограничена (32 уровня папок). Воспроизведение/перемешивание плейлистов имеет задокументированный потолок (2000 треков).
+- Заявленные базы данных: только MySQL и PostgreSQL.
+
+## Обратная связь приветствуется
+
+Мы улучшаем это приложение по реальному использованию. Отчёты об ошибках, шероховатости и идеи помогают. Откройте issue на GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues) или напишите на info@software-by-design.de. Ваши отзывы напрямую определяют, что мы строим дальше.
+
+## Требования
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL или PostgreSQL
 	]]></description>
 
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/01.png</screenshot>
