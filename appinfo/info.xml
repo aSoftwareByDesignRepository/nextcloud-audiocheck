@@ -14,7 +14,7 @@
 	<summary lang="nl">Luister naar muziek en luisterboeken uit uw bestanden in Nextcloud Files, met hervatten, wachtrijen, sprongen tussen hoofdstukken en playlists</summary>
 	<summary lang="it">Ascolti musica e audiolibri dai Suoi file Nextcloud Files con ripresa, code, salti di capitolo e playlist.</summary>
 	<summary lang="pl">Proszę słuchać muzyki i audiobooków z plików Państwa Nextcloud dzięki wznawianiu odtwarzania, kolejkom, przeskakiwaniu między rozdziałami oraz playlistom.</summary>
-	<summary lang="sv">Ljudböcker och musik från dina Nextcloud-filer: återuppta, köer, kapitel, spellistor</summary>
+	<summary lang="sv">Lyssna på musik och ljudböcker från era filer i Nextcloud med återupptagning, köer, kapitelhopp och spellistor.</summary>
 	<summary lang="nb">Lydbøker og musikk fra Nextcloud-filene: gjenoppta, køer, kapitler, spillelister</summary>
 	<summary lang="pt">Ouçam música e audiolivros dos vossos ficheiros no Nextcloud com retomada, filas, capítulos e playlists.</summary>
 	<summary lang="ru">Аудиокниги и музыка из ваших Nextcloud Files: продолжение, очереди, главы, плейлисты</summary>
@@ -413,24 +413,24 @@ Rozwijamy tę aplikację na podstawie rzeczywistego zastosowania. Pomagają zgł
 - MySQL lub PostgreSQL
 	]]></description>
 	<description lang="sv"><![CDATA[
-# AudioCheck: ert ljudbibliotek i Nextcloud
+# Lyssna på er musik och era ljudböcker från era Nextcloud Files
 
-Era ljudfiler finns redan i Files. AudioCheck indexerar mapparna ni väljer och streamar dem med kontroller av behörigheter i realtid.
+Bevara era ljudfiler i Files, välj de mappar ni vill indexera i AudioCheck och streama dem med behörighetskontroller i realtid.
 
-Appen är **gratis** under AGPL-3.0-or-later. Det finns ingen seat-licens för den här webappen i det levererade paketet.
+Använd AudioCheck gratis — ingen licensavgift (AGPL-3.0-or-later) och ingen platslicens för den här webbappen i det levererade paketet.
 
 ## Det ni får
 
-- Separata rötter för musik och ljudböcker; samlingar, album och mappläsning
-- Ljudböcker i flera filer som en enda kö; återupptagning sparas på er server per konto
-- Hållbar uppspelningskö; valfri återupptagning vid öppning; fortsätt lyssna på Hem och i dashboard-widgeten
-- Spellistor; favoriter synkas med stjärnorna i Files
-- Kapitelhopp på M4B (och taggad kapitelmetadata); uppspelningshastighet 0,5×–4,0×
-- Åtgärder i Files: spela i AudioCheck / spela mappen som album
+- Organisera separata biblioteksrötter för musik och ljudböcker; bläddra bland samlingar, album och mappar
+- Spela ljudböcker i flera filer som en enda kö; spara återupptagning per konto på er server
+- Behåll en hållbar uppspelningskö; återuppta vid öppning om ni väljer det; använd Continue listening på Home och i dashboard-widgeten
+- Skapa spellistor; synkronisera Favorites med stjärnorna i Files
+- Hoppa mellan kapitel i M4B (och taggade kapitelmetadata); ställ in uppspelningshastigheten från 0,5× till 4,0×
+- Filåtgärder: Play in AudioCheck / Play folder as album
 - Bläddra efter artister, författare, genrer, serier, mappar, taggar och favoriter
-- Valfri åtkomstbegränsning (Nextcloud-administratörer behåller alltid åtkomst)
-- UI-språk: tyska (Sie-Form), engelska, franska, spanska, danska, nederländska, italienska, polska, svenska, norska bokmål och brasiliansk portugisiska (varje levererad UI-sträng finns i `l10n`)
-- Tillgänglighetsgrunder riktade mot WCAG 2.1 AA (ingen tredjepartscertifiering)
+- Begränsa åtkomsten valfritt (Nextcloud-administratörer behåller alltid åtkomsten)
+- Välj ert UI-språk: tyska (Sie-Form), engelska, franska, spanska, danska, nederländska, italienska, polska, svenska, norska bokmål och brasiliansk portugisiska (varje levererad UI-sträng finns i `l10n`)
+- Tillgänglighetsgrund riktad mot WCAG 2.1 AA (ingen certifiering från tredje part)
 
 ## Format
 
@@ -440,20 +440,20 @@ Appen är **gratis** under AGPL-3.0-or-later. Det finns ingen seat-licens för d
 
 ## Kom igång
 
-1. Öppna **Bibliotek**, lägg till mappar för musik och ljudböcker och välj sedan **Scan nu** (eller `occ audiocheck:scan`).
-2. I **Inställningar**, aktivera **Återuppta där uppspelningen avslutades** om ni vill ha det beteendet.
-3. Öppna **Musik** eller **Ljudböcker** och tryck **Spela**.
+1. Öppna **Library**, lägg till mappar för musik och ljudböcker och välj sedan **Scan now** (eller `occ audiocheck:scan`).
+2. Aktivera **Resume where you left off** i **Settings** om ni vill ha det beteendet.
+3. Öppna **Music** eller **Audiobooks** och tryck på Play.
 
-## Uppriktiga begränsningar
+## Uppriktiga gränser
 
-- Uppspelningsdata går via en enda filåtkomstgrind med behörighetskontroller i realtid; återkallade delningar stoppar uppspelning. Appen gör inga utgående HTTP-anrop för uppspelning.
-- Efter full webbläsarnavigering bort från AudioCheck kan webbläsare kräva ett klick för att återuppta ljudet.
-- Skanningsdjupet är begränsat (32 mappnivåer). Uppspelning/”shuffle” av spellistor har en dokumenterad spårgräns (2000).
+- Uppspelningsdata går via en enda filåtkomstgrind med behörighetskontroller i realtid; återkallade delningar stoppar uppspelningen. Appen gör inga utgående HTTP-anrop för uppspelning.
+- Efter en fullständig webbläsarnavigering bort från AudioCheck kan webbläsare kräva ett klick för att återuppta ljudet.
+- Skanningsdjupet är begränsat (32 mappnivåer). Uppspelning och blandning av spellistor har en dokumenterad gräns på 2000 spår.
 - Deklarerade databaser: endast MySQL och PostgreSQL.
 
-## Feedback välkomnas
+## Feedback är välkommen
 
-Vi förbättrar den här appen med verklig användning. Felrapporter, friktioner och idéer hjälper. Öppna en GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues) eller skriv till info@software-by-design.de. Er feedback formar direkt det vi bygger härnäst.
+Vi förbättrar den här appen med verklig användning. Felrapporter, ojämnheter och idéer hjälper. Öppna ett GitHub-ärende (https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues) eller skriv till info@software-by-design.de. Er feedback formar direkt det vi bygger härnäst.
 
 ## Krav
 
