@@ -6,8 +6,8 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>audiocheck</id>
 	<name>AudioCheck</name>
-	<summary>Play audiobooks and music from your Nextcloud Files: resume, queues, chapters, playlists</summary>
-	<summary lang="de">Hörbücher und Musik aus Ihren Nextcloud-Dateien: Fortsetzen, Warteschlange, Kapitel, Playlists</summary>
+	<summary>Listen to music and audiobooks from your Nextcloud Files with resume, queues, chapter jumps and playlists</summary>
+	<summary lang="de">Spielen Sie Hörbücher und Musik aus Ihren Nextcloud-Dateien ab – mit Fortsetzung, Warteschlange, Kapiteln und Playlists</summary>
 	<summary lang="fr">Livres audio et musique depuis vos fichiers Nextcloud: reprise, files, chapitres, playlists</summary>
 	<summary lang="es">Audiolibros y música desde sus archivos Nextcloud: reanudación, colas, capítulos, listas</summary>
 	<summary lang="da">Lydbøger og musik fra dine Nextcloud-filer: genoptag, køer, kapitler, playlister</summary>
@@ -22,23 +22,23 @@
 	<summary lang="zh-hans">播放您 Nextcloud Files 中的有声书与音乐：续播、队列、章节、播放列表</summary>
 	<summary lang="zh-hant">播放您 Nextcloud Files 中的有聲書與音樂：續播、佇列、章節、播放清單</summary>
 	<description><![CDATA[
-# AudioCheck: your audio library inside Nextcloud
+# Listen to your music and audiobooks from your Nextcloud Files
 
-Your audio files already live in Files. AudioCheck indexes the folders you choose and streams them with live permission checks.
+Keep your audio files in Files, choose the folders to index in AudioCheck, and stream them with live permission checks.
 
-The app is **free** under AGPL-3.0-or-later. There is no seat license for this web app in the shipped package.
+Use AudioCheck free of charge — no license fee (AGPL-3.0-or-later) and no seat license for this web app in the shipped package.
 
 ## What you get
 
-- Separate music and audiobook library roots; collections, albums and folder browsing
-- Multi-file audiobooks as one queue; resume stored on your server per account
-- Durable playback queue; optional resume on open; Continue listening on Home and the dashboard widget
-- Playlists; Favorites synced with Files stars
-- Chapter jumps on M4B (and tagged chapter metadata); playback speed 0.5×–4.0×
+- Organize separate music and audiobook library roots; browse collections, albums and folders
+- Play multi-file audiobooks as one queue; store resume per account on your server
+- Keep a durable playback queue; resume on open if you choose; use Continue listening on Home and the dashboard widget
+- Create playlists; sync Favorites with Files stars
+- Jump between chapters on M4B (and tagged chapter metadata); set playback speed from 0.5× to 4.0×
 - Files actions: Play in AudioCheck / Play folder as album
 - Browse by artists, authors, genres, series, folders, tags and favorites
-- Optional access restriction (Nextcloud admins always retain access)
-- UI languages: German (Sie-Form), English, French, Spanish, Danish, Dutch, Italian, Polish, Swedish, Norwegian Bokmål, and Brazilian Portuguese (every shipped UI string lives in `l10n`)
+- Restrict access optionally (Nextcloud admins always retain access)
+- Choose your UI language: German (Sie-Form), English, French, Spanish, Danish, Dutch, Italian, Polish, Swedish, Norwegian Bokmål, and Brazilian Portuguese (every shipped UI string lives in `l10n`)
 - Accessibility foundations aimed at WCAG 2.1 AA (not a third-party certification)
 
 ## Formats
@@ -68,12 +68,11 @@ We improve this app with real-world use. Bug reports, rough edges, and ideas hel
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
-- MySQL or PostgreSQL
-	]]></description>
+- MySQL or PostgreSQL]]></description>
 	<description lang="de"><![CDATA[
 # AudioCheck: Ihre Audiothek in Nextcloud
 
-Ihre Audiodateien liegen bereits in Dateien. AudioCheck indexiert die von Ihnen gewählten Ordner und streamt sie mit Live-Berechtigungsprüfung.
+Ihre Audiodateien liegen bereits in Dateien. AudioCheck indexiert die von Ihnen gewählten Ordner und spielt sie mit laufender Berechtigungsprüfung ab.
 
 Die App ist unter AGPL-3.0-or-later **kostenfrei**. Für diese Web-App ist im ausgelieferten Paket keine Sitzlizenz vorgesehen.
 
@@ -85,7 +84,7 @@ Die App ist unter AGPL-3.0-or-later **kostenfrei**. Für diese Web-App ist im au
 - Playlists; Favoriten synchron mit Dateien-Sternen
 - Kapitelsprünge bei M4B; Geschwindigkeit 0,5×–4,0×
 - Dateien-Aktionen: In AudioCheck abspielen / Ordner als Album abspielen
-- Facetten: Interpreten, Autoren, Genres, Serien, Ordner, Tags, Favoriten
+- **Stöbern Sie nach Kriterien**: Interpreten, Autoren, Genres, Serien, Ordner, Tags und Favoriten
 - Optionale Zugriffsbeschränkung (Nextcloud-Administratoren behalten den Zugriff)
 - Oberflächensprachen: Deutsch (Sie-Form), Englisch, Französisch, Spanisch, Dänisch, Niederländisch, Italienisch, Polnisch, Schwedisch, Norwegisch (Bokmål) und Brasilianisches Portugiesisch (jede ausgelieferte UI-Zeichenkette in `l10n`)
 - Barrierefreiheits-Grundlagen mit Ziel WCAG 2.1 AA (keine Fremdzertifizierung)
@@ -104,7 +103,7 @@ Die App ist unter AGPL-3.0-or-later **kostenfrei**. Für diese Web-App ist im au
 
 ## Klare Grenzen
 
-- Dateizugriff über ein zentrales Gate mit Live-Rechten; widerrufene Freigaben beenden die Wiedergabe. Keine ausgehenden HTTP-Aufrufe für Playback.
+- Dateizugriff über eine zentrale Zugriffsstelle mit laufender Rechteprüfung; widerrufene Freigaben beenden die Wiedergabe. Für die Wiedergabe werden keine ausgehenden HTTP-Aufrufe ausgeführt.
 - Nach einer vollständigen Browser-Navigation weg von AudioCheck verlangen Browser oft einen Klick, um die Wiedergabe fortzusetzen.
 - Scan-Tiefe begrenzt (32 Ordnerebenen). Playlists haben eine dokumentierte Titel-Obergrenze (2000).
 - Deklarierte Datenbanken: nur MySQL und PostgreSQL.
