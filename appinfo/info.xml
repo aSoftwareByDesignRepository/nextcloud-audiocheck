@@ -20,7 +20,7 @@
 	<summary lang="ru">Слушайте музыку и аудиокниги из ваших файлов Nextcloud с продолжением прослушивания, очередями, переходами по главам и плейлистами.</summary>
 	<summary lang="tr">Dinleyin müziğinizi ve sesli kitaplarınızı Nextcloud Files alanınızdan; kaldığınız yerden devam etme, kuyruklar, bölüm atlamaları ve çalma listeleriyle birlikte kullanın.</summary>
 	<summary lang="zh-hans">收听您 Nextcloud Files 中的音乐和有声书，并可续播、排队播放、跳转章节和创建播放列表</summary>
-	<summary lang="zh-hant">播放您 Nextcloud Files 中的有聲書與音樂：續播、佇列、章節、播放清單</summary>
+	<summary lang="zh-hant">從您的 Nextcloud Files 聆聽音樂與有聲書，具續播、佇列、章節跳轉與播放清單功能</summary>
 	<description><![CDATA[
 # Listen to your music and audiobooks from your Nextcloud Files
 
@@ -560,47 +560,47 @@ Melhoramos esta aplicação com a utilização real. Relatórios de erros, arest
 - MySQL ou PostgreSQL
 	]]></description>
 	<description lang="zh-hant"><![CDATA[
-# AudioCheck: Nextcloud 裡的您的音訊庫
+# 從您的 Nextcloud Files 聆聽音樂與有聲書
 
-您的音訊檔案已經在 Files 裡。AudioCheck 索引您選擇的資料夾，並在即時權限檢查下進行串流播放。
+將音訊檔案保存在「檔案」中，在 AudioCheck 中選擇要建立索引的資料夾，並在即時權限檢查下串流播放。
 
-本應用以 AGPL-3.0-or-later **免費**提供。發佈包中此網頁應用沒有席位授權。
+使用 AudioCheck 免費 — 無授權費（AGPL-3.0-or-later），本出貨套件中的網頁應用程式無需授權席位授權。
 
-## 您得到什麼
+## 您得到的內容
 
-- 音樂與有聲書各自的庫根；合集、專輯和資料夾瀏覽
-- 多檔案有聲書合成一個佇列；續播位置按帳戶存在您的伺服器上
-- 持久的播放佇列；開啟時可選續播；首頁和儀表板小工具上的「繼續收聽」
-- 播放清單；與 Files 星號同步的收藏
-- M4B 章節跳轉（以及帶標記的章節中繼資料）；0.5×–4.0× 倍速
-- Files 操作：在 AudioCheck 中播放 / 將資料夾作為專輯播放
-- 按藝術家、作者、流派、系列、資料夾、標籤和收藏瀏覽
-- 可選的存取限制（Nextcloud 管理員始終保有存取）
-- 介面語言：德語（Sie 敬稱）、英語、法語、西班牙語、丹麥語、荷蘭語、義大利語、波蘭語、瑞典語、挪威語（書面）和巴西葡萄牙語（所有介面字串都在 `l10n` 中）
-- 面向 WCAG 2.1 AA 的無障礙基礎（非第三方認證）
+- 分別整理音樂與有聲書書庫根目錄；瀏覽合集、專輯與資料夾
+- 將多檔案有聲書播放為一個佇列；在您的伺服器上依帳戶儲存續播位置
+- 保留持久的播放佇列；開啟時可選擇續播；在「首頁」與儀表板小工具使用「繼續聆聽」
+- 建立播放清單；將最愛與 Files 星號同步
+- 在 M4B 中跳轉章節（以及帶標籤的章節中繼資料）；播放速度可設為 0.5× 到 4.0×
+- Files 操作：在 AudioCheck 中播放／將資料夾以專輯播放
+- 依演出者、作者、流派、系列、資料夾、標籤與最愛瀏覽
+- 可選限制存取權（Nextcloud 管理員始終保有存取權）
+- 選擇您的介面語言：德文（Sie 敬稱）、英文、法文、西班牙文、丹麥文、荷蘭文、義大利文、波蘭文、瑞典文、挪威書面語與巴西葡萄牙文（所有出貨介面字串皆位於 `l10n` 中）
+- 以 WCAG 2.1 AA 為目標的無障礙基礎（不是第三方認證）
 
 ## 格式
 
-**伺服器端索引並串流：** MP3、MP4/M4A/M4B（包括標記為 video/mp4 的播客）、OGG、Opus、FLAC、WAV、AAC 及其他常見 `audio/*` 類型。
+**在伺服器上建立索引並串流：** MP3、MP4/M4A/M4B（包括標示為 video/mp4 的播客）、OGG、Opus、FLAC、WAV、AAC 及其他常見的 `audio/*` 類型。
 
-**瀏覽器播放**取決於瀏覽器：MP3、M4A、M4B、AAC、OGG、Opus 和 WAV 通常可用；FLAC 及部分格式可能需要換瀏覽器。
+**瀏覽器播放**取決於瀏覽器：MP3、M4A、M4B、AAC、OGG、Opus 與 WAV 通常可使用；FLAC 與部分其他格式可能需要其他瀏覽器。
 
-## 快速開始
+## 開始使用
 
-1. 開啟**庫**，新增音樂和有聲書資料夾，然後**立即掃描**（或 `occ audiocheck:scan`）。
-2. 在**設定**中，如需該行為請開啟**從上次位置繼續**。
-3. 開啟**音樂**或**有聲書**，按播放。
+1. 開啟「書庫」，新增音樂與有聲書資料夾，然後「立即掃描」（或 `occ audiocheck:scan`）。
+2. 在「設定」中，若需要該行為，請啟用「從上次中斷處繼續」。
+3. 開啟「音樂」或「有聲書」，然後按播放。
 
 ## 誠實的邊界
 
-- 播放位元組經過帶即時權限檢查的單一檔案存取閘門；被撤銷的分享會停止播放。本應用播放時不發出任何出站 HTTP 請求。
-- 從 AudioCheck 完整瀏覽器導航離開後，瀏覽器可能需要一次點擊才能繼續音訊。
-- 掃描深度有限制（32 層資料夾）。播放清單播放/隨機有文件化曲數上限（2000）。
-- 聲明的資料庫：僅 MySQL 和 PostgreSQL。
+- 播放位元組會經過單一檔案存取閘門並進行即時權限檢查；分享被撤銷時，播放即停止。本應用程式播放時不發出任何外送 HTTP 呼叫。
+- 在瀏覽器完整導覽離開 AudioCheck 後，瀏覽器可能需要按一下才能繼續播放音訊。
+- 掃描深度有上限（32 層資料夾）。播放清單播放／隨機播放的文件化曲目上限為 2000。
+- 已宣告的資料庫：僅 MySQL 與 PostgreSQL。
 
 ## 歡迎回饋
 
-我們用真實使用來改進這個應用。錯誤報告、粗糙之處和想法都有幫助。請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues）或致信 info@software-by-design.de。您的回饋直接決定我們接下來做什麼。
+我們透過實際使用改進本應用程式。錯誤報告、粗糙之處與想法都很有幫助。請在 GitHub 開啟 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues），或寫信給 info@software-by-design.de。您的回饋直接決定我們接下來打造的內容。
 
 ## 環境需求
 
