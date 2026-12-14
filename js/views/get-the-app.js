@@ -41,6 +41,10 @@
 			if (typeof child === 'string') a.appendChild(document.createTextNode(child));
 			else a.appendChild(child);
 		});
+		a.appendChild(C.el('span', {
+			className: 'ac-sr-only',
+			text: t('audiocheck', '(opens in a new tab)'),
+		}));
 		return a;
 	}
 
