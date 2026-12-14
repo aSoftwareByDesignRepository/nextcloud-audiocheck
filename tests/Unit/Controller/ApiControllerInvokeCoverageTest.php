@@ -33,6 +33,7 @@ use OCA\AudioCheck\Service\ScanService;
 use OCA\AudioCheck\Service\UserPrefsService;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
+use OCP\IL10N;
 use OCP\IRequest;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -159,6 +160,9 @@ final class ApiControllerInvokeCoverageTest extends TestCase
 		$this->rateLimit = $this->createMock(RateLimitService::class);
 		$this->rateLimit->method('assertAllowed')->willReturnCallback(static function (): void {});
 
+		$l10n = $this->createMock(IL10N::class);
+		$l10n->method('t')->willReturnCallback(static fn (string $msgid): string => 'l10n:' . $msgid);
+
 		$this->controller = new ApiController(
 			'audiocheck',
 			$this->request,
@@ -171,6 +175,7 @@ final class ApiControllerInvokeCoverageTest extends TestCase
 			$this->prefs,
 			$this->rateLimit,
 			$this->createMock(LoggerInterface::class),
+			$l10n,
 		);
 	}
 
@@ -190,6 +195,33 @@ final class ApiControllerInvokeCoverageTest extends TestCase
 		self::assertSame(Http::STATUS_OK, $response->getStatus(), $label . ' status');
 		$data = $response->getData();
 		self::assertTrue($data['ok'] ?? false, $label . ' ok flag');
+	}
+
+
+	public function testValidationErrorMessageIsTranslatedAtApiBoundary(): void
+	{
+		$GLOBALS['__AC_API_JSON_BODY'] = json_encode(['name' => '', 'collectionKey' => ''], JSON_THROW_ON_ERROR);
+
+		$response = $this->controller->buildPlaylist();
+
+		self::assertSame(Http::STATUS_UNPROCESSABLE_ENTITY, $response->getStatus());
+		$data = $response->getData();
+		self::assertFalse($data['ok'] ?? true);
+		self::assertSame('l10n:Name and collection key are required.', $data['message'] ?? null);
+		self::assertSame('invalid_input', $data['error']['code'] ?? null);
+	}
+
+	public function testInvalidJsonBodyIsTranslatedAtApiBoundary(): void
+	{
+		$GLOBALS['__AC_API_JSON_BODY'] = '{broken';
+
+		$response = $this->controller->savePrefs();
+
+		self::assertSame(Http::STATUS_UNPROCESSABLE_ENTITY, $response->getStatus());
+		$data = $response->getData();
+		self::assertFalse($data['ok'] ?? true);
+		self::assertSame('l10n:Invalid JSON body.', $data['message'] ?? null);
+		self::assertSame('invalid_input', $data['error']['code'] ?? null);
 	}
 
 	/** @return list<string> */

@@ -16,6 +16,7 @@ use OCA\AudioCheck\Service\ScanService;
 use OCA\AudioCheck\Service\UserPrefsService;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
+use OCP\IL10N;
 use OCP\IRequest;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -45,6 +46,7 @@ final class ApiAdminRequireGateTest extends TestCase
 			$this->createMock(UserPrefsService::class),
 			$this->createMock(RateLimitService::class),
 			$this->createMock(LoggerInterface::class),
+			$this->createMock(IL10N::class),
 		);
 	}
 

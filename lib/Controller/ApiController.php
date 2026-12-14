@@ -25,6 +25,7 @@ use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\JSONResponse;
+use OCP\IL10N;
 use OCP\IRequest;
 use Psr\Log\LoggerInterface;
 
@@ -42,6 +43,7 @@ class ApiController extends Controller
 		private UserPrefsService $prefs,
 		private RateLimitService $rateLimit,
 		private LoggerInterface $logger,
+		private IL10N $l10n,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -637,7 +639,7 @@ class ApiController extends Controller
 			return $this->ok($operation($userId));
 		} catch (ValidationException $e) {
 			$fields = $e->getFields();
-			return $this->error($e->getMessage(), Http::STATUS_UNPROCESSABLE_ENTITY, 'invalid_input', $fields !== null ? ['fields' => $fields] : []);
+			return $this->error($this->l10n->t($e->getMessage()), Http::STATUS_UNPROCESSABLE_ENTITY, 'invalid_input', $fields !== null ? ['fields' => $fields] : []);
 		} catch (ConflictException $e) {
 			return $this->error($e->getMessage(), Http::STATUS_CONFLICT, 'conflict');
 		} catch (\InvalidArgumentException $e) {
