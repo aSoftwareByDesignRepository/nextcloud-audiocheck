@@ -14,6 +14,16 @@ function resolveStorageState() {
 	return undefined;
 }
 
+// Specs that mutate shared instance state — the same Nextcloud instance and
+// fixture users as every other parallel spec. ds-chrome-surfaces flips the
+// app access policy through /api/admin/policy while probing denied/user/admin
+// surfaces, so it must not interleave with siblings that render or validate
+// the same policy-controlled chrome. These run serialized via project deps
+// below (same recipe as budgetcheck/arbeitszeitcheck).
+const STATEFUL_SPECS = [
+	/ds-chrome-surfaces\.spec\.js/,
+]
+
 module.exports = defineConfig({
 	globalSetup: require.resolve('./e2e/global-setup.js'),
 	testDir: '.',
@@ -30,4 +40,15 @@ module.exports = defineConfig({
 		storageState: resolveStorageState(),
 	},
 	reporter: [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }]],
+	projects: [
+		{
+			name: 'chromium',
+			testIgnore: STATEFUL_SPECS,
+		},
+		...STATEFUL_SPECS.map((match, i) => ({
+			name: `stateful-${i}`,
+			testMatch: match,
+			dependencies: [i === 0 ? 'chromium' : `stateful-${i - 1}`],
+		})),
+	],
 });
