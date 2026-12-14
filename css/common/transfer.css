@@ -189,8 +189,8 @@
 }
 
 #content #app-content .ac-form-row .ac-transfer-dropzone:focus-visible {
-	outline: var(--ac-focus, 3px solid var(--color-primary-element));
-	outline-offset: var(--ac-focus-offset, 2px);
+	outline: 3px solid var(--color-primary-element, #0082c9);
+	outline-offset: 2px;
 }
 
 .ac-transfer-dropzone__icon {
