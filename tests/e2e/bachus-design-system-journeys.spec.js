@@ -75,8 +75,8 @@ test.describe('Bachus design-system journeys', () => {
 		await expect(page.locator('#ac-prefs-autosave')).toContainText(await appT(page, 'Changes save automatically.'));
 		const saveRe = new RegExp(`^\\s*${escRe(await appT(page, 'Save'))}\\s*$`, 'i');
 		await expect(page.locator('button', { hasText: saveRe })).toHaveCount(0);
-		await expect(page.locator('.ac-disclosure__summary')).toBeVisible();
-		await page.locator('.ac-disclosure__summary').click();
+		await expect(page.locator('.ac-settings-page > .ac-disclosure > .ac-disclosure__summary')).toBeVisible();
+		await page.locator('.ac-settings-page > .ac-disclosure > .ac-disclosure__summary').click();
 		await expect(page.locator('.ac-controls-ref__list')).toBeVisible();
 		await expect(page.locator('.ac-shortcuts__list')).toBeVisible();
 	});

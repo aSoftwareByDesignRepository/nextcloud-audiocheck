@@ -52,7 +52,7 @@ test.describe('Library nested scan UX', () => {
 		}
 
 		await page.goto(BASE + '/apps/audiocheck/settings', { waitUntil: 'domcontentloaded' });
-		const subRow = page.locator('.ac-form-row--checkbox', { has: page.locator('#ac-scan-subfolders') });
+		const subRow = page.locator('.ac-form-row--checkbox:has(#ac-scan-subfolders)');
 		await expect(subRow).toBeVisible({ timeout: 30000 });
 		await expect(subRow.locator('.ac-field__hint')).toContainText(/\w+\/\w+/);
 

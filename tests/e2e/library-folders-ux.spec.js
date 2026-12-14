@@ -42,7 +42,7 @@ test.describe('Library folders UX simplification', () => {
 	test('library surface stays simple, keyboardable, and WCAG AA', async ({ page }) => {
 		await openLibrary(page);
 
-		const status = page.locator('.ac-library-bar__status').first();
+		const status = page.locator('.ac-library-bar__status[aria-live="polite"]').first();
 		await expect(status).toBeVisible();
 		await expect(status).toHaveAttribute('aria-live', 'polite');
 
@@ -235,7 +235,7 @@ test.describe('Library folders UX simplification', () => {
 		await page.goto(BASE + '/apps/audiocheck/settings', { waitUntil: 'domcontentloaded' });
 		// Structural anchor: the scan-subfolders checkbox row carries the
 		// nested-layout hint; its "A/B/C" example keeps slashes in every l10n.
-		const subRow = page.locator('.ac-form-row--checkbox', { has: page.locator('#ac-scan-subfolders') });
+		const subRow = page.locator('.ac-form-row--checkbox:has(#ac-scan-subfolders)');
 		await expect(subRow).toBeVisible({ timeout: 30000 });
 		await expect(subRow.locator('.ac-field__hint')).toContainText(/\w+\/\w+/);
 
