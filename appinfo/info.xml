@@ -7,7 +7,7 @@
 	<id>audiocheck</id>
 	<name>AudioCheck</name>
 	<summary>Listen to music and audiobooks from your Nextcloud Files with resume, queues, chapter jumps and playlists</summary>
-	<summary lang="de">Spielen Sie Hörbücher und Musik aus Ihren Nextcloud-Dateien ab – mit Fortsetzung, Warteschlange, Kapiteln und Playlists</summary>
+	<summary lang="de">Spielen Sie Hörbücher und Musik aus Ihren Nextcloud-Dateien mit Fortsetzung, Warteschlange, Kapiteln und Playlists ab</summary>
 	<summary lang="fr">Écoutez de la musique et des livres audio depuis vos fichiers Nextcloud Files avec reprise, files d’attente, sauts de chapitres et listes de lecture</summary>
 	<summary lang="es">Escuche música y audiolibros desde sus archivos de Nextcloud con reanudación, colas, saltos de capítulo y listas de reproducción.</summary>
 	<summary lang="da">Lyt til musik og lydbøger fra Jeres Nextcloud Files med genoptagelse, køer, kapitelhop og playlister.</summary>
@@ -26,7 +26,7 @@
 
 Keep your audio files in Files, choose the folders to index in AudioCheck, and stream them with live permission checks.
 
-Use AudioCheck free of charge — no license fee (AGPL-3.0-or-later) and no seat license for this web app in the shipped package.
+Use AudioCheck free of charge, with no license fee (AGPL-3.0-or-later) and no seat license for this web app in the shipped package.
 
 ## What you get
 
@@ -123,7 +123,7 @@ Wir verbessern diese App mit Rückmeldungen aus der Praxis. Fehlerberichte, Stol
 
 Conservez vos fichiers audio dans Files, choisissez les dossiers à indexer dans AudioCheck et diffusez-les en continu avec des contrôles d’autorisations en temps réel.
 
-Utilisez AudioCheck gratuitement — sans frais de licence (AGPL-3.0-or-later) et sans licence par siège pour cette application web dans le pack livré.
+Utilisez AudioCheck gratuitement, sans frais de licence (AGPL-3.0-or-later) et sans licence par siège pour cette application web dans le pack livré.
 
 ## Ce que vous obtenez
 
@@ -172,7 +172,7 @@ Nous améliorons cette application grâce à l’usage réel. Les rapports de bu
 
 Conserve sus archivos de audio en Files, elija las carpetas que AudioCheck debe indexar y escúchelos en streaming con comprobaciones de permisos en tiempo real.
 
-Utilice AudioCheck sin coste — sin canon de licencia (AGPL-3.0-or-later) y sin licencia por puesto para esta aplicación web en el paquete entregado.
+Utilice AudioCheck sin coste, sin canon de licencia (AGPL-3.0-or-later) y sin licencia por puesto para esta aplicación web en el paquete entregado.
 
 ## Qué obtiene
 
@@ -221,7 +221,7 @@ Mejoramos esta aplicación con el uso real. Los informes de errores, las asperez
 
 Opbevar Jeres lydfiler i Files, vælg de mapper, I vil indeksere i AudioCheck, og stream indholdet med live-tilladelseskontroller.
 
-Brug AudioCheck gratis — ingen licensafgift (AGPL-3.0-or-later) og ingen licensplads til denne webapp i den leverede pakke.
+Brug AudioCheck gratis, uden licensafgift (AGPL-3.0-or-later) og uden licensplads til denne webapp i den leverede pakke.
 
 ## Det får I
 
@@ -270,7 +270,7 @@ Vi forbedrer appen med brug i praksis. Fejlrapporter, ujævnheder og idéer hjæ
 
 Bewaar uw audiobestanden in Files, kies in AudioCheck welke mappen u wilt indexeren en stream ze met live controles van de machtigingen.
 
-Gebruik AudioCheck gratis — geen licentiekosten (AGPL-3.0-or-later) en geen licentie per seat voor deze webapp in het meegeleverde pakket.
+Gebruik AudioCheck gratis, zonder licentiekosten (AGPL-3.0-or-later) en zonder licentie per seat voor deze webapp in het meegeleverde pakket.
 
 ## Wat u krijgt
 
@@ -319,7 +319,7 @@ Wij verbeteren deze app op basis van gebruik in de praktijk. Meldingen van foute
 
 Conservi i Suoi file audio in Files, scelga le cartelle da indicizzare in AudioCheck e li riproduca in streaming con controlli dei permessi in tempo reale.
 
-Utilizzi l’app gratuitamente — nessuna quota di licenza (AGPL-3.0-or-later) e nessuna licenza per posto per questa app web nel pacchetto distribuito.
+Utilizzi l’app gratuitamente, senza alcuna quota di licenza (AGPL-3.0-or-later) e senza alcuna licenza per posto per questa app web nel pacchetto distribuito.
 
 ## Cosa ottiene
 
@@ -368,7 +368,7 @@ Miglioriamo questa app con l’uso reale. Segnalazioni di bug, punti deboli e id
 
 Proszę przechowywać pliki audio w Files, wybrać w AudioCheck foldery do indeksowania i odtwarzać je strumieniowo przy bieżącej kontroli uprawnień.
 
-Proszę korzystać z AudioCheck bezpłatnie — bez opłaty licencyjnej (AGPL-3.0-or-later) i bez licencji na miejsce dla tej aplikacji webowej w dostarczonym pakiecie.
+Proszę korzystać z AudioCheck bezpłatnie, bez opłaty licencyjnej (AGPL-3.0-or-later) i bez licencji na miejsce dla tej aplikacji webowej w dostarczonym pakiecie.
 
 ## Zakres funkcji
 
@@ -417,7 +417,7 @@ Rozwijamy tę aplikację na podstawie rzeczywistego zastosowania. Pomagają zgł
 
 Bevara era ljudfiler i Files, välj de mappar ni vill indexera i AudioCheck och streama dem med behörighetskontroller i realtid.
 
-Använd AudioCheck gratis — ingen licensavgift (AGPL-3.0-or-later) och ingen platslicens för den här webbappen i det levererade paketet.
+Använd AudioCheck gratis, utan licensavgift (AGPL-3.0-or-later) och utan platslicens för den här webbappen i det levererade paketet.
 
 ## Det ni får
 
@@ -466,7 +466,7 @@ Vi förbättrar den här appen med verklig användning. Felrapporter, ojämnhete
 
 Oppbevar lydfilene deres i Files, velg mappene som skal indekseres i AudioCheck, og strømm dem med løpende kontroller av tillatelser.
 
-Bruk AudioCheck gratis — ingen lisensavgift (AGPL-3.0-or-later) og ingen setelisens for denne nettappen i den leverte pakken.
+Bruk AudioCheck gratis, uten lisensavgift (AGPL-3.0-or-later) og uten setelisens for denne nettappen i den leverte pakken.
 
 ## Dette får dere
 
@@ -515,7 +515,7 @@ Vi forbedrer denne appen gjennom bruk i praksis. Feilrapporter, grove kanter og 
 
 Mantenham os ficheiros de áudio no Files, escolham as pastas a indexar no AudioCheck e transmitam-os com verificações de permissões em tempo real.
 
-Utilizem o AudioCheck gratuitamente — sem taxa de licença (AGPL-3.0-or-later) e sem licença por lugar para esta aplicação web no pacote fornecido.
+Utilizem o AudioCheck gratuitamente, sem taxa de licença (AGPL-3.0-or-later) e sem licença por lugar para esta aplicação web no pacote fornecido.
 
 ## O que obtêm
 
@@ -564,7 +564,7 @@ Melhoramos esta aplicação com a utilização real. Relatórios de erros, arest
 
 將音訊檔案保存在「檔案」中，在 AudioCheck 中選擇要建立索引的資料夾，並在即時權限檢查下串流播放。
 
-使用 AudioCheck 免費 — 無授權費（AGPL-3.0-or-later），本出貨套件中的網頁應用程式無需授權席位授權。
+AudioCheck 可免費使用，無授權費（AGPL-3.0-or-later），本出貨套件中的網頁應用程式無需授權席位授權。
 
 ## 您得到的內容
 
@@ -613,7 +613,7 @@ Melhoramos esta aplicação com a utilização real. Relatórios de erros, arest
 
 将音频文件保存在 Files 中，在 AudioCheck 中选择要索引的文件夹，并通过实时权限检查流式播放这些文件。
 
-免费使用 AudioCheck — 无许可证费（AGPL-3.0-or-later），随附包中的此网页应用无需许可席位。
+AudioCheck 可免费使用，无许可证费（AGPL-3.0-or-later），随附包中的此网页应用无需许可席位。
 
 ## 您获得的功能
 
@@ -662,7 +662,7 @@ Melhoramos esta aplicação com a utilização real. Relatórios de erros, arest
 
 Ses dosyalarınızı Files içinde tutun, AudioCheck'te dizine eklenecek klasörleri seçin ve bunları canlı izin kontrolleriyle akıtın.
 
-AudioCheck'i ücretsiz kullanın — lisans ücreti yok (AGPL-3.0-or-later); gönderilen pakette bu web uygulaması için lisans koltuğu yoktur.
+AudioCheck'i ücretsiz kullanın. Lisans ücreti yoktur (AGPL-3.0-or-later); gönderilen pakette bu web uygulaması için lisans koltuğu yoktur.
 
 ## Neler elde edersiniz
 
@@ -712,7 +712,7 @@ Bu uygulamayı gerçek kullanım yoluyla geliştiriyoruz. Hata raporları, pür�
 
 Храните аудиофайлы в Files, выберите в AudioCheck папки для индексации и слушайте их с непрерывной проверкой прав доступа.
 
-Используйте AudioCheck бесплатно — без лицензионного сбора (AGPL-3.0-or-later) и без лицензионного места на это веб-приложение в поставляемом пакете.
+Используйте AudioCheck бесплатно, без лицензионного сбора (AGPL-3.0-or-later) и без лицензионного места на это веб-приложение в поставляемом пакете.
 
 ## Что вы получаете
 
