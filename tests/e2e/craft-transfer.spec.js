@@ -199,7 +199,7 @@ test.describe('craft transfer', () => {
 				if (r.right > cardR.right + 1 || r.left < cardR.left - 1) {
 					bad.push(`${el.tagName}.${String(el.className)} rect ${r.left.toFixed(0)}-${r.right.toFixed(0)} outside card ${cardR.left.toFixed(0)}-${cardR.right.toFixed(0)}`);
 				}
-				if (el.children.length === 0 && el.scrollWidth > el.clientWidth + 1) {
+				if (el.children.length === 0 && !el.classList.contains('ac-visually-hidden') && el.scrollWidth > el.clientWidth + 1) {
 					bad.push(`${el.tagName}.${String(el.className)} scrollWidth ${el.scrollWidth} > clientWidth ${el.clientWidth}`);
 				}
 			}

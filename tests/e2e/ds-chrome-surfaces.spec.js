@@ -130,6 +130,8 @@ test.describe('ds_chrome role surfaces', () => {
 			await waitForShell(page);
 			await expect(page.locator('form[data-ac-policy-form]')).toHaveCount(0);
 			await expect(page.locator('#ac-main-content')).toBeVisible();
+			await page.setViewportSize({ width: 375, height: 812 });
+			await page.waitForTimeout(150);
 			await shot(page, 'ac-role-user-appsettings-redirect');
 		} finally {
 			await ctx.close();
