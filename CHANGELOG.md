@@ -5,6 +5,63 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.3.16 - 2026-12-16
+
+### Fixed
+
+- disambiguate duplicate translations and restore key order
+- catalog server API errors and transfer runtime strings
+- announce new-tab behavior on external action links
+- resync self-contained dropzone focus ring
+- punctuate public app copy naturally
+- keep the hidden file input clipped under NC core CSS
+- repair plural metadata and serialize policy-mutating e2e
+- complete and fix Chinese (zh_CN/zh_TW) translations
+- VerifyDeployedTree guard update + DI factory arity fix
+- range response factory + deployed-tree repair gate
+- allow occ app:remove in UninstallRepairFlow (pack sync)
+- drop dead OC.generateUrl fallback in now-playing redirect
+- harden snapshot/restore deletes; test guard raises rotation clamp
+- keep 'Check Partner' brand literal in all locales
+- label-register heal across 11 catalogs (participle/imperative leads)
+- complete 1.3.15 version bump in version+package.json
+- re-sync pack vs hardened donor + ship ApiTrait
+- es usted-corruption heals + it/nl label consistency
+
+### Added
+
+- fill store descriptions + summaries to 15 locales
+- scrub preview/commit split + commit-anchored progress saves
+
+### Changed
+
+- resync app-feedback, config-transfer and support-us consumer copies
+- resync support-us/license l10n outputs
+- ds-chrome surface + transfer spec updates + store metadata
+- disambiguate bare-class locators structurally
+- resync config-transfer disclosure affordance
+- resync shared engine (apply locks released post-commit, REPLACE wipe in locked window)
+- rewrite ZH-Hant app-store texts (summary/description)
+- rewrite ZH app-store texts (summary/description)
+- rewrite RU app-store texts (summary/description)
+- rewrite TR app-store texts (summary/description)
+- rewrite NB app-store texts (summary/description)
+- rewrite DA app-store texts (summary/description)
+- rewrite SV app-store texts (summary/description)
+- rewrite PT app-store texts (summary/description)
+- rewrite PL app-store texts (summary/description)
+- rewrite IT app-store texts (summary/description)
+- rewrite NL app-store texts (summary/description)
+- rewrite ES app-store texts (summary/description)
+- rewrite FR app-store texts (summary/description)
+- rewrite DE+EN app-store texts (summary/description)
+- resync config-transfer dropzone
+- register harmonization — cohort-aligned address forms, key-order sync
+- re-sync pack drift (config-transfer/license-page/support-us)
+- add full AGPL-3.0 license text
+- log + backstop silent cleanup failures in sort-ux specs
+- resync shared packs + l10n regeneration
+
 ## 1.3.15 - 2026-11-28
 
 ### Fixed
