@@ -346,17 +346,22 @@ class PlaybackStateService
 		if ($fileIds === []) {
 			return [];
 		}
-		$qb = $this->db->getQueryBuilder();
-		$qb->select('file_id', 'listened')
-			->from('ac_play_state')
-			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($userId)))
-			->andWhere($qb->expr()->in('file_id', $qb->createNamedParameter($fileIds, IQueryBuilder::PARAM_INT_ARRAY)));
-		$result = $qb->executeQuery();
 		$map = [];
-		while ($row = $result->fetch()) {
-			$map[(int)$row['file_id']] = (int)($row['listened'] ?? 0) === 1;
+		// Chunk: one IN() with every id of a big folder crosses the >1000
+		// expression list limit (Oracle hard error, core logs it on MySQL).
+		foreach (array_chunk($fileIds, self::MAX_BULK_LISTENED) as $chunk) {
+			$qb = $this->db->getQueryBuilder();
+			$qb->select('file_id', 'listened')
+				->from('ac_play_state')
+				->where($qb->expr()->eq('user_id', $qb->createNamedParameter($userId)))
+				->andWhere($qb->expr()->in('file_id', $qb->createNamedParameter($chunk, IQueryBuilder::PARAM_INT_ARRAY)));
+			$result = $qb->executeQuery();
+			while ($row = $result->fetch()) {
+				$map[(int)$row['file_id']] = (int)($row['listened'] ?? 0) === 1;
+			}
+			$result->closeCursor();
 		}
-		$result->closeCursor();
+
 		return $map;
 	}
 
