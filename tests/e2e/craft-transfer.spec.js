@@ -99,7 +99,15 @@ async function assertDialogTopLayerGeometry(dialog, mode, where) {
 }
 
 test.describe('craft transfer', () => {
-	const creds = resolveE2eCreds('ADMIN');
+	// Missing env must skip this file, not abort collection for the whole app.
+	const creds = (() => {
+		try {
+			return resolveE2eCreds('ADMIN');
+		} catch {
+			return null;
+		}
+	})();
+	test.skip(!creds, 'missing ADMIN creds (NC_* / E2E_*)');
 
 	test('transfer surface + report/progress dialogs 1280', async ({ page }) => {
 		test.setTimeout(240_000);
