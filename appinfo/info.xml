@@ -34,6 +34,10 @@ Use AudioCheck free of charge. No licence fee applies (AGPL-3.0-or-later). This 
 - Play multi-file audiobooks as one queue. Resume positions are stored per account on your server.
 - Keep a durable playback queue. Resume on open if you choose. Use Continue listening on Home and the dashboard widget.
 - Create playlists. Sync Favorites with Files stars.
+- Share playlists with other users and groups on this server, with read or edit permission.
+- Bookmark listening positions with notes and jump back to them.
+- Archive finished audiobooks to keep the library tidy — restore them from the Archived view anytime.
+- Personal settings: default sort order, optional progress sync between devices, and QR pairing for the companion app.
 - Jump between chapters in M4B files and tagged chapter metadata. Set playback speed from 0.5× to 4.0×.
 - Files actions: Play in AudioCheck and Play folder as album.
 - Browse by artists, authors, genres, series, folders, tags and favorites.
@@ -83,6 +87,10 @@ Die App ist unter AGPL-3.0-or-later **kostenfrei**. Für diese Web-App ist im au
 - Mehrteilige Hörbücher als eine Warteschlange mit Fortschritt pro Konto auf dem Server
 - Dauerhafte Warteschlange, optionales Fortsetzen beim Öffnen sowie Weiterhören auf der Startseite und im Dashboard-Widget
 - Playlists und Favoriten synchron mit den Datei-Sternen
+- Freigabe von Playlists an andere Benutzer und Gruppen auf diesem Server mit Lese- oder Bearbeitungsrecht
+- Lesezeichen mit Notizen auf Hörpositionen sowie direktes Zurückspringen
+- Archivierung beendeter Hörbücher für eine aufgeräumte Bibliothek, jederzeit aus der Ansicht „Archiviert“ wiederherstellbar
+- Persönliche Einstellungen: Standard-Sortierung, optionale Fortschrittssynchronisation zwischen Geräten und QR-Kopplung für die Begleit-App
 - Kapitelsprünge bei M4B und Geschwindigkeit von 0,5× bis 4,0×
 - Datei-Aktionen zum Abspielen in AudioCheck und zum Abspielen eines Ordners als Album
 - **Stöbern nach Kriterien.** Interpreten, Autoren, Genres, Serien, Ordner, Tags und Favoriten
@@ -132,6 +140,10 @@ AudioCheck est gratuite, sans frais de licence (AGPL-3.0-or-later). Aucune licen
 - Livres audio en plusieurs fichiers lus comme une seule file, avec reprise enregistrée par compte sur votre serveur.
 - File de lecture durable, reprise à l’ouverture si vous le choisissez, et « Continuer l’écoute » sur l’accueil et le widget du tableau de bord.
 - Listes de lecture, avec favoris synchronisés avec les étoiles de Files.
+- Partage de listes de lecture avec d’autres utilisateurs et groupes de ce serveur, avec droit de lecture ou de modification.
+- Marque-pages sur les positions d’écoute avec notes, pour y revenir en un saut.
+- Archivage des livres audio terminés pour garder la bibliothèque nette, restaurables à tout moment depuis la vue « Archivés ».
+- Réglages personnels : tri par défaut, synchronisation facultative de la progression entre appareils et appairage par QR pour l’application companion.
 - Sauts entre les chapitres sur M4B et les métadonnées de chapitres étiquetées, vitesse de lecture de 0,5× à 4,0×.
 - Actions Files : « Lire dans AudioCheck » et « Lire le dossier comme album ».
 - Navigation par artistes, auteurs, genres, séries, dossiers, étiquettes et favoris.
@@ -181,6 +193,10 @@ Use AudioCheck sin coste, sin canon de licencia (AGPL-3.0-or-later) y sin licenc
 - Reproduzca audiolibros de varios archivos como una sola cola y guarde la reanudación por cuenta en su servidor
 - Conserve una cola de reproducción duradera, reanude al abrir si usted lo elige y use Continuar escuchando en Inicio y en el widget del panel
 - Cree listas de reproducción y sincronice Favoritos con las estrellas de Archivos
+- Comparta listas de reproducción con otros usuarios y grupos de este servidor, con permiso de lectura o de edición
+- Añada marcadores en posiciones de escucha con notas y salte de vuelta a ellas
+- Archive los audiolibros terminados para mantener ordenada la biblioteca; restáurelos cuando quiera desde la vista Archivados
+- Ajustes personales: ordenación predeterminada, sincronización opcional del progreso entre dispositivos y vinculación por QR para la app compañera
 - Salte entre capítulos en M4B (y en metadatos de capítulo etiquetados) y ajuste la velocidad de reproducción de 0,5× a 4,0×
 - Acciones de Archivos: reproducir en AudioCheck y reproducir carpeta como álbum
 - Explore por artistas, autores, géneros, series, carpetas, etiquetas y favoritos
@@ -230,6 +246,10 @@ Appen er **gratis** under AGPL-3.0-or-later. Til denne webapp er der ingen licen
 - Lydbøger i flere dele som én kø med fremskridt pr. konto på serveren
 - Vedvarende afspilningskø, valgfri genoptagelse ved åbning samt Fortsæt med at lytte på startsiden og i dashboard widgeten
 - Afspilningslister og favoritter i synkronisering med filstjernerne
+- Deling af afspilningslister med andre brugere og grupper på denne server, med læse- eller redigeringsret
+- Bogmærker på lyttepositioner med noter, så du kan springe tilbage til dem
+- Arkivering af færdige lydbøger holder biblioteket ryddeligt – gendan dem når som helst fra visningen Arkiveret
+- Personlige indstillinger: standardsortering, valgfri fremskridtssynkronisering mellem enheder og QR-parring til ledsagerappen
 - Kapitelspring ved M4B og hastighed fra 0,5x til 4,0x
 - Filhandlinger til afspilning i AudioCheck og til afspilning af en mappe som album
 - **Gennemse efter kriterier.** Kunstnere, forfattere, genrer, serier, mapper, tags og favoritter
@@ -279,6 +299,10 @@ De AudioCheck-webapp is gratis. Er wordt geen licentiekosten gerekend (AGPL-3.0-
 - **Audioboeken met meerdere bestanden als één wachtrij afspelen**: hervatpositie per account op de server bewaren
 - **Persistente afspeelwachtrij**: optioneel verdergaan na het openen, functie "Verder luisteren" op de startpagina en in de dashboardwidget
 - **Afspeellijsten maken**: gemarkeerde favorieten synchroniseren met sterretjes in Bestanden
+- **Afspeellijsten delen**: met andere gebruikers en groepen op deze server, met lees- of bewerkingsrecht
+- **Bladwijzers op luisterposities**: met notities, om er direct naar terug te springen
+- **Beluisterde audioboeken archiveren**: zo blijft de bibliotheek opgeruimd, herstellen kan altijd vanuit de weergave Gearchiveerd
+- **Persoonlijke instellingen**: standaard sortering, optionele voortgangssynchronisatie tussen apparaten en QR-koppeling voor de companion-app
 - **Tussen hoofdstukken springen in M4B** (en in gemarkeerde hoofdstukmetagegevens), afspeelsnelheid van 0,5× tot 4,0×
 - **Acties in Bestanden**: afspelen in AudioCheck en een map als album afspelen
 - **Bladeren op artiest, auteur, genre, reeks, map, tags en favorieten**
@@ -328,6 +352,10 @@ L'app web AudioCheck è gratuita. Nessuna quota di licenza (AGPL-3.0-or-later) e
 - **Audiolibri multi-file come un'unica coda**: la ripresa viene salvata per account sul Suo server
 - **Coda di riproduzione persistente**: ripresa all'apertura se lo sceglie, funzione per continuare l'ascolto nella Home e nel widget della dashboard
 - **Creazione di playlist**: sincronizzazione dei preferiti con le stelle in Files
+- **Condivisione delle playlist**: con altri utenti e gruppi su questo server, con permesso di lettura o di modifica
+- **Segnalibri sulle posizioni di ascolto**: con note, per tornarvi con un salto
+- **Archiviazione degli audiolibri terminati**: la libreria resta in ordine, con ripristino in qualsiasi momento dalla vista Archiviati
+- **Impostazioni personali**: ordinamento predefinito, sincronizzazione facoltativa dei progressi tra dispositivi e associazione tramite QR per l’app companion
 - **Salti tra i capitoli in M4B** (e nei metadati dei capitoli taggati), velocità di riproduzione da 0,5× a 4,0×
 - **Azioni in Files**: riproduzione in AudioCheck e riproduzione della cartella come album
 - **Sfogliatura per artisti, autori, generi, serie, cartelle, tag e preferiti**
@@ -377,6 +405,10 @@ Aplikacja webowa AudioCheck jest bezpłatna. Nie pobiera opłaty licencyjnej (AG
 - **Odtwarzanie wieloplikowych audiobooków jako jednej kolejki**: zapisywanie wznowienia dla każdego konta na serwerze
 - **Trwała kolejka odtwarzania**: opcjonalne wznawianie po otwarciu, funkcja „Continue listening” na stronie głównej i w widżecie pulpitu
 - **Tworzenie playlist**: synchronizacja ulubionych z gwiazdkami w Files
+- **Udostępnianie playlist**: innym użytkownikom i grupom na tym serwerze, z uprawnieniem do odczytu lub edycji
+- **Zakładki na pozycjach odsłuchu**: z notatkami i możliwością szybkiego powrotu do nich
+- **Archiwizowanie ukończonych audiobooków**: utrzymuje porządek w bibliotece, a przywrócić je można w każdej chwili z widoku „Zarchiwizowane”
+- **Ustawienia osobiste**: domyślne sortowanie, opcjonalna synchronizacja postępu między urządzeniami i parowanie kodem QR z aplikacją companion
 - **Przechodzenie między rozdziałami w M4B** (i w oznaczonych metadanych rozdziałów), prędkość odtwarzania od 0,5× do 4,0×
 - **Akcje w Files**: odtwarzanie w AudioCheck oraz odtwarzanie folderu jako albumu
 - **Przeglądanie według artystów, autorów, gatunków, serii, folderów, tagów i ulubionych**
@@ -426,6 +458,10 @@ Webbappen AudioCheck är kostnadsfri, utan licensavgift (AGPL-3.0-or-later) och 
 - Spela ljudböcker i flera filer som en enda kö. Återupptagen position sparas per konto på servern.
 - Behåll en beständig uppspelningskö. Återuppta vid öppning om du väljer det. Använd Continue listening påstartsidan och i instrumentpanelens widget.
 - Skapa spellistor. Synkronisera favoriter med stjärnorna i Files.
+- Dela spellistor med andra användare och grupper på den här servern, med läs- eller redigeringsbehörighet.
+- Bokmärk lyssningspositioner med anteckningar och hoppa tillbaka till dem.
+- Arkivera färdiga ljudböcker för att hålla biblioteket snyggt – återställ dem när som helst från vyn Arkiverade.
+- Personliga inställningar: standardsortering, valfri synkronisering av lyssningsförloppet mellan enheter och QR-parkoppling för följeslagarappen.
 - Hoppa mellan kapitel i M4B (och i kapitelmetadata som är taggade). Uppspelningshastighet från 0,5× till 4,0×.
 - Filåtgärder: Play in AudioCheck och Play folder as album.
 - Bläddra efter artister, författare, genrer, serier, mappar, taggar och favoriter.
@@ -475,6 +511,10 @@ Bruk AudioCheck gratis, uten lisensavgift (AGPL-3.0-or-later), og uten lisenspla
 - Spill lydbøker i flere filer som én kø. Gjenopptakelsesposisjonen lagres per konto på din server.
 - En varig avspillingskø, med gjenopptakelse ved åpning om du vil, og Fortsett å lytte på Hjem og i dashbordwidgeten.
 - Spillelister, med favoritter synkronisert mot stjernene i Files.
+- Del spillelister med andre brukere og grupper på denne serveren, med lese- eller redigeringstillatelse.
+- Sett bokmerker på lytteposisjoner med notater og hopp tilbake til dem.
+- Arkiver ferdiglyttede lydbøker for å holde biblioteket ryddig – gjenopprett dem når som helst fra visningen Arkivert.
+- Personlige innstillinger: standardsortering, valgfri fremdriftssynkronisering mellom enheter og QR-sammenkobling for ledsagerappen.
 - Hopp mellom kapitler i M4B og i merket kapittelmetadata. Avspillingshastighet fra 0,5 ganger til 4,0 ganger.
 - Files-handlinger: Spill i AudioCheck og Spill mappen som album.
 - Bla etter artister, forfattere, sjangre, serier, mapper, tagger og favoritter.
@@ -524,6 +564,10 @@ Utilize o AudioCheck sem custos. Não há taxa de licença (AGPL-3.0-or-later) e
 - **Audiolivros com vários ficheiros como uma única fila**; retoma guardada por conta no seu servidor
 - **Fila de reprodução duradoura**; retome ao abrir, se o escolher; use Continuar a ouvir no Início e no widget do painel
 - **Listas de reprodução**; sincronize os Favoritos com as estrelas do Files
+- **Partilha de listas de reprodução**; partilhe-as com outros utilizadores e grupos deste servidor, com permissão de leitura ou de edição
+- **Marcadores nas posições de audição**; adicione notas e salte de volta para elas
+- **Arquivo de audiolivros terminados**; mantém a biblioteca organizada, com restauro a qualquer momento a partir da vista Arquivados
+- **Definições pessoais**: ordenação predefinida, sincronização opcional do progresso entre dispositivos e emparelhamento por QR para a aplicação companheira
 - **Saltos entre capítulos em M4B** (e em metadados de capítulos etiquetados); velocidade de reprodução de 0,5× a 4,0×
 - **Ações do Files**: Reproduzir no AudioCheck e Reproduzir pasta como álbum
 - **Navegação por artistas, autores, géneros, séries, pastas, etiquetas e favoritos**
@@ -573,6 +617,10 @@ AudioCheck 網頁版免費使用，沒有授權費（AGPL-3.0-or-later），本�
 - **多檔案有聲書以單一佇列播放**：每位使用者帳戶的續播位置保存在伺服器上
 - **保留的播放佇列**：開啟時可選擇續播，並在首頁與儀表板小工具使用「繼續聆聽」
 - **建立播放清單**：將最愛與 Files 星號同步
+- **與使用者及群組分享播放清單**：可在此伺服器上授予讀取或編輯權限
+- **在聆聽位置加入書籤**：可附備註，隨時跳回該位置
+- **封存已聽完的有聲書**：讓書庫保持整潔，隨時可從「已歸檔」檢視還原
+- **個人設定**：預設排序、可選的跨裝置收聽進度同步，以及與配套應用的 QR 碼配對
 - **在 M4B 中跳轉章節**，也支援有章節標籤的中繼資料。播放速度可設為 0.5 倍到 4.0 倍
 - **檔案操作**：在 AudioCheck 播放檔案，或將資料夾以專輯方式播放
 - **依演出者、作者、類別、系列、資料夾、標籤與最愛瀏覽**
@@ -622,6 +670,10 @@ AudioCheck 免费使用，无许可证费（AGPL-3.0-or-later）。随附的网�
 - **多文件有声书按一个队列连续播放**：续播位置按账户保存在您的服务器上
 - **播放队列会保留下来**：打开应用时可选择续播，主页和仪表盘小组件都提供“继续收听”入口
 - **创建播放列表并同步收藏**：将 Favorites 与 Files 星标同步
+- **与其他用户和群组共享播放列表**：可在本服务器上授予只读或可编辑权限
+- **为收听位置添加书签**：可附备注，随时跳回该位置
+- **归档已听完的有声书**：让资料库保持整洁，随时可从“已归档”视图恢复
+- **个人设置**：默认排序、可选的跨设备收听进度同步，以及与配套应用的 QR 码配对
 - **跳转 M4B 章节并设置播放速度**：支持带标记的章节元数据，并可将播放速度设置为 0.5× 至 4.0×
 - **通过 Files 操作直接播放**：使用“在 AudioCheck 中播放”或“将文件夹作为专辑播放”
 - **按多维条件浏览内容**：按艺术家、作者、流派、系列、文件夹、标签和收藏浏览
@@ -671,6 +723,10 @@ AudioCheck web uygulaması ücretsizdir. Lisans ücreti yoktur (AGPL-3.0-or-late
 - **Çok dosyalı sesli kitapların tek kuyruk olarak oynatılması**: her hesap için devam noktası sunucuda saklanır
 - **Dayanıklı oynatma kuyruğu**: isterseniz açılışta devam etme, ana sayfada ve pano bileşeninde **Dinlemeye devam et**
 - **Çalma listesi oluşturma**: Favoriler, Files yıldızlarıyla eşitlenir
+- **Çalma listelerini paylaşma**: bu sunucudaki diğer kullanıcılar ve gruplarla, okuma veya düzenleme izniyle
+- **Dinleme konumlarına yer imi koyma**: notlarla birlikte, onlara geri atlayın
+- **Biten sesli kitapları arşivleme**: kütüphaneyi düzenli tutar; Arşivlendi görünümünden istediğinizde geri yükleyin
+- **Kişisel ayarlar**: varsayılan sıralama, aygıtlar arasında isteğe bağlı ilerleme eşitlemesi ve yardımcı uygulama için QR eşleştirme
 - **M4B'de bölümler arasında geçiş** (etiketli bölüm üst verilerinde de), oynatma hızı 0,5 ile 4,0 kat arasında
 - **Files eylemleri**: AudioCheck'te çal ve klasörü albüm olarak çal
 - **Sanatçılara, yazarlara, türlere, serilere, klasörlere, etiketlere ve favorilere göre gezinme**
@@ -720,6 +776,10 @@ Bu uygulamayı gerçek kullanımla geliştiriyoruz. Hata raporları, pürüzler 
 - Многочастные аудиокниги как одна очередь; прогресс по каждой учётной записи на сервере
 - Постоянная очередь; необязательное продолжение при открытии; дальнейшее прослушивание на главной и в виджете панели
 - Плейлисты; избранное синхронно со звёздами в Файлах
+- Общий доступ к плейлистам для других пользователей и групп на этом сервере; с правом чтения или редактирования
+- Закладки на позициях прослушивания с заметками; быстрый возврат к ним
+- Архивирование прослушанных аудиокниг; библиотека остаётся аккуратной, восстановить их можно в любой момент из вида «В архиве»
+- Личные настройки: сортировка по умолчанию, необязательная синхронизация прогресса между устройствами и сопряжение по QR-коду для приложения-компаньона
 - Переходы по главам в M4B; скорость 0,5×–4,0×
 - Действия в Файлах: воспроизвести в AudioCheck, воспроизвести папку как альбом
 - **Поиск по критериям**: исполнители, авторы, жанры, серии, папки, теги и избранное
@@ -763,6 +823,7 @@ Bu uygulamayı gerçek kullanımla geliştiriyoruz. Hata raporları, pürüzler 
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/04.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/05.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/06.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/07.png</screenshot>
 	<version>1.3.19</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="info@software-by-design.de" homepage="https://nextcloud.software-by-design.de">Software by Design GbR</author>

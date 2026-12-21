@@ -102,7 +102,7 @@ const THEMES = ['light', 'dark', 'light-highcontrast', 'dark-highcontrast'];
  * Enable exactly one user theme through the theming OCS API and reload.
  * `light` is the instance default, so it is reached by deleting all themes.
  * @param {import('@playwright/test').Page} page
- * @param {'light'|'dark'} themeId
+ * @param {'light'|'dark'|'light-highcontrast'|'dark-highcontrast'} themeId
  */
 async function setUserTheme(page, themeId) {
 	const problems = await page.evaluate(async ({ target, all }) => {
@@ -166,6 +166,49 @@ async function resetUserTheme(page) {
 }
 
 /**
+ * Switch the fixture user's account language through the provisioning user
+ * edit API (same write the personal-info settings form performs). Used for
+ * the `longest` matrix state: the app's reference long-locale is German.
+ * Always paired with resetUserLanguage. The fixture user must be an admin —
+ * self-editing language via this endpoint requires it.
+ * @param {import('@playwright/test').Page} page
+ * @param {string} lang two-letter code, e.g. 'de' | 'en'
+ */
+async function setUserLanguage(page, lang) {
+	const res = await page.evaluate(async (target) => {
+		const token = (window.OC && window.OC.requestToken)
+			|| document.querySelector('head[data-requesttoken]')?.getAttribute('data-requesttoken')
+			|| '';
+		const uid = (window.OC && window.OC.getCurrentUser && window.OC.getCurrentUser().uid)
+			|| document.querySelector('head[data-user]')?.getAttribute('data-user')
+			|| '';
+		if (!uid) {
+			return { status: 0, error: 'no current user in page' };
+		}
+		const r = await fetch(`/ocs/v2.php/cloud/users/${encodeURIComponent(uid)}`, {
+			method: 'PUT',
+			credentials: 'same-origin',
+			headers: {
+				requesttoken: token,
+				'OCS-APIRequest': 'true',
+				'Content-Type': 'application/x-www-form-urlencoded',
+			},
+			body: `key=language&value=${encodeURIComponent(target)}`,
+		});
+		return { status: r.status };
+	}, lang);
+	if (res.status !== 200) {
+		throw new Error(`language switch to "${lang}" failed: ${res.error || `HTTP ${res.status}`}`);
+	}
+	await page.goto(page.url(), { waitUntil: 'domcontentloaded' });
+}
+
+/** @param {import('@playwright/test').Page} page */
+async function resetUserLanguage(page) {
+	await setUserLanguage(page, 'en');
+}
+
+/**
  * Emulate one Nextcloud user theme on the current page without persisting it
  * (classes/attributes are exactly what the server emits for that theme).
  * @param {import('@playwright/test').Page} page
@@ -214,5 +257,7 @@ module.exports = {
 	waitForSettled,
 	setUserTheme,
 	resetUserTheme,
+	setUserLanguage,
+	resetUserLanguage,
 	applyThemeClass,
 };

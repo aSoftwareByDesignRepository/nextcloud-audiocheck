@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.3.19 - 2026-12-21
+
+### Added
+
+- Share playlists with other users and groups on the server, with read or edit permission, plus a "Shared with me" overview
+- Bookmarks: save listening positions with notes from the player and manage them in a dedicated view
+- Archive finished audiobooks to keep the library tidy; restore them from the Archived view
+- Personal settings page: default sort order for track lists and collections, optional cross-device progress sync (continuity), and QR pairing for the companion app
+- Book-order sorting for track lists ("track" sort: disc number, track number, natural title)
+- Series filter on the collections API (`GET /api/collections?series=<name>`)
+- Unified search provider, activity entries and notifications for shares and scan failures
+- Screenshot matrix extended with long-locale and high-contrast cells
+
+### Changed
+
+- Playlists now allow the same track more than once (the unique constraint was dropped); reordering remains stable
+- User deletion now also purges shares, continuity data, bookmarks and archived markers
+
+### Fixed
+
+- Scan-failure notifications were never wired into the scan service and could not fire
+
 ## 1.3.18 - 2026-12-19
 
 ### Fixed

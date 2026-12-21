@@ -72,6 +72,21 @@ final class SeriesCollectionFilterIntegrationTest extends TestCase
 
 		$none = $library->listCollections($uid, 'audiobook', null, LibraryService::SORT_TITLE, 1, 50, \OCA\AudioCheck\Util\CollectionIdentity::ARCHIVED_EXCLUDE, 'No Such Series');
 		$this->assertSame(0, $none['total']);
+
+		// RI-03-AC-3: an archived book drops out of the series list and count
+		// by default; archived=include still sees it.
+		$wok = array_values(array_filter($stormlight['items'], static fn (array $c): bool => $c['title'] === 'The Way of Kings'))[0];
+		/** @var \OCA\AudioCheck\Service\ArchiveService $archive */
+		$archive = \OC::$server->get(\OCA\AudioCheck\Service\ArchiveService::class);
+		$archive->archive($uid, $wok['key']);
+
+		$after = $library->listCollections($uid, 'audiobook', null, LibraryService::SORT_TITLE, 1, 50, \OCA\AudioCheck\Util\CollectionIdentity::ARCHIVED_EXCLUDE, 'Stormlight Archive');
+		$this->assertSame(1, $after['total'], 'archived book must leave the series count');
+		$this->assertSame('Words of Radiance', $after['items'][0]['title']);
+
+		$incl = $library->listCollections($uid, 'audiobook', null, LibraryService::SORT_TITLE, 1, 50, \OCA\AudioCheck\Util\CollectionIdentity::ARCHIVED_INCLUDE, 'Stormlight Archive');
+		$this->assertSame(2, $incl['total'], 'archived=include still lists the archived book');
+		$archive->purgeUser($uid);
 	}
 
 	private function createUser(): string

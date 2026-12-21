@@ -34,6 +34,8 @@ const {
 	waitForSurface,
 	setUserTheme,
 	resetUserTheme,
+	setUserLanguage,
+	resetUserLanguage,
 } = require('./helpers/matrix.js');
 const { pngStats } = require('./helpers/png-sanity.js');
 const { login, resolveE2eCreds } = require('../tests/e2e/helpers/auth.js');
@@ -125,8 +127,9 @@ async function cleanupPlaylistFixture(browser) {
  * decode it and prove it is not a blank frame, then record the shot.
  */
 async function captureCell(page, surface, state, vp, theme) {
-	const cellName = `${surface.id} ${state} @${vp.name}${theme === 'dark' ? ' dark' : ''}`;
-	const fileName = `${MANIFEST.prefix}-${surface.id}-${state}-${vp.name}${theme === 'dark' ? '-dark' : ''}.png`;
+	const themeSuffix = theme === 'dark' ? '-dark' : theme === 'hc' ? '-hc' : '';
+	const cellName = `${surface.id} ${state} @${vp.name}${themeSuffix ? ' ' + theme : ''}`;
+	const fileName = `${MANIFEST.prefix}-${surface.id}-${state}-${vp.name}${themeSuffix}.png`;
 	try {
 		await page.setViewportSize({ width: vp.width, height: vp.height });
 		const url = appUrl(resolveSurfacePath(surface, fixtures.playlistId));
@@ -211,6 +214,10 @@ test.describe('SCREENSHOT_MATRIX capture', () => {
 	for (const surface of MANIFEST.surfaces) {
 		test(`capture ${surface.id} (light)`, async ({ page }) => {
 			for (const state of surface.states) {
+				// 'longest' runs under the long-locale pass below, not here.
+				if (state === 'longest') {
+					continue;
+				}
 				for (const vp of MANIFEST.viewports) {
 					await captureCell(page, surface, state, vp, 'light');
 				}
@@ -237,6 +244,75 @@ test.describe('SCREENSHOT_MATRIX capture', () => {
 	test('restores the fixture user theme', async ({ page }) => {
 		await page.goto(`${APP}/`, { waitUntil: 'domcontentloaded' });
 		await resetUserTheme(page);
+	});
+
+	// UX-06-AC-8: the matrix must also hold under the longest strings in
+	// Light, Dark and High Contrast. 'longest' = the reference long-locale
+	// (German) applied through the real provisioning user-edit API; 'hc' =
+	// the real light-highcontrast user theme — never a CSS overlay.
+
+	test('switches the fixture user to high-contrast theme', async ({ page }) => {
+		await page.goto(`${APP}/`, { waitUntil: 'domcontentloaded' });
+		await setUserTheme(page, 'light-highcontrast');
+	});
+
+	for (const surface of MANIFEST.surfaces) {
+		if (!surface.hc) {
+			continue;
+		}
+		test(`capture ${surface.id} (hc)`, async ({ page }) => {
+			const vp = MANIFEST.viewports.find((v) => v.name === 'desktop');
+			await captureCell(page, surface, 'current', vp, 'hc');
+		});
+	}
+
+	test('switches the fixture user to the longest locale', async ({ page }) => {
+		await page.goto(`${APP}/`, { waitUntil: 'domcontentloaded' });
+		await setUserLanguage(page, 'de');
+	});
+
+	for (const surface of MANIFEST.surfaces) {
+		if (!surface.hc) {
+			continue;
+		}
+		test(`capture ${surface.id} (longest hc)`, async ({ page }) => {
+			const vp = MANIFEST.viewports.find((v) => v.name === 'desktop');
+			await captureCell(page, surface, 'longest', vp, 'hc');
+		});
+	}
+
+	test('longest: back to light theme', async ({ page }) => {
+		await page.goto(`${APP}/`, { waitUntil: 'domcontentloaded' });
+		await resetUserTheme(page);
+	});
+
+	for (const surface of MANIFEST.surfaces) {
+		test(`capture ${surface.id} (longest light)`, async ({ page }) => {
+			for (const vp of MANIFEST.viewports) {
+				await captureCell(page, surface, 'longest', vp, 'light');
+			}
+		});
+	}
+
+	test('longest: dark theme', async ({ page }) => {
+		await page.goto(`${APP}/`, { waitUntil: 'domcontentloaded' });
+		await setUserTheme(page, 'dark');
+	});
+
+	for (const surface of MANIFEST.surfaces) {
+		if (!surface.darkAllStates) {
+			continue;
+		}
+		test(`capture ${surface.id} (longest dark)`, async ({ page }) => {
+			const vp = MANIFEST.viewports.find((v) => v.name === 'desktop');
+			await captureCell(page, surface, 'longest', vp, 'dark');
+		});
+	}
+
+	test('restores theme + locale', async ({ page }) => {
+		await page.goto(`${APP}/`, { waitUntil: 'domcontentloaded' });
+		await resetUserTheme(page);
+		await resetUserLanguage(page);
 	});
 
 	test('every declared cell was captured', async () => {

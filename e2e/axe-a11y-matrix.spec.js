@@ -34,7 +34,7 @@ const { login, resolveE2eCreds } = require('../tests/e2e/helpers/auth.js');
 
 const APP = '/apps/audiocheck';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
-const THEMES = ['light', 'dark'];
+const THEMES = ['light', 'dark', 'light-highcontrast'];
 // The axe matrix always scans at desktop width; responsive coverage is the
 // screenshot matrix's job.
 const AXE_VIEWPORT = { width: 1280, height: 800 };

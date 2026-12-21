@@ -8,6 +8,8 @@ use OCA\AudioCheck\Exception\ValidationException;
 use OCA\AudioCheck\Service\ArchiveService;
 use OCA\AudioCheck\Service\FileAccessService;
 use OCA\AudioCheck\Service\LibraryService;
+use OCA\AudioCheck\Service\PlaylistService;
+use OCA\AudioCheck\Service\PlayQueueService;
 use OCA\AudioCheck\Service\ScanService;
 use OCA\AudioCheck\Tests\Shim\IntegrationTestUsers;
 use OCA\AudioCheck\Util\CollectionIdentity;
@@ -41,7 +43,11 @@ final class ArchiveIntegrationTest extends TestCase
 	{
 		$this->purgeArchiveRows(self::USER_A);
 		$this->purgeArchiveRows(self::USER_B);
+		IntegrationTestUsers::clearSession();
 		IntegrationTestUsers::remove(self::USER_A, self::USER_B);
+		if (class_exists(\OC_Util::class)) {
+			\OC_Util::tearDownFS();
+		}
 		parent::tearDown();
 	}
 
@@ -218,6 +224,40 @@ final class ArchiveIntegrationTest extends TestCase
 			$library->listTracks(self::USER_B, 'audiobook', null, LibraryService::SORT_TITLE, 1, 50)['items'],
 			"B's tracks are unaffected by A's archive",
 		);
+	}
+
+	public function testArchiveLeavesPlaylistItemsAndQueueUnchanged(): void
+	{
+		// UX-02-AC-3 (server half): archive is a visibility flag only — the
+		// collection's files keep their playlist entries and queue rows.
+		$fixture = $this->seedCollection(self::USER_A, 'ArchLib', ['t1.mp3', 't2.mp3']);
+		[$fileA, $fileB] = $fixture['fileIds'];
+
+		/** @var PlaylistService $playlists */
+		$playlists = \OC::$server->get(PlaylistService::class);
+		$playlist = $playlists->createPlaylist(self::USER_A, 'Road trip');
+		$playlist = $playlists->addItem(self::USER_A, (int)$playlist['id'], $fileA);
+		$itemId = (int)$playlist['items'][0]['id'];
+
+		/** @var PlayQueueService $queue */
+		$queue = \OC::$server->get(PlayQueueService::class);
+		$queue->saveQueue(self::USER_A, [$fileA, $fileB], 0, 100, false, 'off');
+
+		$archive = $this->archiveService();
+		$archive->archive(self::USER_A, $fixture['key'], 'Book');
+
+		$items = $playlists->getPlaylist(self::USER_A, (int)$playlist['id'])['items'];
+		self::assertCount(1, $items, 'playlist entry survives archiving its collection');
+		self::assertSame($itemId, (int)$items[0]['id']);
+		self::assertCount(2, $queue->getQueue(self::USER_A)['items'], 'queue rows survive archiving');
+
+		$archive->restore(self::USER_A, $fixture['key']);
+		self::assertCount(1, $playlists->getPlaylist(self::USER_A, (int)$playlist['id'])['items'], 'restore leaves the playlist intact');
+		self::assertCount(2, $queue->getQueue(self::USER_A)['items'], 'restore leaves the queue intact');
+
+		// Cleanup so the shared queue/playlist tables stay empty for other tests.
+		$queue->clearQueue(self::USER_A);
+		$playlists->deletePlaylist(self::USER_A, (int)$playlist['id']);
 	}
 
 	public function testPurgeUserRemovesArchiveRows(): void

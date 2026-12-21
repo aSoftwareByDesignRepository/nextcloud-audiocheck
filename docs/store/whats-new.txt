@@ -1,3 +1,7 @@
-AudioCheck 1.3.18
+AudioCheck 1.3.19
 
-- Large folders (more than 1000 tracks) no longer hit the database query limit when loading listened state.
+- Share playlists with other users and groups on your server — read or edit
+- Bookmark listening positions with notes and jump back to them
+- Archive finished audiobooks; restore them anytime from the Archived view
+- Personal settings: default sort order, optional cross-device progress sync, QR pairing for the companion app
+- Playlists can now contain the same track more than once
