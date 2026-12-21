@@ -158,6 +158,7 @@ class ApiController extends Controller
 				(int)($params['page'] ?? 1),
 				(int)($params['limit'] ?? 50),
 				$this->archivedFilterParam(),
+				isset($params['series']) ? (string)$params['series'] : null,
 			);
 		});
 	}

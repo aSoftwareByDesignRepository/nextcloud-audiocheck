@@ -41,6 +41,7 @@ config/config.php
 # Build / release artifacts
 build/
 appinfo/signature.json
+appinfo/tree-manifest.sha256
 
 # Playwright / E2E
 .auth/

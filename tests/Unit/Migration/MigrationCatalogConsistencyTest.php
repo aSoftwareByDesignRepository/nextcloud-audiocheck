@@ -72,5 +72,6 @@ final class MigrationCatalogConsistencyTest extends TestCase
 		self::assertContains('Version1010Date20261220100000.php', $names);
 		self::assertContains('Version1011Date20261220110000.php', $names);
 		self::assertContains('Version1012Date20261220120000.php', $names);
+		self::assertContains('Version1013Date20261221120000.php', $names);
 	}
 }

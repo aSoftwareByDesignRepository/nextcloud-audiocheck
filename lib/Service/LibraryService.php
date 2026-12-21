@@ -495,7 +495,7 @@ class LibraryService
 	/**
 	 * @return array{items:list<array<string,mixed>>,total:int,page:int,limit:int}
 	 */
-	public function listCollections(string $userId, ?string $kind, ?string $q, string $sort, int $page, int $limit, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE): array
+	public function listCollections(string $userId, ?string $kind, ?string $q, string $sort, int $page, int $limit, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE, ?string $series = null): array
 	{
 		$page = max(1, $page);
 		$limit = min(100, max(1, $limit));
@@ -537,6 +537,9 @@ class LibraryService
 		], $q);
 
 		$this->applyArchivedFilter($qb, $userId, $archived);
+		if ($series !== null && trim($series) !== '') {
+			$qb->andWhere($qb->expr()->eq('m.series', $qb->createNamedParameter(trim($series))));
+		}
 
 		$sortCol = match ($sort) {
 			self::SORT_ARTIST => 'album_artist',
@@ -546,7 +549,7 @@ class LibraryService
 		};
 		$qb->orderBy($sortCol, ($sort === self::SORT_ADDED || $sort === self::SORT_PLAYED) ? 'DESC' : 'ASC');
 
-		$total = $this->countCollectionGroups($userId, $kind, $q, $archived);
+		$total = $this->countCollectionGroups($userId, $kind, $q, $archived, $series);
 
 		$qb->setMaxResults($limit)->setFirstResult($offset);
 		$result = $qb->executeQuery();
@@ -1356,7 +1359,7 @@ class LibraryService
 		return $track;
 	}
 
-	private function countCollectionGroups(string $userId, ?string $kind, ?string $q, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE): int
+	private function countCollectionGroups(string $userId, ?string $kind, ?string $q, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE, ?string $series = null): int
 	{
 		$albumExpr = $this->effectiveAlbumSql();
 		$albumArtistExpr = $this->effectiveAlbumArtistSql();
@@ -1380,6 +1383,9 @@ class LibraryService
 			$qb->createFunction($this->effectiveAlbumArtistNormSql()),
 		], $q);
 		$this->applyArchivedFilter($qb, $userId, $archived);
+		if ($series !== null && trim($series) !== '') {
+			$qb->andWhere($qb->expr()->eq('m.series', $qb->createNamedParameter(trim($series))));
+		}
 
 		$result = $qb->executeQuery();
 		$total = 0;
