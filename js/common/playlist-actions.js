@@ -671,6 +671,18 @@
 							() => openBuildPlaylistFromCollection(collectionKey, title || t('audiocheck', 'Collection')),
 						));
 					}
+					if (collectionKey && meta && meta.kind === 'audiobook' && window.AudioCheckArchiveUi) {
+						AudioCheckArchiveUi.mountDetailAction(more, {
+							collectionKey,
+							label: title || '',
+							kind: 'audiobook',
+							fullyListened: !!listenedCounts.fullyListened,
+						}, () => {
+							if (typeof closeModal === 'function') closeModal(true);
+						});
+						const archBtn = more.querySelector('.ac-collection-detail__archive');
+						if (archBtn) archBtn.classList.add('ac-btn--text');
+					}
 					root.appendChild(more);
 				}
 

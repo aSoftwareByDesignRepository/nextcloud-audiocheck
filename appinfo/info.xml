@@ -780,6 +780,7 @@ Bu uygulamayı gerçek kullanımla geliştiriyoruz. Hata raporları, pürüzler 
 	</dependencies>
 	<settings>
 		<admin>OCA\AudioCheck\Settings\AdminSettings</admin>
+		<personal>OCA\AudioCheck\Settings\PersonalSettings</personal>
 	</settings>
 	<commands>
 		<command>OCA\AudioCheck\Command\UpgradeBackupCommand</command>
@@ -790,6 +791,8 @@ Bu uygulamayı gerçek kullanımla geliştiriyoruz. Hata raporları, pürüzler 
 	</commands>
 	<background-jobs>
 		<job>OCA\AudioCheck\BackgroundJob\ScanSchedulerJob</job>
+		<job>OCA\AudioCheck\BackgroundJob\BookmarkIdentityRepairJob</job>
+		<job>OCA\AudioCheck\BackgroundJob\ContinuityRetentionJob</job>
 	</background-jobs>
 	<repair-steps>
 		<install>

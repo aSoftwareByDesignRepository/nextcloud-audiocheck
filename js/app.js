@@ -56,7 +56,9 @@
 		const params = new URLSearchParams(location.search);
 		const deepFileId = parseInt(params.get('fileId') || '0', 10);
 		const deepFolderId = parseInt(params.get('folderId') || '0', 10);
-		const hasDeepLink = deepFileId > 0 || deepFolderId > 0;
+		// IN-02: unified-search results deep-link ?q= → Browse pre-filtered.
+		const deepQuery = String(params.get('q') || '').trim();
+		const hasDeepLink = deepFileId > 0 || deepFolderId > 0 || deepQuery.length > 0;
 
 		// Start restore immediately — do not wait for prefs. Waiting allowed
 		// setSpeed() to wipe sessionStorage before restore could read it.
@@ -102,6 +104,20 @@
 						AudioCheckMessaging.toast(t('audiocheck', 'Playing folder: {name}', { name: r.folderName }));
 					}
 				}).catch(() => AudioCheckMessaging.toast(t('audiocheck', 'File unavailable.'), 'error'));
+				return;
+			}
+
+			// ?q= from unified search / external links → Browse pre-filtered.
+			if (deepQuery.length > 0) {
+				const gs = window.AudioCheckGlobalSearch;
+				if (gs) {
+					if (typeof gs.setQueryImmediate === 'function') {
+						gs.setQueryImmediate(deepQuery);
+					} else {
+						gs.setQuery(deepQuery);
+					}
+				}
+				AudioCheckRouter.navigate('browse', {}, true);
 			}
 		}
 

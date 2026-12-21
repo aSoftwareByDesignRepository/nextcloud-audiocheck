@@ -8,6 +8,7 @@ use OCA\AudioCheck\AppInfo\Application;
 use OCA\AudioCheck\Exception\InternalErrorException;
 use OCA\AudioCheck\Exception\NotFoundException;
 use OCA\AudioCheck\Exception\ValidationException;
+use OCA\AudioCheck\Util\CollectionIdentity;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\DB\Exception as DBException;
 use OCP\DB\QueryBuilder\IQueryBuilder;
@@ -46,12 +47,24 @@ class PlaybackStateService
 				$qb->expr()->eq('t.file_id', 'ps.file_id'),
 			))
 			->leftJoin('t', 'ac_file_meta', 'm', $qb->expr()->eq('t.meta_id', 'm.id'))
+			// lib resolves the collection kind for the archive filter. It is a
+			// LEFT join and intentionally not restricted to lib.enabled = 1:
+			// disabling a library must not resurrect an archived book here.
+			->leftJoin('t', 'ac_libraries', 'lib', $qb->expr()->andX(
+				$qb->expr()->eq('lib.id', 't.library_id'),
+				$qb->expr()->eq('lib.user_id', 't.user_id'),
+			))
 			->where($qb->expr()->eq('ps.user_id', $qb->createNamedParameter($userId)))
 			->andWhere($qb->expr()->eq('ps.finished', $qb->createNamedParameter(0, \PDO::PARAM_INT)))
 			->andWhere($qb->expr()->eq('ps.listened', $qb->createNamedParameter(0, \PDO::PARAM_INT)))
 			->andWhere($qb->expr()->gt('ps.position_ms', $qb->createNamedParameter(0, \PDO::PARAM_INT)))
 			->orderBy('ps.updated_at', 'DESC')
 			->setMaxResults($limit);
+		// UX-02: archived collections never surface in Continue listening.
+		// Rows whose track is not indexed (t/m NULL) never match an archive
+		// row, so they are unaffected.
+		CollectionIdentity::leftJoinArchived($qb, $userId);
+		$qb->andWhere($qb->expr()->isNull('ac_arch.id'));
 		$result = $qb->executeQuery();
 		$items = [];
 		while ($row = $result->fetch()) {

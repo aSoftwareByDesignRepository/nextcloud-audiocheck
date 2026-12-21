@@ -45,10 +45,16 @@ final class UninstallDropTables implements IRepairStep
 	 * Kept in sync by the DB-standards linter.
 	 */
 	public const TABLES = [
+		'ac_archived_collections',
+		'ac_bookmarks',
+		'ac_continuity_playlist_items',
+		'ac_continuity_playlists',
+		'ac_continuity_progress',
 		'ac_file_meta',
 		'ac_libraries',
 		'ac_play_state',
 		'ac_playlist_items',
+		'ac_playlist_shares',
 		'ac_playlists',
 		'ac_queue',
 		'ac_queue_items',

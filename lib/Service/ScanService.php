@@ -40,6 +40,10 @@ class ScanService
 		private IJobList $jobList,
 		private IConfig $config,
 		private LoggerInterface $logger,
+		// Optional for BC with pre-IN-04 wiring; when null, scan failures only
+		// land in the status row (no user notification).
+		private ?ShareNotificationService $shareNotifications = null,
+		private ?BookmarkService $bookmarks = null,
 	) {
 	}
 
@@ -171,6 +175,10 @@ class ScanService
 		$walkStack = $isResume ? $cursor['walkStack'] : [];
 
 		$processed = 0;
+		$roots = [];
+		// Tracks the library root being walked so a failure notification can
+		// name the library instead of dumping a stack trace (IN-04-AC-1).
+		$activeLibraryPath = null;
 
 		try {
 			$roots = $this->listLibraryRoots($userId);
@@ -186,6 +194,7 @@ class ScanService
 
 			for ($ri = $rootIdx; $ri < count($roots); $ri++) {
 				$root = $roots[$ri];
+				$activeLibraryPath = (string)($root['folder_path'] ?? '');
 				if (!(int)($root['enabled'] ?? 1)) {
 					continue;
 				}
@@ -254,6 +263,16 @@ class ScanService
 			$this->clearCursor($userId);
 			$this->logger->error('AudioCheck scan failed', ['userId' => $userId, 'exception' => $e]);
 			$this->setStatus($userId, self::STATUS_IDLE, mb_substr($e->getMessage(), 0, 1000));
+			// IN-04-AC-1/2: one notification per failed scan run, ≤1 per 6 h per
+			// user; emission failures are swallowed inside the service.
+			$libraryLabel = $activeLibraryPath;
+			if ($libraryLabel === null || $libraryLabel === '') {
+				$libraryLabel = isset($roots[0]) ? (string)($roots[0]['folder_path'] ?? '') : '';
+			}
+			if ($libraryLabel === '') {
+				$libraryLabel = 'AudioCheck';
+			}
+			$this->shareNotifications()?->notifyScanFailed($userId, $libraryLabel);
 		}
 	}
 
@@ -1216,6 +1235,8 @@ class ScanService
 				->andWhere($dq->expr()->eq('file_id', $dq->createNamedParameter($fileId, \PDO::PARAM_INT)));
 			$dq->executeStatement();
 		}
+
+		$this->bookmarks?->purgeFile($userId, $fileId);
 	}
 
 	public function purgeUserData(string $userId): void
@@ -1262,5 +1283,28 @@ class ScanService
 			->where($qb->expr()->eq('id', $qb->createNamedParameter($libraryId, \PDO::PARAM_INT)))
 			->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($userId)));
 		$qb->executeStatement();
+	}
+
+	/**
+	 * ShareNotificationService is an OPTIONAL ctor dependency: the pre-IN-04
+	 * Application.php factory did not pass it. While that wiring is pending
+	 * this accessor lazily asks the server container (the service is fully
+	 * autowireable); once the factory passes it explicitly this path never
+	 * runs. Resolution failures degrade to "no notification" — the scan
+	 * status row still records the failure either way.
+	 */
+	private function shareNotifications(): ?ShareNotificationService
+	{
+		if ($this->shareNotifications === null && class_exists(\OC::class) && \OC::$server !== null) {
+			try {
+				$resolved = \OC::$server->get(ShareNotificationService::class);
+				if ($resolved instanceof ShareNotificationService) {
+					$this->shareNotifications = $resolved;
+				}
+			} catch (\Throwable) {
+				// Notification pipeline not resolvable → skip emission.
+			}
+		}
+		return $this->shareNotifications;
 	}
 }

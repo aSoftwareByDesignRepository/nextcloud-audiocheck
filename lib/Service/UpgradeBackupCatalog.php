@@ -36,10 +36,16 @@ final class UpgradeBackupCatalog
 
 	/** @var list<string> */
 	public const BACKUP_TABLES = [
+		'ac_archived_collections',
+		'ac_bookmarks',
+		'ac_continuity_playlist_items',
+		'ac_continuity_playlists',
+		'ac_continuity_progress',
 		'ac_file_meta',
 		'ac_libraries',
 		'ac_play_state',
 		'ac_playlist_items',
+		'ac_playlist_shares',
 		'ac_playlists',
 		'ac_queue',
 		'ac_queue_items',
@@ -50,10 +56,16 @@ final class UpgradeBackupCatalog
 
 	/** @var list<string> */
 	public const RESTORE_TABLE_ORDER = [
+		'ac_archived_collections',
+		'ac_bookmarks',
+		'ac_continuity_playlist_items',
+		'ac_continuity_playlists',
+		'ac_continuity_progress',
 		'ac_file_meta',
 		'ac_libraries',
 		'ac_play_state',
 		'ac_playlist_items',
+		'ac_playlist_shares',
 		'ac_playlists',
 		'ac_queue',
 		'ac_queue_items',

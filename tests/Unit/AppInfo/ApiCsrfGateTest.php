@@ -29,6 +29,13 @@ final class ApiCsrfGateTest extends TestCase
 		'searchGroups',
 		'getAppPolicy',
 		'getLibrarySyncState',
+		// Part II traits (lib/Controller/*ApiTrait.php)
+		'listArchived',
+		'listBookmarks',
+		'listPlaylistShares',
+		'listSharedWithMePlaylists',
+		'searchSharees',
+		'getContinuity',
 	];
 
 	private const MUTATION_METHODS = [
@@ -59,6 +66,20 @@ final class ApiCsrfGateTest extends TestCase
 		'setFolderPathListened',
 		'setFolderListened',
 		'saveAppPolicy',
+		// Part II traits (lib/Controller/*ApiTrait.php)
+		'archiveCollection',
+		'restoreArchived',
+		'createBookmark',
+		'updateBookmark',
+		'deleteBookmark',
+		'createPlaylistShare',
+		'updatePlaylistShare',
+		'deletePlaylistShare',
+		'syncContinuityProgress',
+		'syncContinuityPlaylists',
+		'syncContinuityBookmarks',
+		'deleteContinuityPlaylist',
+		'deleteContinuity',
 	];
 
 	public function testReadMethodsDeclareNoCsrfRequired(): void
@@ -87,9 +108,17 @@ final class ApiCsrfGateTest extends TestCase
 
 	private function controllerSource(): string
 	{
-		$path = dirname(__DIR__, 3) . '/lib/Controller/ApiController.php';
-		$source = file_get_contents($path);
-		$this->assertIsString($source);
+		$dir = dirname(__DIR__, 3) . '/lib/Controller';
+		$files = array_merge(
+			[$dir . '/ApiController.php'],
+			glob($dir . '/*ApiTrait.php') ?: [],
+		);
+		$source = '';
+		foreach ($files as $path) {
+			$chunk = file_get_contents($path);
+			$this->assertIsString($chunk);
+			$source .= $chunk;
+		}
 
 		return $source;
 	}

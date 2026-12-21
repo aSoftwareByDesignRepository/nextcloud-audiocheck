@@ -26,7 +26,7 @@ final class LibraryServicePaginationTest extends TestCase
 
 	public function testListFacetsPaginatesViaHelper(): void
 	{
-		$this->assertStringContainsString('public function listFacets(string $userId, string $type, ?string $q, ?string $kind = null, int $page = 1, int $limit = 0)', $this->source);
+		$this->assertStringContainsString('public function listFacets(string $userId, string $type, ?string $q, ?string $kind = null, int $page = 1, int $limit = 0, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE)', $this->source);
 		$this->assertStringContainsString('private function paginateFacetItems', $this->source);
 	}
 }

@@ -8,6 +8,8 @@
 		: window.AudioCheckTrackListUi);
 	const GS = () => window.AudioCheckGlobalSearch;
 	const LPU = () => window.AudioCheckLibraryPageUi;
+	const SP = () => window.AudioCheckSortPrefs;
+	const AU = () => window.AudioCheckArchiveUi;
 	const PAGE_SIZE = 48;
 	const FACET_LIST_PAGE_SIZE = 48;
 	const PLAY_ALL_PAGE_SIZE = 100;
@@ -51,19 +53,24 @@
 	 * @param {string} [config.sortArtistLabel]
 	 * @param {string} [config.emptyIcon]
 	 * @param {string} [config.idPrefix]
+	 * @param {boolean} [config.archivedTab]  render an "Archived (n)" tab (UX-02)
+	 * @param {boolean} [config.archiveCollections]  archive affordance on collection cards
 	 */
 	function registerMediaLibraryPage(config) {
 		const idPrefix = config.idPrefix || ('ac-' + config.viewId);
 		const emptyIcon = config.emptyIcon || 'music';
 		const sortArtistLabel = config.sortArtistLabel || t('audiocheck', 'Artist');
+		const archivedTab = !!(config.archivedTab && AU());
 
 		AudioCheckRouter.register(config.viewId, {
-			render() {
+			render(params) {
 				const frag = document.createDocumentFragment();
 				const body = C.el('div', { className: 'ac-page-body ac-media-library-page ac-facet-browse-page ac-library-browse-page' });
 
 				let activeTab = config.tabs[0].id;
-				let sort = 'title';
+				let sort = SP() ? SP().initialTrackSort() : 'title';
+				let collectionSort = SP() ? SP().initialCollectionSort() : 'added';
+				let archivedCount = 0;
 				let hideListened = false;
 				let page = 1;
 				let total = 0;
@@ -151,14 +158,31 @@
 					if (!toolbar || !LPU()) return;
 					toolbar.replaceChildren();
 					const filtersRow = C.el('div', { className: 'ac-library-filters' });
-					if (tabId !== 'folders') {
+					if (tabId === 'tracks') {
 						filtersRow.appendChild(LPU().buildSortChipRow({
 							sort,
-							options: LPU().defaultSortOptions(sortArtistLabel),
+							options: SP() ? SP().trackSortOptions(sortArtistLabel) : LPU().defaultSortOptions(sortArtistLabel),
+							defaultValue: SP() ? SP().currentTrackPref() : undefined,
+							defaultTitle: t('audiocheck', 'Saved as your default sort for track lists'),
 							groupLabel: t('audiocheck', 'Sort by'),
 							compact: true,
 							onChange: (nextSort) => {
 								sort = nextSort;
+								if (SP()) SP().persistTrackSort(nextSort);
+								loadTab(tabId, true);
+							},
+						}));
+					} else if (tabId !== 'folders' && tabId !== 'archived') {
+						filtersRow.appendChild(LPU().buildSortChipRow({
+							sort: collectionSort,
+							options: SP() ? SP().collectionSortOptions(sortArtistLabel) : LPU().defaultSortOptions(sortArtistLabel),
+							defaultValue: SP() ? SP().currentCollectionPref() : undefined,
+							defaultTitle: t('audiocheck', 'Saved as your default sort for collections'),
+							groupLabel: t('audiocheck', 'Sort by'),
+							compact: true,
+							onChange: (nextSort) => {
+								collectionSort = nextSort;
+								if (SP()) SP().persistCollectionSort(nextSort);
 								loadTab(tabId, true);
 							},
 						}));
@@ -378,7 +402,7 @@
 					status.textContent = t('audiocheck', 'Loading…');
 					C.setBusy(panel, true);
 					moreWrap.textContent = '';
-					const params = { kind: config.kind, limit: PAGE_SIZE, page, sort };
+					const params = { kind: config.kind, limit: PAGE_SIZE, page, sort: collectionSort };
 					const q = searchQuery();
 					if (q) params.q = q;
 					AudioCheckApi.get('/apps/audiocheck/api/collections', params).then((data) => {
@@ -395,7 +419,7 @@
 							return;
 						}
 						items.forEach((col) => {
-							grid.appendChild(C.mediaCard({
+							const card = C.mediaCard({
 								title: col.title,
 								subtitle: col.subtitle,
 								coverFileId: col.coverFileId,
@@ -403,7 +427,25 @@
 								finished: !!col.fullyListened,
 							}, () => {
 								if (PA()) PA().openCollectionDetail(col.key, col.title);
-							}));
+							});
+							if (config.archiveCollections && AU() && col.key) {
+								/* Sibling of the card, not inside it — the card is
+								 * role=button and nested interactives break WCAG. */
+								const wrap = C.el('div', { className: 'ac-media-card-item' });
+								wrap.appendChild(card);
+								wrap.appendChild(AU().cardAction({
+									collectionKey: col.key,
+									label: col.title || '',
+									kind: config.kind,
+									fullyListened: !!col.fullyListened,
+								}, () => {
+									loadAlbums(true);
+									refreshArchivedCount();
+								}));
+								grid.appendChild(wrap);
+							} else {
+								grid.appendChild(card);
+							}
 						});
 						status.textContent = t('audiocheck', 'Showing {shown} of {total} collections', {
 							shown: String(grid.children.length),
@@ -422,12 +464,37 @@
 					});
 				}
 
+				function refreshArchivedCount() {
+					if (!archivedTab || !AU()) return;
+					AU().fetchCount(config.kind).then((n) => {
+						archivedCount = n;
+						const btn = tabButtons.find((b) => b.dataset.tabId === 'archived');
+						if (btn) {
+							btn.textContent = n > 0
+								? t('audiocheck', 'Archived ({count})', { count: String(n) })
+								: t('audiocheck', 'Archived');
+						}
+					});
+				}
+
+				function loadArchived() {
+					panel.replaceChildren();
+					moreWrap.textContent = '';
+					if (!AU()) return;
+					AU().renderArchivedPanel(panel, {
+						kind: config.kind,
+						statusEl: status,
+						onChanged: refreshArchivedCount,
+					});
+				}
+
 				function loadTab(type, reset) {
 					setActiveTab(type);
 					updateToolbar(type);
 					if (reset) page = 1;
 					if (type === 'tracks') loadTracks(!!reset);
 					else if (type === 'folders') loadFolders(!!reset);
+					else if (type === 'archived') loadArchived();
 					else loadAlbums(!!reset);
 				}
 
@@ -455,7 +522,13 @@
 				});
 				moreWrap = C.el('div', { className: 'ac-toolbar ac-toolbar--compact ac-collection-more ac-facet-browse-more' });
 
-				tabButtons = config.tabs.map((tab) => {
+				const tabs = archivedTab
+					? config.tabs.concat([{ id: 'archived', label: t('audiocheck', 'Archived') }])
+					: config.tabs;
+				if (params && params.tab && tabs.some((tb) => tb.id === params.tab)) {
+					activeTab = params.tab;
+				}
+				tabButtons = tabs.map((tab) => {
 					const btn = C.el('button', {
 						type: 'button',
 						className: 'ac-btn ac-browse-tab',
@@ -497,8 +570,12 @@
 				frag.appendChild(body);
 
 				loadTab(activeTab, true);
+				refreshArchivedCount();
 				if (GS()) {
-					GS().registerViewHandler(config.viewId, () => loadTab(activeTab, true));
+					GS().registerViewHandler(config.viewId, () => {
+						if (activeTab === 'archived') return;
+						loadTab(activeTab, true);
+					});
 				}
 				return frag;
 			},

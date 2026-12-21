@@ -7,6 +7,7 @@ namespace OCA\AudioCheck\Service;
 use OCA\AudioCheck\AppInfo\Application;
 use OCA\AudioCheck\Exception\NotFoundException;
 use OCA\AudioCheck\Exception\ValidationException;
+use OCA\AudioCheck\Util\CollectionIdentity;
 use OCA\AudioCheck\Util\SearchTextNormalizer;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\DB\Exception as DBException;
@@ -27,6 +28,7 @@ class LibraryService
 	public const SORT_ARTIST = 'artist';
 	public const SORT_ADDED = 'added';
 	public const SORT_PLAYED = 'played';
+	public const SORT_TRACK = 'track';
 
 	public const KIND_MUSIC = 'music';
 	public const KIND_AUDIOBOOK = 'audiobook';
@@ -236,13 +238,13 @@ class LibraryService
 	/**
 	 * @return array{items:list<array<string,mixed>>,total:int,page:int,limit:int}
 	 */
-	public function listTracks(string $userId, ?string $kind, ?string $q, string $sort, int $page, int $limit, bool $favoritesOnly = false, ?int $tagId = null, ?string $genre = null, ?string $artist = null, ?string $series = null, ?string $folder = null, bool $hideListened = false): array
+	public function listTracks(string $userId, ?string $kind, ?string $q, string $sort, int $page, int $limit, bool $favoritesOnly = false, ?int $tagId = null, ?string $genre = null, ?string $artist = null, ?string $series = null, ?string $folder = null, bool $hideListened = false, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE): array
 	{
 		$page = max(1, $page);
 		$limit = min(100, max(1, $limit));
 		$offset = ($page - 1) * $limit;
 
-		$qb = $this->buildFilteredTracksQuery($userId, $kind, $q, $favoritesOnly, $tagId, $genre, $artist, $series, $folder, $hideListened);
+		$qb = $this->buildFilteredTracksQuery($userId, $kind, $q, $favoritesOnly, $tagId, $genre, $artist, $series, $folder, $hideListened, $archived);
 		if ($qb === null) {
 			return ['items' => [], 'total' => 0, 'page' => $page, 'limit' => $limit];
 		}
@@ -262,19 +264,37 @@ class LibraryService
 		$total = (int)($countResult->fetch()['c'] ?? 0);
 		$countResult->closeCursor();
 
-		// Sort only the page query: an ORDER BY on a non-aggregated column in
-		// the COUNT query is rejected by PostgreSQL and by MySQL 8 with
-		// ONLY_FULL_GROUP_BY (default), even though MariaDB tolerates it.
-		$this->applyTrackSort($qb, $sort);
 		$qb->select('t.file_id', 't.file_name', 't.rel_path', 't.added_at', 't.size', 'm.title', 'm.artist', 'm.album', 'm.album_artist', 'm.duration_ms', 'm.mimetype', 'm.track_no', 'm.disc_no', 'm.has_chapters', 'm.cover_state')
 			->selectAlias($qb->createFunction($this->effectiveKindSql()), 'kind');
-		$qb->setMaxResults($limit)->setFirstResult($offset);
-		$result = $qb->executeQuery();
+
+		$rows = [];
+		if ($sort === self::SORT_TRACK) {
+			// BE-16 book order: disc_no, track_no, natural(file_name). Natural
+			// ordering cannot be expressed portably in SQL — fetch the whole
+			// filtered set and sort in PHP, exactly like queryCollectionTracks.
+			$result = $qb->executeQuery();
+			while ($row = $result->fetch()) {
+				$rows[] = $row;
+			}
+			$result->closeCursor();
+			usort($rows, $this->bookOrderComparator());
+			$rows = array_slice($rows, $offset, $limit);
+		} else {
+			// Sort only the page query: an ORDER BY on a non-aggregated column in
+			// the COUNT query is rejected by PostgreSQL and by MySQL 8 with
+			// ONLY_FULL_GROUP_BY (default), even though MariaDB tolerates it.
+			$this->applyTrackSort($qb, $sort);
+			$qb->setMaxResults($limit)->setFirstResult($offset);
+			$result = $qb->executeQuery();
+			while ($row = $result->fetch()) {
+				$rows[] = $row;
+			}
+			$result->closeCursor();
+		}
 		$items = [];
-		while ($row = $result->fetch()) {
+		foreach ($rows as $row) {
 			$items[] = $this->formatTrackForUser($userId, $row);
 		}
-		$result->closeCursor();
 		$this->applyListenedFlags($userId, $items);
 		$this->applyFavoriteFlags($items);
 
@@ -288,11 +308,26 @@ class LibraryService
 	 *
 	 * @return array{fileIds:list<int>,total:int}
 	 */
-	public function listTrackFileIds(string $userId, ?string $kind, ?string $q, bool $favoritesOnly = false, ?int $tagId = null, ?string $genre = null, ?string $artist = null, ?string $series = null, ?string $folder = null, bool $hideListened = false): array
+	public function listTrackFileIds(string $userId, ?string $kind, ?string $q, bool $favoritesOnly = false, ?int $tagId = null, ?string $genre = null, ?string $artist = null, ?string $series = null, ?string $folder = null, bool $hideListened = false, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE, ?string $sort = null): array
 	{
-		$qb = $this->buildFilteredTracksQuery($userId, $kind, $q, $favoritesOnly, $tagId, $genre, $artist, $series, $folder, $hideListened);
+		$qb = $this->buildFilteredTracksQuery($userId, $kind, $q, $favoritesOnly, $tagId, $genre, $artist, $series, $folder, $hideListened, $archived);
 		if ($qb === null) {
 			return ['fileIds' => [], 'total' => 0];
+		}
+
+		if ($sort === self::SORT_TRACK) {
+			// BE-16 book order (PHP-side, see listTracks).
+			$qb->selectDistinct('t.file_id')
+				->addSelect('t.file_name', 'm.title', 'm.track_no', 'm.disc_no');
+			$result = $qb->executeQuery();
+			$rows = [];
+			while ($row = $result->fetch()) {
+				$rows[] = $row;
+			}
+			$result->closeCursor();
+			usort($rows, $this->bookOrderComparator());
+			$fileIds = array_map(static fn (array $row): int => (int)$row['file_id'], $rows);
+			return ['fileIds' => $fileIds, 'total' => count($fileIds)];
 		}
 
 		$qb->selectDistinct('t.file_id');
@@ -311,7 +346,7 @@ class LibraryService
 	 * filters already prove an empty result (empty favorites or tag-mapped ids)
 	 * so callers can short-circuit without running a doomed query.
 	 */
-	private function buildFilteredTracksQuery(string $userId, ?string $kind, ?string $q, bool $favoritesOnly, ?int $tagId, ?string $genre, ?string $artist, ?string $series, ?string $folder, bool $hideListened): ?IQueryBuilder
+	private function buildFilteredTracksQuery(string $userId, ?string $kind, ?string $q, bool $favoritesOnly, ?int $tagId, ?string $genre, ?string $artist, ?string $series, ?string $folder, bool $hideListened, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE): ?IQueryBuilder
 	{
 		$qb = $this->db->getQueryBuilder();
 		$qb->from('ac_tracks', 't')
@@ -366,6 +401,7 @@ class LibraryService
 				$qb->expr()->eq('ps_hl.listened', $qb->createNamedParameter(0, \PDO::PARAM_INT)),
 			));
 		}
+		$this->applyArchivedFilter($qb, $userId, $archived);
 
 		return $qb;
 	}
@@ -459,7 +495,7 @@ class LibraryService
 	/**
 	 * @return array{items:list<array<string,mixed>>,total:int,page:int,limit:int}
 	 */
-	public function listCollections(string $userId, ?string $kind, ?string $q, string $sort, int $page, int $limit): array
+	public function listCollections(string $userId, ?string $kind, ?string $q, string $sort, int $page, int $limit, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE): array
 	{
 		$page = max(1, $page);
 		$limit = min(100, max(1, $limit));
@@ -500,6 +536,8 @@ class LibraryService
 			$qb->createFunction($this->effectiveAlbumArtistNormSql()),
 		], $q);
 
+		$this->applyArchivedFilter($qb, $userId, $archived);
+
 		$sortCol = match ($sort) {
 			self::SORT_ARTIST => 'album_artist',
 			self::SORT_ADDED => 'added_at',
@@ -508,7 +546,7 @@ class LibraryService
 		};
 		$qb->orderBy($sortCol, ($sort === self::SORT_ADDED || $sort === self::SORT_PLAYED) ? 'DESC' : 'ASC');
 
-		$total = $this->countCollectionGroups($userId, $kind, $q);
+		$total = $this->countCollectionGroups($userId, $kind, $q, $archived);
 
 		$qb->setMaxResults($limit)->setFirstResult($offset);
 		$result = $qb->executeQuery();
@@ -639,25 +677,7 @@ class LibraryService
 		}
 		$result->closeCursor();
 
-		usort($rows, function (array $a, array $b): int {
-			$cmp = ($a['disc_no'] ?? null) <=> ($b['disc_no'] ?? null);
-			if ($cmp !== 0) {
-				return $cmp;
-			}
-			$ta = $a['track_no'] ?? null;
-			$tb = $b['track_no'] ?? null;
-			if ($ta !== null && $tb !== null && $ta !== $tb) {
-				return $ta <=> $tb;
-			}
-			if ($ta !== null xor $tb !== null) {
-				return $ta !== null ? -1 : 1;
-			}
-			$cmp = \OCA\AudioCheck\Util\NaturalSort::compare(
-				(string)($a['title'] ?? '') !== '' ? (string)$a['title'] : (string)($a['file_name'] ?? ''),
-				(string)($b['title'] ?? '') !== '' ? (string)$b['title'] : (string)($b['file_name'] ?? ''),
-			);
-			return $cmp !== 0 ? $cmp : ((int)$a['file_id'] <=> (int)$b['file_id']);
-		});
+		usort($rows, $this->bookOrderComparator());
 
 		if ($limit > 0) {
 			$rows = array_slice($rows, ($page - 1) * $limit, $limit);
@@ -900,7 +920,7 @@ class LibraryService
 	/**
 	 * @return array{items:list<array<string,mixed>>,total:int,page?:int,limit?:int}
 	 */
-	public function listFacets(string $userId, string $type, ?string $q, ?string $kind = null, int $page = 1, int $limit = 0): array
+	public function listFacets(string $userId, string $type, ?string $q, ?string $kind = null, int $page = 1, int $limit = 0, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE): array
 	{
 		$page = max(1, $page);
 		if ($limit < 0) {
@@ -908,12 +928,13 @@ class LibraryService
 		} elseif ($limit > 0) {
 			$limit = min(100, $limit);
 		}
+		$archived = CollectionIdentity::normalizeArchivedFilter($archived);
 
 		if ($type === 'favorites') {
-			return $this->paginateFacetItems($this->listFavoriteFacet($userId), $page, $limit);
+			return $this->paginateFacetItems($this->listFavoriteFacet($userId, $archived), $page, $limit);
 		}
 		if ($type === 'tags') {
-			return $this->paginateFacetItems($this->listTagFacets($userId, $q), $page, $limit);
+			return $this->paginateFacetItems($this->listTagFacets($userId, $q, $archived), $page, $limit);
 		}
 
 		$displayColumn = match ($type) {
@@ -941,6 +962,7 @@ class LibraryService
 			$this->joinLibraryForEffectiveKind($qb);
 			$qb->where($qb->expr()->eq('t.user_id', $qb->createNamedParameter($userId)));
 			$this->applyEffectiveKindFilter($qb, $kind);
+			$this->applyArchivedFilter($qb, $userId, $archived);
 			$qb->groupBy('t.rel_path');
 		} else {
 			$qb->selectAlias($displayColumn, 'name')
@@ -958,6 +980,7 @@ class LibraryService
 			} elseif ($type === 'series') {
 				$qb->andWhere($qb->expr()->neq($displayColumn, $qb->createNamedParameter('')));
 			}
+			$this->applyArchivedFilter($qb, $userId, $archived);
 		}
 
 		if ($type !== 'folders') {
@@ -1034,7 +1057,7 @@ class LibraryService
 
 	public function collectionKey(string $album, string $albumArtist, string $kind): string
 	{
-		return rtrim(strtr(base64_encode($album . "\0" . $albumArtist . "\0" . $kind), '+/', '-_'), '=');
+		return CollectionIdentity::key($album, $albumArtist, $kind);
 	}
 
 	/**
@@ -1084,32 +1107,36 @@ class LibraryService
 		}
 	}
 
+	// The effective-identity expressions live once in Util\CollectionIdentity
+	// (decision 20261220-archive-filter-key-components): listing queries,
+	// facets, continue-listening and the archive lookup share them so a future
+	// key-derivation change has exactly one home.
 	private function effectiveAlbumSql(): string
 	{
 		// Folder-grouped libraries: the scan-derived book folder wins over tags so
 		// files that live in one folder stay one collection even with junk album
 		// metadata. Root-level files ('') fall back to the metadata chain.
-		return "CASE WHEN lib.group_by_folder = 1 AND NULLIF(t.collection_folder, '') IS NOT NULL THEN t.collection_folder ELSE COALESCE(NULLIF(m.album, ''), NULLIF(m.title, ''), t.file_name) END";
+		return CollectionIdentity::effectiveAlbumSql();
 	}
 
 	private function effectiveAlbumArtistSql(): string
 	{
-		return "COALESCE(NULLIF(m.album_artist, ''), NULLIF(m.artist, ''), '')";
+		return CollectionIdentity::effectiveAlbumArtistSql();
 	}
 
 	private function effectiveAlbumNormSql(): string
 	{
-		return "COALESCE(NULLIF(m.album_norm, ''), NULLIF(m.title_norm, ''), t.file_name_norm)";
+		return CollectionIdentity::effectiveAlbumNormSql();
 	}
 
 	private function effectiveAlbumArtistNormSql(): string
 	{
-		return "COALESCE(NULLIF(m.album_artist_norm, ''), NULLIF(m.artist_norm, ''), '')";
+		return CollectionIdentity::effectiveAlbumArtistNormSql();
 	}
 
 	private function effectiveKindSql(): string
 	{
-		return "CASE WHEN lib.content_kind IN ('music','audiobook') THEN lib.content_kind ELSE COALESCE(m.kind, 'music') END";
+		return CollectionIdentity::effectiveKindSql();
 	}
 
 	private function joinLibraryForEffectiveKind(IQueryBuilder $qb, string $trackAlias = 't'): void
@@ -1184,6 +1211,33 @@ class LibraryService
 	}
 
 	/**
+	 * UX-02 archive filter (BE-02): `exclude` hides archived collections
+	 * (default), `only` shows exactly them, `include` skips the join. The
+	 * LEFT JOIN matches on the decoded identity columns stored on the
+	 * archive row — never a re-derived key (decision
+	 * 20261220-archive-filter-key-components). At most one archive row can
+	 * match per (user, album, artist, kind), so the join cannot duplicate
+	 * listing rows — including inside the GROUP BY collection query.
+	 *
+	 * @param bool $needsMetaJoin queries without ac_file_meta (favorites/tag
+	 *        id lists) get a LEFT JOIN so the identity expressions resolve.
+	 */
+	private function applyArchivedFilter(IQueryBuilder $qb, string $userId, string $archived, bool $needsMetaJoin = false): void
+	{
+		$mode = CollectionIdentity::normalizeArchivedFilter($archived);
+		if ($mode === CollectionIdentity::ARCHIVED_INCLUDE) {
+			return;
+		}
+		if ($needsMetaJoin) {
+			$qb->leftJoin('t', 'ac_file_meta', 'm', $qb->expr()->eq('t.meta_id', 'm.id'));
+		}
+		CollectionIdentity::leftJoinArchived($qb, $userId);
+		$qb->andWhere($mode === CollectionIdentity::ARCHIVED_ONLY
+			? $qb->expr()->isNotNull('ac_arch.id')
+			: $qb->expr()->isNull('ac_arch.id'));
+	}
+
+	/**
 	 * @param list<array{name:string,count:int}> $folderItems
 	 * @return list<array{name:string,count:int}>
 	 */
@@ -1213,19 +1267,11 @@ class LibraryService
 	/** @return array{album:string,albumArtist:string,kind:string} */
 	public function decodeCollectionKey(string $key): array
 	{
-		$pad = strlen($key) % 4;
-		if ($pad > 0) {
-			$key .= str_repeat('=', 4 - $pad);
-		}
-		$decoded = base64_decode(strtr($key, '-_', '+/'), true);
-		if ($decoded === false) {
+		$decoded = CollectionIdentity::tryDecodeKey($key);
+		if ($decoded === null) {
 			throw new NotFoundException();
 		}
-		$parts = explode("\0", $decoded, 3);
-		if (count($parts) < 3) {
-			throw new NotFoundException();
-		}
-		return ['album' => $parts[0], 'albumArtist' => $parts[1], 'kind' => $parts[2]];
+		return $decoded;
 	}
 
 	/** @param array<string, mixed> $row */
@@ -1310,7 +1356,7 @@ class LibraryService
 		return $track;
 	}
 
-	private function countCollectionGroups(string $userId, ?string $kind, ?string $q): int
+	private function countCollectionGroups(string $userId, ?string $kind, ?string $q, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE): int
 	{
 		$albumExpr = $this->effectiveAlbumSql();
 		$albumArtistExpr = $this->effectiveAlbumArtistSql();
@@ -1333,6 +1379,7 @@ class LibraryService
 			'm.artist_norm',
 			$qb->createFunction($this->effectiveAlbumArtistNormSql()),
 		], $q);
+		$this->applyArchivedFilter($qb, $userId, $archived);
 
 		$result = $qb->executeQuery();
 		$total = 0;
@@ -1549,6 +1596,35 @@ class LibraryService
 		return $row;
 	}
 
+	/**
+	 * BE-16 book order: disc_no, track_no (nulls last), natural(title|file_name),
+	 * file_id tiebreak. Shared by listTracks(sort=track) and queryCollectionTracks.
+	 *
+	 * @return callable(array<string,mixed>,array<string,mixed>): int
+	 */
+	private function bookOrderComparator(): callable
+	{
+		return function (array $a, array $b): int {
+			$cmp = ($a['disc_no'] ?? null) <=> ($b['disc_no'] ?? null);
+			if ($cmp !== 0) {
+				return $cmp;
+			}
+			$ta = $a['track_no'] ?? null;
+			$tb = $b['track_no'] ?? null;
+			if ($ta !== null && $tb !== null && $ta !== $tb) {
+				return $ta <=> $tb;
+			}
+			if ($ta !== null xor $tb !== null) {
+				return $ta !== null ? -1 : 1;
+			}
+			$cmp = \OCA\AudioCheck\Util\NaturalSort::compare(
+				(string)($a['title'] ?? '') !== '' ? (string)$a['title'] : (string)$a['file_name'] ?? '',
+				(string)($b['title'] ?? '') !== '' ? (string)$b['title'] : (string)$b['file_name'] ?? '',
+			);
+			return $cmp !== 0 ? $cmp : ((int)$a['file_id'] <=> (int)$b['file_id']);
+		};
+	}
+
 	private function applyTrackSort(\OCP\DB\QueryBuilder\IQueryBuilder $qb, string $sort): void
 	{
 		match ($sort) {
@@ -1560,7 +1636,7 @@ class LibraryService
 	}
 
 	/** @return array{items:list<array{name:string,count:int}>,total:int} */
-	private function listFavoriteFacet(string $userId): array
+	private function listFavoriteFacet(string $userId, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE): array
 	{
 		$favoriteIds = $this->loadFavoriteFileIds();
 		if ($favoriteIds === []) {
@@ -1572,6 +1648,7 @@ class LibraryService
 		$this->joinLibraryForEffectiveKind($qb);
 		$qb->where($qb->expr()->eq('t.user_id', $qb->createNamedParameter($userId)))
 			->andWhere($qb->expr()->in('t.file_id', $qb->createNamedParameter($favoriteIds, IQueryBuilder::PARAM_INT_ARRAY)));
+		$this->applyArchivedFilter($qb, $userId, $archived, true);
 		$result = $qb->executeQuery();
 		$count = (int)($result->fetch()['c'] ?? 0);
 		$result->closeCursor();
@@ -1582,9 +1659,9 @@ class LibraryService
 	}
 
 	/** @return array{items:list<array{name:string,count:int,id:int}>,total:int} */
-	private function listTagFacets(string $userId, ?string $q): array
+	private function listTagFacets(string $userId, ?string $q, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE): array
 	{
-		$fileIds = $this->listUserTrackFileIds($userId);
+		$fileIds = $this->listUserTrackFileIds($userId, $archived);
 		if ($fileIds === []) {
 			return ['items' => [], 'total' => 0];
 		}
@@ -1611,12 +1688,13 @@ class LibraryService
 	}
 
 	/** @return list<int> */
-	private function listUserTrackFileIds(string $userId): array
+	private function listUserTrackFileIds(string $userId, string $archived = CollectionIdentity::ARCHIVED_EXCLUDE): array
 	{
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('t.file_id')->from('ac_tracks', 't');
 		$this->joinLibraryForEffectiveKind($qb);
 		$qb->where($qb->expr()->eq('t.user_id', $qb->createNamedParameter($userId)));
+		$this->applyArchivedFilter($qb, $userId, $archived, true);
 		$result = $qb->executeQuery();
 		$ids = [];
 		while ($row = $result->fetch()) {

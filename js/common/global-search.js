@@ -81,6 +81,18 @@
 			scheduleDebounce();
 			notify(true);
 		},
+		/**
+		 * IN-02 deep link (?q=): set both the live and debounced query
+		 * immediately — the target view filters on first render instead of
+		 * flashing an unfiltered list for one debounce interval.
+		 */
+		setQueryImmediate(next) {
+			clearTimeout(debounceTimer);
+			debounceTimer = null;
+			query = String(next || '');
+			debouncedQuery = query;
+			notify(true);
+		},
 		clear() {
 			clearTimeout(debounceTimer);
 			debounceTimer = null;

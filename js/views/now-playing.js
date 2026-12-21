@@ -846,6 +846,21 @@
 				);
 				trackActionsEl.appendChild(favBtn);
 				trackActionsEl.appendChild(listenedBtn);
+				if (window.AudioCheckBookmarksUi) {
+					const bookmarkBtn = trackActionBtn(
+						t('audiocheck', 'Bookmark'),
+						'add',
+						() => {
+							const fileId = AudioCheckApi.validFileId(track.fileId);
+							if (!fileId) return;
+							bookmarkBtn.disabled = true;
+							AudioCheckBookmarksUi.addAtCurrentPosition(fileId)
+								.catch((e) => AudioCheckMessaging.toast(e.message || t('audiocheck', 'Request failed.'), 'error'))
+								.finally(() => { bookmarkBtn.disabled = false; });
+						},
+					);
+					trackActionsEl.appendChild(bookmarkBtn);
+				}
 				trackActionsEl.appendChild(C.el('button', {
 					type: 'button',
 					className: 'ac-btn ac-btn--text ac-now-reset-progress',
@@ -1114,6 +1129,11 @@
 				stack.appendChild(trackSection);
 				stack.appendChild(optionsSection);
 				stack.appendChild(chaptersSection);
+				if (window.AudioCheckBookmarksUi && track.fileId) {
+					const bookmarksHost = C.el('div', { className: 'ac-bookmarks-mount' });
+					stack.appendChild(bookmarksHost);
+					AudioCheckBookmarksUi.mountSection(bookmarksHost, { fileId: track.fileId });
+				}
 				stack.appendChild(queueSection);
 				body.appendChild(stack);
 				paintChaptersList(track);

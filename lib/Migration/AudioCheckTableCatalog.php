@@ -23,5 +23,11 @@ final class AudioCheckTableCatalog
 		'ac_queue',
 		'ac_queue_items',
 		'ac_rate_limits',
+		'ac_archived_collections',
+		'ac_continuity_progress',
+		'ac_continuity_playlists',
+		'ac_continuity_playlist_items',
+		'ac_bookmarks',
+		'ac_playlist_shares',
 	];
 }

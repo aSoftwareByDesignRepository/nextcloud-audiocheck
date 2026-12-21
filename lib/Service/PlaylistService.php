@@ -18,10 +18,19 @@ class PlaylistService
 		private LibraryService $library,
 		private PlaybackStateService $playback,
 		private ITimeFactory $timeFactory,
+		// Optional for BC with the pre-sharing container wiring; when null the
+		// app behaves exactly as before sharing existed (owner-only playlists).
+		private ?PlaylistShareService $shares = null,
 	) {
 	}
 
-	/** @return list<array<string, mixed>> */
+	/**
+	 * Owned + shared-with-me playlists (IN-05). Every entry carries
+	 * `owner` (owner uid), `permission` (1 read | 2 edit; owners get 2) and
+	 * `shared` (true when the row is reachable only via a share).
+	 *
+	 * @return list<array<string, mixed>>
+	 */
 	public function listPlaylists(string $userId): array
 	{
 		$qb = $this->db->getQueryBuilder();
@@ -34,6 +43,46 @@ class PlaylistService
 		while ($row = $result->fetch()) {
 			$summary = $this->formatPlaylistSummary($row);
 			$summary['trackCount'] = $this->countItems((int)$row['id']);
+			$rows[] = $summary;
+		}
+		$result->closeCursor();
+		foreach ($this->listSharedWithMe($userId) as $shared) {
+			$rows[] = $shared;
+		}
+		return $rows;
+	}
+
+	/**
+	 * Playlists shared TO this user (direct user shares + live group shares).
+	 * Recipients see them under "Shared with me"; revocations and group
+	 * removals take effect on the next request because membership is
+	 * resolved per call (IN-05-AC-3/AC-4).
+	 *
+	 * @return list<array<string, mixed>>
+	 */
+	public function listSharedWithMe(string $userId): array
+	{
+		$shares = $this->shareService();
+		if ($shares === null) {
+			return [];
+		}
+		$map = $shares->sharedPlaylistPermissionMap($userId);
+		if ($map === []) {
+			return [];
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('*')->from('ac_playlists')
+			->where($qb->expr()->in('id', $qb->createNamedParameter(array_keys($map), \OCP\DB\QueryBuilder\IQueryBuilder::PARAM_INT_ARRAY)))
+			->orderBy('name', 'ASC');
+		$result = $qb->executeQuery();
+		$rows = [];
+		while ($row = $result->fetch()) {
+			$pid = (int)$row['id'];
+			$summary = $this->formatPlaylistSummary($row);
+			$summary['trackCount'] = $this->countItems($pid);
+			$summary['owner'] = (string)$row['user_id'];
+			$summary['permission'] = min((int)$map[$pid], PlaylistShareService::PERMISSION_EDIT);
+			$summary['shared'] = true;
 			$rows[] = $summary;
 		}
 		$result->closeCursor();
@@ -74,9 +123,14 @@ class PlaylistService
 
 	public function getPlaylist(string $userId, int $playlistId): array
 	{
-		$row = $this->assertPlaylistOwned($userId, $playlistId);
+		$access = $this->resolvePlaylistAccess($userId, $playlistId, false, PlaylistShareService::PERMISSION_READ);
+		$row = $access['row'];
 		$playlist = $this->formatPlaylistSummary($row);
-		$playlist['items'] = $this->listItems($userId, $playlistId);
+		$playlist['permission'] = $access['permission'];
+		$playlist['shared'] = $access['shared'];
+		// Item metadata comes from the OWNER's catalog; per-item titles stay
+		// gated on the requester's own file access inside listItems.
+		$playlist['items'] = $this->listItems($userId, $playlistId, (string)$row['user_id']);
 		return $playlist;
 	}
 
@@ -122,6 +176,10 @@ class PlaylistService
 			$dq = $this->db->getQueryBuilder();
 			$dq->delete('ac_playlist_items')->where($dq->expr()->eq('playlist_id', $dq->createNamedParameter($playlistId, \PDO::PARAM_INT)));
 			$dq->executeStatement();
+			// Shares must never outlive their playlist (IN-05 lifecycle).
+			$dq = $this->db->getQueryBuilder();
+			$dq->delete('ac_playlist_shares')->where($dq->expr()->eq('playlist_id', $dq->createNamedParameter($playlistId, \PDO::PARAM_INT)));
+			$dq->executeStatement();
 			$qb = $this->db->getQueryBuilder();
 			$qb->delete('ac_playlists')
 				->where($qb->expr()->eq('id', $qb->createNamedParameter($playlistId, \PDO::PARAM_INT)))
@@ -136,7 +194,7 @@ class PlaylistService
 
 	public function addItem(string $userId, int $playlistId, int $fileId): array
 	{
-		$this->assertPlaylistOwned($userId, $playlistId);
+		$this->resolvePlaylistAccess($userId, $playlistId, false, PlaylistShareService::PERMISSION_EDIT);
 		$this->fileAccess->resolveReadableFile($userId, $fileId);
 
 		$maxOrder = $this->maxSortOrder($playlistId);
@@ -174,7 +232,7 @@ class PlaylistService
 	 */
 	public function reorderItems(string $userId, int $playlistId, array $itemIds, string $uiSort = 'manual'): array
 	{
-		$this->assertPlaylistOwned($userId, $playlistId);
+		$this->resolvePlaylistAccess($userId, $playlistId, false, PlaylistShareService::PERMISSION_EDIT);
 		$existingIds = $this->listItemIdsForPlaylist($playlistId);
 		$requested = array_values(array_filter(array_map('intval', $itemIds), static fn (int $id): bool => $id > 0));
 		// Must be an exact permutation: count+membership alone admits
@@ -206,8 +264,9 @@ class PlaylistService
 			$uq->update('ac_playlists')
 				->set('updated_at', $uq->createNamedParameter($now, \PDO::PARAM_INT))
 				->set('ui_sort', $uq->createNamedParameter($uiSort))
-				->where($uq->expr()->eq('id', $uq->createNamedParameter($playlistId, \PDO::PARAM_INT)))
-				->andWhere($uq->expr()->eq('user_id', $uq->createNamedParameter($userId)));
+				// No user_id filter: edit recipients are already authorized by
+				// resolvePlaylistAccess and their reorder must bump updated_at.
+				->where($uq->expr()->eq('id', $uq->createNamedParameter($playlistId, \PDO::PARAM_INT)));
 			$uq->executeStatement();
 			$this->db->commit();
 		} catch (\Throwable $e) {
@@ -230,7 +289,7 @@ class PlaylistService
 	 */
 	public function sortItems(string $userId, int $playlistId, string $mode): array
 	{
-		$this->assertPlaylistOwned($userId, $playlistId);
+		$this->resolvePlaylistAccess($userId, $playlistId, false, PlaylistShareService::PERMISSION_EDIT);
 		$mode = trim($mode);
 		if (!in_array($mode, self::SORT_MODES, true)) {
 			throw new ValidationException('Invalid sort mode.');
@@ -334,9 +393,11 @@ class PlaylistService
 		$result = $qb->executeQuery();
 		$row = $result->fetch();
 		$result->closeCursor();
-		if ($row === false || (string)$row['user_id'] !== $userId) {
+		if ($row === false) {
 			throw new NotFoundException();
 		}
+		// Owner or edit recipient; anything else is a uniform 404 (NN-23).
+		$this->resolvePlaylistAccess($userId, (int)$row['playlist_id'], false, PlaylistShareService::PERMISSION_EDIT);
 		$dq = $this->db->getQueryBuilder();
 		$dq->delete('ac_playlist_items')->where($dq->expr()->eq('id', $dq->createNamedParameter($itemId, \PDO::PARAM_INT)));
 		$dq->executeStatement();
@@ -356,14 +417,22 @@ class PlaylistService
 		return $this->getPlaylist($userId, (int)$playlist['id']);
 	}
 
-	/** @return list<array<string, mixed>> */
-	private function listItems(string $userId, int $playlistId): array
+	/**
+	 * @param string $catalogUserId owner of the ac_tracks rows to join —
+	 *                              shared playlists resolve item metadata
+	 *                              against the owner's catalog while
+	 *                              per-item visibility stays gated on the
+	 *                              requester's own file access.
+	 * @return list<array<string, mixed>>
+	 */
+	private function listItems(string $userId, int $playlistId, ?string $catalogUserId = null): array
 	{
+		$catalogUserId ??= $userId;
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('pi.id', 'pi.file_id', 'pi.sort_order', 'm.title', 'm.artist', 'm.album', 'm.duration_ms', 'm.mimetype', 'm.kind', 'm.track_no', 'm.disc_no')
 			->from('ac_playlist_items', 'pi')
 			->leftJoin('pi', 'ac_tracks', 't', $qb->expr()->andX(
-				$qb->expr()->eq('t.user_id', $qb->createNamedParameter($userId)),
+				$qb->expr()->eq('t.user_id', $qb->createNamedParameter($catalogUserId)),
 				$qb->expr()->eq('t.file_id', 'pi.file_id'),
 			))
 			->leftJoin('t', 'ac_file_meta', 'm', $qb->expr()->eq('t.meta_id', 'm.id'))
@@ -444,6 +513,63 @@ class PlaylistService
 		return $row;
 	}
 
+	/**
+	 * Uniform-404 access gate (IN-05 / NN-16 / NN-23): a playlist that is
+	 * missing, foreign, or shared below the requested permission level all
+	 * throw the same NotFoundException — the caller's identity is never
+	 * distinguishable in the response.
+	 *
+	 * @return array{row: array<string, mixed>, permission: int, shared: bool}
+	 */
+	private function resolvePlaylistAccess(string $userId, int $playlistId, bool $requireOwner, int $minPermission): array
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('*')->from('ac_playlists')
+			->where($qb->expr()->eq('id', $qb->createNamedParameter($playlistId, \PDO::PARAM_INT)));
+		$result = $qb->executeQuery();
+		$row = $result->fetch();
+		$result->closeCursor();
+		if ($row === false) {
+			throw new NotFoundException();
+		}
+		if ((string)$row['user_id'] === $userId) {
+			return ['row' => $row, 'permission' => PlaylistShareService::PERMISSION_EDIT, 'shared' => false];
+		}
+		if ($requireOwner) {
+			throw new NotFoundException();
+		}
+		$shares = $this->shareService();
+		$permission = $shares !== null ? $shares->effectivePermission($userId, $playlistId) : 0;
+		if ($permission < $minPermission) {
+			throw new NotFoundException();
+		}
+		return ['row' => $row, 'permission' => $permission, 'shared' => true];
+	}
+
+	/**
+	 * The share service is an OPTIONAL ctor dependency: the pre-IN-05
+	 * Application.php factory did not pass it, and while that wiring is
+	 * pending this accessor bridges the gap by lazily asking the server
+	 * container (PlaylistShareService is fully autowireable). Once the
+	 * factory passes the service explicitly this lazy path never runs.
+	 * Any resolution failure degrades to owner-only playlists — never to
+	 * an accidental grant.
+	 */
+	private function shareService(): ?PlaylistShareService
+	{
+		if ($this->shares === null && class_exists(\OC::class) && \OC::$server !== null) {
+			try {
+				$resolved = \OC::$server->get(PlaylistShareService::class);
+				if ($resolved instanceof PlaylistShareService) {
+					$this->shares = $resolved;
+				}
+			} catch (\Throwable) {
+				// Sharing not resolvable in this context → owner-only mode.
+			}
+		}
+		return $this->shares;
+	}
+
 	/** @param array<string, mixed> $row */
 	private function formatPlaylistSummary(array $row): array
 	{
@@ -457,6 +583,11 @@ class PlaylistService
 			'coverFileId' => $row['cover_file_id'] !== null ? (int)$row['cover_file_id'] : null,
 			'createdAt' => (int)$row['created_at'],
 			'updatedAt' => (int)$row['updated_at'],
+			// Sharing fields (IN-05): owner uid + effective permission for the
+			// requester; listPlaylists/getPlaylist override for shared rows.
+			'owner' => (string)$row['user_id'],
+			'permission' => PlaylistShareService::PERMISSION_EDIT,
+			'shared' => false,
 		];
 	}
 }

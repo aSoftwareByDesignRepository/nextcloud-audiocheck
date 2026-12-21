@@ -7,7 +7,11 @@ namespace OCA\AudioCheck\Tests\Unit\Controller;
 use OCA\AudioCheck\Controller\ApiController;
 use OCA\AudioCheck\Exception\AccessDeniedException;
 use OCA\AudioCheck\Service\AccessControlService;
+use OCA\AudioCheck\Service\ArchiveService;
+use OCA\AudioCheck\Service\BookmarkService;
+use OCA\AudioCheck\Service\ContinuityService;
 use OCA\AudioCheck\Service\LibraryService;
+use OCA\AudioCheck\Service\PlaylistShareService;
 use OCA\AudioCheck\Service\PlaybackStateService;
 use OCA\AudioCheck\Service\PlayQueueService;
 use OCA\AudioCheck\Service\PlaylistService;
@@ -47,6 +51,11 @@ final class ApiAdminRequireGateTest extends TestCase
 			$this->createMock(RateLimitService::class),
 			$this->createMock(LoggerInterface::class),
 			$this->createMock(IL10N::class),
+			$this->createMock(ArchiveService::class),
+			$this->createMock(BookmarkService::class),
+			$this->createMock(PlaylistShareService::class),
+			$this->createMock(ContinuityService::class),
+			$this->createMock(\OCP\Collaboration\Collaborators\ISearch::class),
 		);
 	}
 

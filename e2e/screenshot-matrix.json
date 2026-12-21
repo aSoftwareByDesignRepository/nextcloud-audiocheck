@@ -1,0 +1,105 @@
+{
+  "prefix": "ac",
+  "outDir": "craft/web",
+  "viewports": [
+    {
+      "name": "mobile",
+      "width": 320,
+      "height": 800
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 800
+    },
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "name": "wide",
+      "width": 1440,
+      "height": 800
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "home",
+      "path": "/apps/audiocheck/",
+      "view": "home",
+      "states": ["current"],
+      "dark": true
+    },
+    {
+      "id": "music",
+      "path": "/apps/audiocheck/music",
+      "view": "music",
+      "states": ["current"],
+      "dark": true
+    },
+    {
+      "id": "audiobooks",
+      "path": "/apps/audiocheck/audiobooks",
+      "view": "audiobooks",
+      "states": ["current"],
+      "dark": true
+    },
+    {
+      "id": "browse",
+      "path": "/apps/audiocheck/browse",
+      "view": "browse",
+      "states": ["current"],
+      "dark": true
+    },
+    {
+      "id": "playlists",
+      "path": "/apps/audiocheck/playlists",
+      "view": "playlists",
+      "states": ["current"],
+      "dark": true
+    },
+    {
+      "id": "playlist-detail",
+      "path": "/apps/audiocheck/playlists/{playlistId}",
+      "view": "playlist",
+      "states": ["current"],
+      "dark": true
+    },
+    {
+      "id": "now-playing",
+      "path": "/apps/audiocheck/now-playing",
+      "view": "now-playing",
+      "states": ["current"],
+      "dark": true
+    },
+    {
+      "id": "library",
+      "path": "/apps/audiocheck/library",
+      "view": "library",
+      "states": ["current"],
+      "dark": true
+    },
+    {
+      "id": "settings",
+      "path": "/apps/audiocheck/settings",
+      "view": "settings",
+      "states": ["current"],
+      "dark": true
+    },
+    {
+      "id": "get-the-app",
+      "path": "/apps/audiocheck/get-the-app",
+      "view": "get-the-app",
+      "states": ["current"],
+      "dark": true
+    },
+    {
+      "id": "personal-settings",
+      "path": "/settings/user/additional",
+      "ready": "#ac-personal-settings-form",
+      "states": ["current"],
+      "dark": true
+    }
+  ]
+}

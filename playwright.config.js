@@ -22,6 +22,19 @@ function resolveStorageState() {
 // below (same recipe as budgetcheck/arbeitszeitcheck).
 const STATEFUL_SPECS = [
 	/ds-chrome-surfaces\.spec\.js/,
+	// The screenshot-matrix capture flips the fixture user's theme through the
+	// theming OCS endpoint (light → dark → restore) while it writes craft
+	// evidence — any parallel spec rendering theme-scoped CSS would observe
+	// the flip. Same serialized class as the other stateful specs.
+	/capture-screenshot-matrix\.spec\.js/,
+]
+
+// The axe a11y matrix gets its own named project (`--project=axe`). It only
+// emulates themes per page (no persisted user state), so it belongs to the
+// regular parallel pool — it is excluded from `chromium` below purely to keep
+// it from running twice in a full-suite pass.
+const AXE_SPECS = [
+	/axe-a11y-matrix\.spec\.js/,
 ]
 
 module.exports = defineConfig({
@@ -43,12 +56,21 @@ module.exports = defineConfig({
 	projects: [
 		{
 			name: 'chromium',
-			testIgnore: STATEFUL_SPECS,
+			testIgnore: [...STATEFUL_SPECS, ...AXE_SPECS],
 		},
 		...STATEFUL_SPECS.map((match, i) => ({
 			name: `stateful-${i}`,
 			testMatch: match,
 			dependencies: [i === 0 ? 'chromium' : `stateful-${i - 1}`],
 		})),
+		{
+			name: 'axe',
+			testMatch: AXE_SPECS,
+			// The dev stack intermittently 404s app page routes on stale Apache
+			// workers (documentation/audiocheck/bugs/20261220-dev-stack-route-
+			// cache-stale.md). A real axe violation is deterministic, so two
+			// extra attempts only mask that infra flake — defects still fail.
+			retries: 2,
+		},
 	],
 });

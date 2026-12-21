@@ -19,7 +19,15 @@ use OCA\AudioCheck\Listener\UserDeletedListener;
 use OCA\AudioCheck\Middleware\AppAccessMiddleware;
 use OCA\AudioCheck\Repair\EnsureAudioCheckSchema;
 use OCA\AudioCheck\Repair\UninstallDropTables;
+use OCA\AudioCheck\Activity\Provider as ActivityProvider;
+use OCA\AudioCheck\Notification\Notifier;
+use OCA\AudioCheck\Search\AudioSearchProvider;
 use OCA\AudioCheck\Service\AccessControlService;
+use OCA\AudioCheck\Service\ArchiveService;
+use OCA\AudioCheck\Service\BookmarkService;
+use OCA\AudioCheck\Service\ContinuityService;
+use OCA\AudioCheck\Service\PlaylistShareService;
+use OCA\AudioCheck\Service\ShareNotificationService;
 use OCA\AudioCheck\Support\NavGate;
 use OCA\AudioCheck\Service\AppIconService;
 use OCA\AudioCheck\Service\CoverService;
@@ -49,6 +57,19 @@ use OCP\L10N\IFactory;
 use OCP\User\Events\UserDeletedEvent;
 use OCP\Util;
 use OCA\AudioCheck\Repair\VerifyDeployedTree;
+
+// Bundled splitbrain/phpQRCode lives under lib/Vendor. Nextcloud only autoloads
+// OCA\* classes, so map the vendored prefix here (IN-07 pairing QR).
+spl_autoload_register(static function (string $class): void {
+	$prefix = 'splitbrain\\phpQRCode\\';
+	if (str_starts_with($class, $prefix)) {
+		$file = __DIR__ . '/../Vendor/splitbrain/phpQRCode/'
+			. str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
+		if (is_file($file)) {
+			require_once $file;
+		}
+	}
+}, true, false);
 
 class Application extends App implements IBootstrap
 {
@@ -134,6 +155,8 @@ class Application extends App implements IBootstrap
 				$c->query(\OCP\BackgroundJob\IJobList::class),
 				$c->query(\OCP\IConfig::class),
 				$c->query(\Psr\Log\LoggerInterface::class),
+				$c->query(ShareNotificationService::class),
+				$c->query(BookmarkService::class),
 			);
 		});
 
@@ -174,13 +197,72 @@ class Application extends App implements IBootstrap
 				$c->query(LibraryService::class),
 				$c->query(PlaybackStateService::class),
 				$c->query(\OCP\AppFramework\Utility\ITimeFactory::class),
+				$c->query(PlaylistShareService::class),
 			);
 		});
 
 		$context->registerService(UserPrefsService::class, fn ($c) => new UserPrefsService(
 			$c->query(\OCP\IConfig::class),
 			$c->query(PlaybackStateService::class),
+			$c->query(\OCP\Defaults::class),
+			$c->query(\Psr\Log\LoggerInterface::class),
 		));
+
+		$context->registerService(ArchiveService::class, fn ($c) => new ArchiveService(
+			$c->query(\OCP\IDBConnection::class),
+			$c->query(\OCP\AppFramework\Utility\ITimeFactory::class),
+		));
+
+		$context->registerService(BookmarkService::class, fn ($c) => new BookmarkService(
+			$c->query(\OCP\IDBConnection::class),
+			$c->query(FileAccessService::class),
+			$c->query(\OCP\AppFramework\Utility\ITimeFactory::class),
+			$c->query(\Psr\Log\LoggerInterface::class),
+		));
+
+		$context->registerService(ShareNotificationService::class, fn ($c) => new ShareNotificationService(
+			$c->query(\OCP\Notification\IManager::class),
+			$c->query(\OCP\Activity\IManager::class),
+			$c->query(\OCP\IUserManager::class),
+			$c->query(\OCP\IGroupManager::class),
+			$c->query(\OCP\IConfig::class),
+			$c->query(\OCP\AppFramework\Utility\ITimeFactory::class),
+			$c->query(AccessControlService::class),
+			$c->query(\Psr\Log\LoggerInterface::class),
+		));
+
+		$context->registerService(PlaylistShareService::class, fn ($c) => new PlaylistShareService(
+			$c->query(\OCP\IDBConnection::class),
+			$c->query(\OCP\IUserManager::class),
+			$c->query(\OCP\IGroupManager::class),
+			$c->query(\OCP\AppFramework\Utility\ITimeFactory::class),
+			$c->query(ShareNotificationService::class),
+			$c->query(\Psr\Log\LoggerInterface::class),
+		));
+
+		$context->registerService(ContinuityService::class, fn ($c) => new ContinuityService(
+			$c->query(\OCP\IDBConnection::class),
+			$c->query(UserPrefsService::class),
+			$c->query(\OCP\AppFramework\Utility\ITimeFactory::class),
+			$c->query(ILockingProvider::class),
+		));
+
+		$context->registerService(\OCA\AudioCheck\BackgroundJob\BookmarkIdentityRepairJob::class, fn ($c) => new \OCA\AudioCheck\BackgroundJob\BookmarkIdentityRepairJob(
+			$c->query(\OCP\AppFramework\Utility\ITimeFactory::class),
+			$c->query(BookmarkService::class),
+			$c->query(ILockingProvider::class),
+			$c->query(\Psr\Log\LoggerInterface::class),
+		));
+
+		$context->registerService(\OCA\AudioCheck\BackgroundJob\ContinuityRetentionJob::class, fn ($c) => new \OCA\AudioCheck\BackgroundJob\ContinuityRetentionJob(
+			$c->query(\OCP\AppFramework\Utility\ITimeFactory::class),
+			$c->query(ContinuityService::class),
+			$c->query(ILockingProvider::class),
+			$c->query(\Psr\Log\LoggerInterface::class),
+		));
+
+		$context->registerSearchProvider(AudioSearchProvider::class);
+		$context->registerNotifierService(Notifier::class);
 
 		$context->registerService(EnsureAudioCheckSchema::class, function ($c): EnsureAudioCheckSchema {
 			return new EnsureAudioCheckSchema(
@@ -331,6 +413,13 @@ class Application extends App implements IBootstrap
 		if ($user !== null && $app->get(AccessControlService::class)->canUseApp($user->getUID())) {
 			Util::addScript(self::APP_ID, 'files-action', 'files');
 			Util::addScript(self::APP_ID, 'dashboard', 'dashboard');
+		}
+
+		try {
+			$context->getServerContainer()->get(\OCP\Activity\IManager::class)
+				->registerProvider(ActivityProvider::class);
+		} catch (\Throwable) {
+			// Activity app absent/disabled — events are best-effort.
 		}
 	}
 }

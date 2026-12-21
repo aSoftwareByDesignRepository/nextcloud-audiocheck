@@ -8,6 +8,7 @@
 		: window.AudioCheckTrackListUi);
 	const GS = () => window.AudioCheckGlobalSearch;
 	const LPU = () => window.AudioCheckLibraryPageUi;
+	const SP = () => window.AudioCheckSortPrefs;
 	const PAGE_SIZE = 48;
 	const FACET_LIST_PAGE_SIZE = 48;
 	const PLAY_ALL_PAGE_SIZE = 100;
@@ -95,7 +96,7 @@
 				const body = C.el('div', { className: 'ac-page-body ac-media-library-page ac-facet-browse-page ac-library-browse-page' });
 
 				let activeTab = config.tabs[0].id;
-				let sort = 'title';
+				let sort = SP() ? SP().initialTrackSort() : 'title';
 				let hideListened = false;
 				let page = 1;
 				let total = 0;
@@ -204,11 +205,14 @@
 					const filtersRow = C.el('div', { className: 'ac-library-filters' });
 					filtersRow.appendChild(LPU().buildSortChipRow({
 						sort,
-						options: LPU().defaultSortOptions(),
+						options: SP() ? SP().trackSortOptions() : LPU().defaultSortOptions(),
+						defaultValue: SP() ? SP().currentTrackPref() : undefined,
+						defaultTitle: t('audiocheck', 'Saved as your default sort for track lists'),
 						groupLabel: t('audiocheck', 'Sort by'),
 						compact: true,
 						onChange: (nextSort) => {
 							sort = nextSort;
+							if (SP()) SP().persistTrackSort(nextSort);
 							loadTab(tabId, true);
 						},
 					}));

@@ -15,6 +15,8 @@ declare(strict_types=1);
 
 namespace OCA\AudioCheck\Tests\Unit\BackgroundJob;
 
+use OCA\AudioCheck\BackgroundJob\BookmarkIdentityRepairJob;
+use OCA\AudioCheck\BackgroundJob\ContinuityRetentionJob;
 use OCA\AudioCheck\BackgroundJob\ScanJob;
 use OCA\AudioCheck\BackgroundJob\ScanSchedulerJob;
 use OCA\AudioCheck\BackgroundJob\TransferApplyJob;
@@ -31,6 +33,8 @@ final class UpgradeBackupSharedLockTest extends TestCase
 {
 	/** Every app BackgroundJob — the whole family is wired into the contract. */
 	private const JOB_CLASSES = [
+		BookmarkIdentityRepairJob::class,
+		ContinuityRetentionJob::class,
 		ScanJob::class,
 		ScanSchedulerJob::class,
 		TransferApplyJob::class,

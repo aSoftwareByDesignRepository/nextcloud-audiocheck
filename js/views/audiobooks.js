@@ -10,6 +10,8 @@
 		playAllKindLabel: t('audiocheck', 'Audiobooks'),
 		emptyIcon: 'audiobook',
 		sortArtistLabel: t('audiocheck', 'Author'),
+		archivedTab: true,
+		archiveCollections: true,
 		tabs: [
 			{ id: 'tracks', label: t('audiocheck', 'Titles') },
 			{ id: 'albums', label: t('audiocheck', 'By book') },

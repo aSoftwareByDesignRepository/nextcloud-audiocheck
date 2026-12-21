@@ -79,6 +79,33 @@ return [
 		['name' => 'api#getAppPolicy', 'url' => '/api/admin/policy', 'verb' => 'GET'],
 		['name' => 'api#saveAppPolicy', 'url' => '/api/admin/policy', 'verb' => 'POST'],
 
+		// Part II — archive (UX-02 / BE-02)
+		['name' => 'api#listArchived', 'url' => '/api/archived', 'verb' => 'GET'],
+		['name' => 'api#archiveCollection', 'url' => '/api/archived', 'verb' => 'POST'],
+		['name' => 'api#restoreArchived', 'url' => '/api/archived/restore', 'verb' => 'POST'],
+
+		// Part II — bookmarks (UX-03 / BE-15)
+		['name' => 'api#listBookmarks', 'url' => '/api/bookmarks', 'verb' => 'GET'],
+		['name' => 'api#createBookmark', 'url' => '/api/bookmarks', 'verb' => 'POST'],
+		['name' => 'api#updateBookmark', 'url' => '/api/bookmarks/{id}', 'verb' => 'PUT', 'requirements' => ['id' => '\\d+']],
+		['name' => 'api#deleteBookmark', 'url' => '/api/bookmarks/{id}', 'verb' => 'DELETE', 'requirements' => ['id' => '\\d+']],
+
+		// Part II — playlist sharing (IN-05 / BE-07)
+		['name' => 'api#listPlaylistShares', 'url' => '/api/playlists/{id}/shares', 'verb' => 'GET', 'requirements' => ['id' => '\\d+']],
+		['name' => 'api#createPlaylistShare', 'url' => '/api/playlists/{id}/shares', 'verb' => 'POST', 'requirements' => ['id' => '\\d+']],
+		['name' => 'api#updatePlaylistShare', 'url' => '/api/playlists/{id}/shares/{shareId}', 'verb' => 'PUT', 'requirements' => ['id' => '\\d+', 'shareId' => '\\d+']],
+		['name' => 'api#deletePlaylistShare', 'url' => '/api/playlists/{id}/shares/{shareId}', 'verb' => 'DELETE', 'requirements' => ['id' => '\\d+', 'shareId' => '\\d+']],
+		['name' => 'api#listSharedWithMePlaylists', 'url' => '/api/shared-with-me', 'verb' => 'GET'],
+		['name' => 'api#searchSharees', 'url' => '/api/collaborators', 'verb' => 'GET'],
+
+		// Part II — continuity sync (IN-01 / BE-08)
+		['name' => 'api#getContinuity', 'url' => '/api/continuity', 'verb' => 'GET'],
+		['name' => 'api#syncContinuityProgress', 'url' => '/api/continuity/progress', 'verb' => 'PUT'],
+		['name' => 'api#syncContinuityPlaylists', 'url' => '/api/continuity/playlists', 'verb' => 'PUT'],
+		['name' => 'api#syncContinuityBookmarks', 'url' => '/api/continuity/bookmarks', 'verb' => 'PUT'],
+		['name' => 'api#deleteContinuityPlaylist', 'url' => '/api/continuity/playlists/{clientUuid}', 'verb' => 'DELETE'],
+		['name' => 'api#deleteContinuity', 'url' => '/api/continuity', 'verb' => 'DELETE'],
+
 		['name' => 'stream#play', 'url' => '/api/stream/{fileId}', 'verb' => 'GET', 'requirements' => ['fileId' => '\\d+']],
 		['name' => 'cover#get', 'url' => '/api/cover/{fileId}', 'verb' => 'GET', 'requirements' => ['fileId' => '\\d+']],
 	],

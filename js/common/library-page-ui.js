@@ -38,10 +38,9 @@
 			},
 		});
 		(opts.options || []).forEach((opt) => {
-			row.appendChild(C.el('button', {
+			const chip = C.el('button', {
 				type: 'button',
 				className: 'ac-filter-chip' + (opts.sort === opt.v ? ' ac-filter-chip--active' : ''),
-				text: opt.l,
 				attrs: {
 					'data-sort': opt.v,
 					'aria-pressed': opts.sort === opt.v ? 'true' : 'false',
@@ -50,7 +49,16 @@
 					if (opts.sort === opt.v) return;
 					opts.onChange(opt.v);
 				},
-			}));
+			});
+			chip.appendChild(C.el('span', { className: 'ac-filter-chip__text', text: opt.l }));
+			if (opts.defaultValue && opt.v === opts.defaultValue) {
+				chip.appendChild(C.el('span', {
+					className: 'ac-badge ac-badge--muted ac-filter-chip__default',
+					text: t('audiocheck', 'Default'),
+				}));
+				chip.title = opts.defaultTitle || t('audiocheck', 'Saved as your default sort');
+			}
+			row.appendChild(chip);
 		});
 		wrap.appendChild(row);
 		return wrap;

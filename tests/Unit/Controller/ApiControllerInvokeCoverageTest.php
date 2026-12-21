@@ -24,7 +24,11 @@ namespace OCA\AudioCheck\Tests\Unit\Controller {
 
 use OCA\AudioCheck\Controller\ApiController;
 use OCA\AudioCheck\Service\AccessControlService;
+use OCA\AudioCheck\Service\ArchiveService;
+use OCA\AudioCheck\Service\BookmarkService;
+use OCA\AudioCheck\Service\ContinuityService;
 use OCA\AudioCheck\Service\LibraryService;
+use OCA\AudioCheck\Service\PlaylistShareService;
 use OCA\AudioCheck\Service\PlaybackStateService;
 use OCA\AudioCheck\Service\PlayQueueService;
 use OCA\AudioCheck\Service\PlaylistService;
@@ -65,6 +69,14 @@ final class ApiControllerInvokeCoverageTest extends TestCase
 	private RateLimitService $rateLimit;
 
 	private ApiController $controller;
+	/** @var ArchiveService&MockObject */
+	private ArchiveService $archive;
+	/** @var BookmarkService&MockObject */
+	private BookmarkService $bookmarks;
+	/** @var PlaylistShareService&MockObject */
+	private PlaylistShareService $shares;
+	/** @var ContinuityService&MockObject */
+	private ContinuityService $continuity;
 
 	/** @var array<string, mixed> */
 	private array $params = [];
@@ -163,6 +175,25 @@ final class ApiControllerInvokeCoverageTest extends TestCase
 		$l10n = $this->createMock(IL10N::class);
 		$l10n->method('t')->willReturnCallback(static fn (string $msgid): string => 'l10n:' . $msgid);
 
+		$this->archive = $this->createMock(ArchiveService::class);
+		$this->archive->method('listArchived')->willReturn([]);
+		$this->archive->method('archive')->willReturn(['archived' => [], 'alreadyExisted' => false]);
+		$this->archive->method('restore')->willReturn(true);
+
+		$this->bookmarks = $this->createMock(BookmarkService::class);
+		$this->bookmarks->method('listBookmarks')->willReturn([]);
+		$this->bookmarks->method('createBookmark')->willReturn(['bookmark' => ['id' => 5]]);
+
+		$this->shares = $this->createMock(PlaylistShareService::class);
+		$this->shares->method('listShares')->willReturn([]);
+		$this->shares->method('upsertShare')->willReturn(['share' => ['id' => 9]]);
+
+		$this->continuity = $this->createMock(ContinuityService::class);
+		$this->continuity->method('getSnapshot')->willReturn([]);
+		$this->continuity->method('syncProgress')->willReturn([]);
+		$this->continuity->method('syncPlaylists')->willReturn([]);
+		$this->continuity->method('syncBookmarks')->willReturn([]);
+
 		$this->controller = new ApiController(
 			'audiocheck',
 			$this->request,
@@ -176,6 +207,11 @@ final class ApiControllerInvokeCoverageTest extends TestCase
 			$this->rateLimit,
 			$this->createMock(LoggerInterface::class),
 			$l10n,
+			$this->archive,
+			$this->bookmarks,
+			$this->shares,
+			$this->continuity,
+			$this->createMock(\OCP\Collaboration\Collaborators\ISearch::class),
 		);
 	}
 
@@ -416,6 +452,78 @@ final class ApiControllerInvokeCoverageTest extends TestCase
 		$this->setJsonBody(['appAdminUserIds' => ['alice']]);
 		$this->assertOk($this->controller->saveAppPolicy(), 'saveAppPolicy');
 		$invoked[] = 'saveAppPolicy';
+
+		$this->params = ['kind' => 'audiobook'];
+		$this->assertOk($this->controller->listArchived(), 'listArchived');
+		$invoked[] = 'listArchived';
+
+		$this->setJsonBody(['collectionKey' => 'k', 'label' => 'Book']);
+		$this->assertOk($this->controller->archiveCollection(), 'archiveCollection');
+		$invoked[] = 'archiveCollection';
+
+		$this->setJsonBody(['collectionKey' => 'k']);
+		$this->assertOk($this->controller->restoreArchived(), 'restoreArchived');
+		$invoked[] = 'restoreArchived';
+
+		$this->params = [];
+		$this->assertOk($this->controller->listBookmarks(), 'listBookmarks');
+		$invoked[] = 'listBookmarks';
+
+		$this->setJsonBody(['clientUuid' => 'u-1', 'fileId' => 42, 'positionMs' => 500]);
+		$this->assertOk($this->controller->createBookmark(), 'createBookmark');
+		$invoked[] = 'createBookmark';
+
+		$this->setJsonBody(['note' => 'n']);
+		$this->assertOk($this->controller->updateBookmark(5), 'updateBookmark');
+		$invoked[] = 'updateBookmark';
+
+		$this->assertOk($this->controller->deleteBookmark(5), 'deleteBookmark');
+		$invoked[] = 'deleteBookmark';
+
+		$this->params = [];
+		$this->assertOk($this->controller->listPlaylistShares(7), 'listPlaylistShares');
+		$invoked[] = 'listPlaylistShares';
+
+		$this->setJsonBody(['shareType' => 'user', 'shareWith' => 'bob', 'permission' => 1]);
+		$this->assertOk($this->controller->createPlaylistShare(7), 'createPlaylistShare');
+		$invoked[] = 'createPlaylistShare';
+
+		$this->setJsonBody(['permission' => 2]);
+		$this->assertOk($this->controller->updatePlaylistShare(7, 9), 'updatePlaylistShare');
+		$invoked[] = 'updatePlaylistShare';
+
+		$this->assertOk($this->controller->deletePlaylistShare(7, 9), 'deletePlaylistShare');
+		$invoked[] = 'deletePlaylistShare';
+
+		$this->params = [];
+		$this->assertOk($this->controller->listSharedWithMePlaylists(), 'listSharedWithMePlaylists');
+		$invoked[] = 'listSharedWithMePlaylists';
+
+		$this->params = ['q' => 'al'];
+		$this->assertOk($this->controller->searchSharees(), 'searchSharees');
+		$invoked[] = 'searchSharees';
+
+		$this->params = [];
+		$this->assertOk($this->controller->getContinuity(), 'getContinuity');
+		$invoked[] = 'getContinuity';
+
+		$this->setJsonBody(['progress' => []]);
+		$this->assertOk($this->controller->syncContinuityProgress(), 'syncContinuityProgress');
+		$invoked[] = 'syncContinuityProgress';
+
+		$this->setJsonBody(['playlists' => []]);
+		$this->assertOk($this->controller->syncContinuityPlaylists(), 'syncContinuityPlaylists');
+		$invoked[] = 'syncContinuityPlaylists';
+
+		$this->setJsonBody(['bookmarks' => []]);
+		$this->assertOk($this->controller->syncContinuityBookmarks(), 'syncContinuityBookmarks');
+		$invoked[] = 'syncContinuityBookmarks';
+
+		$this->assertOk($this->controller->deleteContinuityPlaylist('u-1'), 'deleteContinuityPlaylist');
+		$invoked[] = 'deleteContinuityPlaylist';
+
+		$this->assertOk($this->controller->deleteContinuity(), 'deleteContinuity');
+		$invoked[] = 'deleteContinuity';
 
 		sort($invoked);
 		$public = $this->publicActions();

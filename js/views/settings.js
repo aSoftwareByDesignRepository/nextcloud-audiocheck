@@ -103,6 +103,69 @@
 			playbackFs.appendChild(resumeRow);
 			playbackFs.appendChild(globalMiniRow);
 
+			/* Default sort (UX-01): selects render exactly the pref
+			 * allowlist — the same values the server validates. */
+			const sortFs = C.el('fieldset', { className: 'ac-fieldset' });
+			sortFs.appendChild(C.el('legend', { className: 'ac-fieldset__legend', text: t('audiocheck', 'Default sorting') }));
+			const SP = window.AudioCheckSortPrefs;
+
+			const trackSortRow = C.el('div', { className: 'ac-form-row' });
+			trackSortRow.appendChild(C.el('label', { attrs: { for: 'ac-default-track-sort' }, text: t('audiocheck', 'Track lists') }));
+			const trackSort = C.el('select', {
+				id: 'ac-default-track-sort',
+				className: 'ac-input',
+				attrs: { 'aria-describedby': 'ac-default-sort-hint ac-prefs-autosave' },
+			});
+			(SP ? SP.trackPrefOptions() : [
+				{ v: 'title', l: t('audiocheck', 'Title') },
+				{ v: 'artist', l: t('audiocheck', 'Artist') },
+				{ v: 'added', l: t('audiocheck', 'Recently added') },
+			]).forEach((opt) => {
+				const o = document.createElement('option');
+				o.value = opt.v;
+				o.textContent = opt.l;
+				trackSort.appendChild(o);
+			});
+			trackSortRow.appendChild(trackSort);
+
+			const collectionSortRow = C.el('div', { className: 'ac-form-row' });
+			collectionSortRow.appendChild(C.el('label', { attrs: { for: 'ac-default-collection-sort' }, text: t('audiocheck', 'Book and album lists') }));
+			const collectionSort = C.el('select', {
+				id: 'ac-default-collection-sort',
+				className: 'ac-input',
+				attrs: { 'aria-describedby': 'ac-default-sort-hint ac-prefs-autosave' },
+			});
+			(SP ? SP.collectionPrefOptions() : [
+				{ v: 'title', l: t('audiocheck', 'Title') },
+				{ v: 'artist', l: t('audiocheck', 'Artist') },
+				{ v: 'added', l: t('audiocheck', 'Recently added') },
+			]).forEach((opt) => {
+				const o = document.createElement('option');
+				o.value = opt.v;
+				o.textContent = opt.l;
+				collectionSort.appendChild(o);
+			});
+			collectionSortRow.appendChild(collectionSort);
+
+			const sortResetBtn = C.el('button', {
+				type: 'button',
+				className: 'ac-btn ac-btn--secondary',
+				text: t('audiocheck', 'Reset to defaults'),
+				onClick: () => {
+					trackSort.value = SP ? SP.TRACK_DEFAULT : 'title';
+					collectionSort.value = SP ? SP.COLLECTION_DEFAULT : 'added';
+					scheduleSave();
+				},
+			});
+			sortFs.appendChild(trackSortRow);
+			sortFs.appendChild(collectionSortRow);
+			sortFs.appendChild(C.el('p', {
+				id: 'ac-default-sort-hint',
+				className: 'ac-field__hint',
+				text: t('audiocheck', 'Sort chips in Music, Audiobooks and Browse start on this choice. Picking a different chip saves it as the new default.'),
+			}));
+			sortFs.appendChild(sortResetBtn);
+
 			const listenedFs = C.el('fieldset', { className: 'ac-fieldset' });
 			listenedFs.appendChild(C.el('legend', { className: 'ac-fieldset__legend', text: t('audiocheck', 'Mark as listened') }));
 			listenedFs.appendChild(C.el('p', {
@@ -147,6 +210,7 @@
 
 			form.appendChild(status);
 			form.appendChild(playbackFs);
+			form.appendChild(sortFs);
 			form.appendChild(listenedFs);
 			form.appendChild(scanFs);
 
@@ -176,6 +240,8 @@
 						(listenedRadios.find((r) => r.checked) || listenedRadios[4]).value,
 						10,
 					),
+					defaultTrackSort: trackSort.value,
+					defaultCollectionSort: collectionSort.value,
 				};
 			}
 
@@ -234,6 +300,8 @@
 			resume.addEventListener('change', scheduleSave);
 			globalMini.addEventListener('change', scheduleSave);
 			subfolders.addEventListener('change', scheduleSave);
+			trackSort.addEventListener('change', scheduleSave);
+			collectionSort.addEventListener('change', scheduleSave);
 			listenedRadios.forEach((radio) => radio.addEventListener('change', scheduleSave));
 
 			form.addEventListener('submit', (e) => {
@@ -257,6 +325,15 @@
 				listenedRadios.forEach((radio) => {
 					radio.checked = parseInt(radio.value, 10) === threshold;
 				});
+				/* Unknown stored values fall back to the defaults (UX-01-AC-4). */
+				const storedTrackSort = String(r.prefs.defaultTrackSort || '');
+				const storedCollectionSort = String(r.prefs.defaultCollectionSort || '');
+				trackSort.value = SP && SP.isPrefAllowed('tracks', storedTrackSort)
+					? storedTrackSort
+					: (SP ? SP.TRACK_DEFAULT : 'title');
+				collectionSort.value = SP && SP.isPrefAllowed('collections', storedCollectionSort)
+					? storedCollectionSort
+					: (SP ? SP.COLLECTION_DEFAULT : 'added');
 				hydrated = true;
 				setStatus('idle', t('audiocheck', 'Changes save automatically.'));
 			}).catch((err) => {

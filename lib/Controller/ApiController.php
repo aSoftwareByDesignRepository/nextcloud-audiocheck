@@ -13,13 +13,18 @@ use OCA\AudioCheck\Exception\NotFoundException;
 use OCA\AudioCheck\Exception\RateLimitExceededException;
 use OCA\AudioCheck\Exception\ValidationException;
 use OCA\AudioCheck\Service\AccessControlService;
+use OCA\AudioCheck\Service\ArchiveService;
+use OCA\AudioCheck\Service\BookmarkService;
+use OCA\AudioCheck\Service\ContinuityService;
 use OCA\AudioCheck\Service\LibraryService;
 use OCA\AudioCheck\Service\PlaybackStateService;
 use OCA\AudioCheck\Service\PlayQueueService;
 use OCA\AudioCheck\Service\PlaylistService;
+use OCA\AudioCheck\Service\PlaylistShareService;
 use OCA\AudioCheck\Service\RateLimitService;
 use OCA\AudioCheck\Service\ScanService;
 use OCA\AudioCheck\Service\UserPrefsService;
+use OCA\AudioCheck\Util\CollectionIdentity;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -44,9 +49,19 @@ class ApiController extends Controller
 		private RateLimitService $rateLimit,
 		private LoggerInterface $logger,
 		private IL10N $l10n,
+		private ArchiveService $archive,
+		private BookmarkService $bookmarks,
+		private PlaylistShareService $shares,
+		private ContinuityService $continuity,
+		private \OCP\Collaboration\Collaborators\ISearch $collaboratorSearch,
 	) {
 		parent::__construct($appName, $request);
 	}
+
+	use ArchiveApiTrait;
+	use BookmarkApiTrait;
+	use ShareApiTrait;
+	use ContinuityApiTrait;
 
 	#[NoAdminRequired]
 	#[NoCSRFRequired]
@@ -69,6 +84,7 @@ class ApiController extends Controller
 				isset($params['series']) ? (string)$params['series'] : null,
 				isset($params['folder']) ? (string)$params['folder'] : null,
 				isset($params['hideListened']) && ($params['hideListened'] === '1' || $params['hideListened'] === 'true'),
+				$this->archivedFilterParam(),
 			);
 		});
 	}
@@ -95,6 +111,8 @@ class ApiController extends Controller
 				isset($params['series']) ? (string)$params['series'] : null,
 				isset($params['folder']) ? (string)$params['folder'] : null,
 				isset($params['hideListened']) && ($params['hideListened'] === '1' || $params['hideListened'] === 'true'),
+				$this->archivedFilterParam(),
+				isset($params['sort']) ? (string)$params['sort'] : null,
 			);
 		});
 	}
@@ -139,6 +157,7 @@ class ApiController extends Controller
 				(string)($params['sort'] ?? LibraryService::SORT_TITLE),
 				(int)($params['page'] ?? 1),
 				(int)($params['limit'] ?? 50),
+				$this->archivedFilterParam(),
 			);
 		});
 	}
@@ -178,6 +197,7 @@ class ApiController extends Controller
 				$kindFilter,
 				(int)($params['page'] ?? 1),
 				(int)($params['limit'] ?? 0),
+				$this->archivedFilterParam(),
 			);
 		});
 	}

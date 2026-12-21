@@ -231,7 +231,35 @@
 			.catch((e) => AudioCheckMessaging.toast(e.message, 'error'));
 	}
 
+	function insertAfterSummary(details, summary, node) {
+		// Sibling of <summary>, not a descendant — avoids nested-interactive (axe/WCAG).
+		if (details && summary.parentNode === details) {
+			details.insertBefore(node, summary.nextSibling);
+		} else {
+			summary.appendChild(node);
+		}
+	}
+
 	function mountPlaylistSummaryActions(summary, pl, reload, details) {
+		const SD = window.AudioCheckShareDialog;
+		if (SD && SD.isSharedPlaylist(pl)) {
+			const owner = pl.owner ? String(pl.owner) : '';
+			const note = C.el('p', { className: 'ac-playlist-group__shared-note' });
+			note.textContent = (owner
+				? t('audiocheck', 'Shared by {owner}', { owner })
+				: t('audiocheck', 'Shared with you'))
+				+ ' · ' + SD.permissionLabel(pl.permission);
+			insertAfterSummary(details, summary, note);
+			if (SD.canEditPlaylist(pl)) {
+				const editActions = C.el('div', { className: 'ac-playlist-group__actions' });
+				editActions.appendChild(summaryActionBtn(
+					t('audiocheck', 'Add tracks'),
+					() => addTracksModal(pl.id, reload),
+				));
+				insertAfterSummary(details, summary, editActions);
+			}
+			return;
+		}
 		const actions = C.el('div', { className: 'ac-playlist-group__actions' });
 		actions.appendChild(summaryActionBtn(
 			t('audiocheck', 'Add tracks'),
@@ -249,6 +277,12 @@
 			t('audiocheck', 'Rename'),
 			() => renamePlaylistModal(pl.id, pl.name, reload),
 		));
+		if (SD && SD.canManageShares(pl)) {
+			actions.appendChild(summaryActionBtn(
+				t('audiocheck', 'Share'),
+				() => SD.open(pl),
+			));
+		}
 		actions.appendChild(summaryActionBtn(
 			t('audiocheck', 'Delete'),
 			() => {
@@ -265,12 +299,7 @@
 				});
 			},
 		));
-		// Sibling of <summary>, not a descendant — avoids nested-interactive (axe/WCAG).
-		if (details && summary.parentNode === details) {
-			details.insertBefore(actions, summary.nextSibling);
-		} else {
-			summary.appendChild(actions);
-		}
+		insertAfterSummary(details, summary, actions);
 	}
 
 	function renderFavoritesGroup(host, count, startOpen, reloadPage) {
@@ -336,6 +365,8 @@
 	function renderUserPlaylistGroup(host, pl, startOpen, reloadPage) {
 		const label = pl.name || t('audiocheck', 'Playlist');
 		const count = pl.trackCount != null ? pl.trackCount : 0;
+		const SD = window.AudioCheckShareDialog;
+		const canEdit = !SD || SD.canEditPlaylist(pl);
 		let currentItems = [];
 
 		const group = UIL().renderExpandableTrackGroup({
@@ -344,23 +375,29 @@
 			count,
 			host,
 			startOpen,
-			groupClassName: 'ac-playlist-group' + (pl.isPinned ? ' ac-playlist-group--pinned' : ''),
+			groupClassName: 'ac-playlist-group'
+				+ (pl.isPinned ? ' ac-playlist-group--pinned' : '')
+				+ (SD && SD.isSharedPlaylist(pl) ? ' ac-playlist-group--shared' : ''),
 			mountSummaryExtra: (summary, details) => mountPlaylistSummaryActions(summary, pl, reloadPage, details),
 			defaultSort: pl.sortMode || 'manual',
 			inlineSort: true,
 			inlinePlayActions: true,
 			sortOptions: PLAYLIST_SORT_OPTIONS,
 			sortHeadingLabel: t('audiocheck', 'Sort playlist'),
-			onSortChange: (mode) => AudioCheckApi
-				.put('/apps/audiocheck/api/playlists/{id}/items/sort', { mode }, { params: { id: pl.id } })
-				.then(() => {
-					group.reload();
-					reloadPage();
-				})
-				.catch((e) => {
-					AudioCheckMessaging.toast(e.message || t('audiocheck', 'Could not sort playlist.'), 'error');
-					throw e;
-				}),
+			// Read recipients sort client-side only — the persisted items/sort
+			// write is an edit op and must not fire for them (uniform 404).
+			onSortChange: canEdit
+				? (mode) => AudioCheckApi
+					.put('/apps/audiocheck/api/playlists/{id}/items/sort', { mode }, { params: { id: pl.id } })
+					.then(() => {
+						group.reload();
+						reloadPage();
+					})
+					.catch((e) => {
+						AudioCheckMessaging.toast(e.message || t('audiocheck', 'Could not sort playlist.'), 'error');
+						throw e;
+					})
+				: undefined,
 			loadTracks: async (pageNum, groupSort) => {
 				const data = await AudioCheckApi.get('/apps/audiocheck/api/playlists/{id}', null, { params: { id: pl.id } });
 				const playlist = data.playlist || {};
@@ -377,10 +414,12 @@
 				const data = await AudioCheckApi.get('/apps/audiocheck/api/playlists/{id}', null, { params: { id: pl.id } });
 				return (data.playlist?.items || []);
 			},
-			rowOptionsForTrack: (track) => playlistRowOptionsForUserPlaylist(track, pl.id, currentItems, () => {
-				group.reload();
-				reloadPage();
-			}),
+			rowOptionsForTrack: canEdit
+				? (track) => playlistRowOptionsForUserPlaylist(track, pl.id, currentItems, () => {
+					group.reload();
+					reloadPage();
+				})
+				: (track) => UIL().trackRowOptions(track),
 		});
 		return group;
 	}
@@ -388,10 +427,13 @@
 	function renderPlaylistsIndex(body, playlists, favCount, searchQ) {
 		body.textContent = '';
 		const q = searchQ || '';
+		const SD = window.AudioCheckShareDialog;
 		const filtered = playlists.filter((pl) => playlistMatchesSearch(pl, q));
-		const pinned = filtered.filter((pl) => pl.isPinned);
-		const other = filtered.filter((pl) => !pl.isPinned);
-		const hasPinnedInLibrary = playlists.some((pl) => pl.isPinned);
+		const sharedWithMe = filtered.filter((pl) => SD && SD.isSharedPlaylist(pl));
+		const owned = filtered.filter((pl) => !SD || !SD.isSharedPlaylist(pl));
+		const pinned = owned.filter((pl) => pl.isPinned);
+		const other = owned.filter((pl) => !pl.isPinned);
+		const hasPinnedInLibrary = owned.some((pl) => pl.isPinned);
 		const userSectionTitle = hasPinnedInLibrary
 			? t('audiocheck', 'All playlists')
 			: t('audiocheck', 'Your playlists');
@@ -423,7 +465,7 @@
 			});
 		}
 
-		if (q && !pinned.length && !other.length && !favCount) {
+		if (q && !pinned.length && !other.length && !sharedWithMe.length && !favCount) {
 			panel.replaceChildren();
 			panel.appendChild(C.emptyState(
 				t('audiocheck', 'No matching playlists'),
@@ -482,7 +524,7 @@
 					t('audiocheck', 'Try a different search term.'),
 					{ icon: 'playlist', variant: 'section' },
 				));
-			} else if (!playlists.length) {
+			} else if (!owned.length) {
 				userHost.appendChild(C.emptyState(
 					t('audiocheck', 'No playlists yet'),
 					t('audiocheck', 'Create a playlist to group your favorite tracks.'),
@@ -501,9 +543,26 @@
 			});
 		}
 
-		const visiblePlaylists = pinned.length + other.length;
+		if (sharedWithMe.length) {
+			const sharedSection = C.el('section', {
+				className: 'ac-library-page-section',
+				attrs: { 'aria-labelledby': 'ac-playlists-shared-heading' },
+			});
+			sharedSection.appendChild(LPU()
+				? LPU().sectionHeading(t('audiocheck', 'Shared with me'), 'ac-playlists-shared-heading')
+				: C.el('h2', { id: 'ac-playlists-shared-heading', text: t('audiocheck', 'Shared with me') }));
+			const sharedHost = C.el('div', { className: 'ac-media-folder-groups ac-facet-groups' });
+			sharedSection.appendChild(sharedHost);
+			sectionsWrap.appendChild(sharedSection);
+			sharedWithMe.forEach((pl, idx) => {
+				renderUserPlaylistGroup(sharedHost, pl, sharedWithMe.length === 1 && idx === 0, reloadPage);
+			});
+		}
+
+		const visiblePlaylists = pinned.length + other.length + sharedWithMe.length;
 		const trackTotal = other.reduce((sum, pl) => sum + (pl.trackCount || 0), 0)
 			+ pinned.reduce((sum, pl) => sum + (pl.trackCount || 0), 0)
+			+ sharedWithMe.reduce((sum, pl) => sum + (pl.trackCount || 0), 0)
 			+ (favCount || 0);
 		if (q && visiblePlaylists === 0 && favCount > 0) {
 			status.textContent = t('audiocheck', 'No matching playlists');
@@ -559,6 +618,17 @@
 
 		function updateToolbar() {
 			toolbar.replaceChildren();
+			const SD = window.AudioCheckShareDialog;
+			if (SD && playlistData && SD.isSharedPlaylist(playlistData)) {
+				const owner = playlistData.owner ? String(playlistData.owner) : '';
+				toolbar.appendChild(C.el('p', {
+					className: 'ac-field__hint ac-playlist-shared-banner',
+					text: (owner
+						? t('audiocheck', 'Shared by {owner}', { owner })
+						: t('audiocheck', 'Shared with you'))
+						+ ' · ' + SD.permissionLabel(playlistData.permission),
+				}));
+			}
 			const filtersRow = C.el('div', { className: 'ac-library-filters ac-library-filters--detail' });
 			const searchGroup = C.el('div', { className: 'ac-library-filters__group ac-library-filters__group--search' });
 			searchGroup.appendChild(C.el('label', {
@@ -625,7 +695,23 @@
 				onClick: () => AudioCheckRouter.navigate('playlists', {}, true),
 			});
 			const secondary = [back];
-			if (!isFav && playlistData) {
+			const SD = window.AudioCheckShareDialog;
+			const sharedPlaylist = SD && playlistData && SD.isSharedPlaylist(playlistData);
+			if (!isFav && playlistData && sharedPlaylist) {
+				/* Recipients: no owner-only actions. Edit recipients may still
+				 * add tracks; read recipients see a fully read-only page. */
+				if (SD.canEditPlaylist(playlistData)) {
+					secondary.unshift(
+						C.el('button', {
+							type: 'button',
+							className: 'ac-btn',
+							text: t('audiocheck', 'Add tracks'),
+							onClick: () => addTracksModal(playlistId, () => load()),
+						}),
+					);
+				}
+			}
+			if (!isFav && playlistData && !sharedPlaylist) {
 				const pl = playlistData;
 				secondary.unshift(
 					C.el('button', {
@@ -667,6 +753,16 @@
 						className: 'ac-btn',
 						text: t('audiocheck', 'Add tracks'),
 						onClick: () => addTracksModal(playlistId, () => load()),
+					}),
+					C.el('button', {
+						type: 'button',
+						className: 'ac-btn',
+						text: t('audiocheck', 'Share'),
+						onClick: () => {
+							if (window.AudioCheckShareDialog) {
+								AudioCheckShareDialog.open(playlistData);
+							}
+						},
 					}),
 				);
 			}
@@ -743,6 +839,7 @@
 							icon: 'playlist',
 						});
 					}
+					updateToolbar();
 					renderHeaderActions();
 
 					let items = playlistData.items || [];
@@ -781,8 +878,12 @@
 
 					const cache = [];
 					const allItems = playlistData.items || [];
+					const canEdit = !window.AudioCheckShareDialog
+						|| AudioCheckShareDialog.canEditPlaylist(playlistData);
 					UIL().appendTracksToList(list, items, cache, C, null, (track) => (
-						playlistRowOptionsForUserPlaylist(track, playlistId, allItems, () => load())
+						canEdit
+							? playlistRowOptionsForUserPlaylist(track, playlistId, allItems, () => load())
+							: UIL().trackRowOptions(track)
 					));
 					status.textContent = AudioCheckTime.tracksLabel(items.length);
 				})

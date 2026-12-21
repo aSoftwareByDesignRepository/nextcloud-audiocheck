@@ -198,21 +198,18 @@ final class ShippingServiceInvokeCoverageTest extends TestCase
 
 	public function testPlaybackContinueAndListenedMapInvokeWithQueryBuilder(): void
 	{
-		$result = $this->getMockBuilder(\stdClass::class)->addMethods(['fetch', 'closeCursor'])->getMock();
+		$result = $this->createMock(\OCP\DB\IResult::class);
 		$result->method('fetch')->willReturn(false);
-		$result->method('closeCursor')->willReturnCallback(static function (): void {});
+		$result->method('closeCursor')->willReturn(true);
 
-		$expr = $this->getMockBuilder(\stdClass::class)->addMethods(['eq', 'andX', 'gt'])->getMock();
+		$expr = $this->createMock(\OCP\DB\QueryBuilder\IExpressionBuilder::class);
 		$expr->method('eq')->willReturn('eq');
-		$expr->method('andX')->willReturn('and');
+		$expr->method('andX')->willReturn($this->createMock(\OCP\DB\QueryBuilder\ICompositeExpression::class));
+		$expr->method('orX')->willReturn($this->createMock(\OCP\DB\QueryBuilder\ICompositeExpression::class));
 		$expr->method('gt')->willReturn('gt');
+		$expr->method('isNull')->willReturn('null-check');
 
-		$qb = $this->getMockBuilder(\stdClass::class)
-			->addMethods([
-				'select', 'from', 'leftJoin', 'where', 'andWhere', 'orderBy', 'setMaxResults',
-				'executeQuery', 'expr', 'createNamedParameter', 'selectAlias', 'addSelect',
-			])
-			->getMock();
+		$qb = $this->createMock(\OCP\DB\QueryBuilder\IQueryBuilder::class);
 		$qb->method('select')->willReturnSelf();
 		$qb->method('from')->willReturnSelf();
 		$qb->method('leftJoin')->willReturnSelf();
