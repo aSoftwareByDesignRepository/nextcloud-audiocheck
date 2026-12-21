@@ -89,6 +89,31 @@ final class SeriesCollectionFilterIntegrationTest extends TestCase
 		$archive->purgeUser($uid);
 	}
 
+	public function testSeriesCountAndBookOrder(): void
+	{
+		// RI-03-AC-1 (server half): a series' books are enumerable as an exact
+		// count via `series=`, and its tracks list in book order (SORT_TRACK).
+		$uid = $this->createUser();
+		$libraryId = $this->createLibrary($uid);
+		for ($i = 1; $i <= 8; $i++) {
+			$this->seedTrack($uid, $libraryId, "bp-{$i}.mp3", "Part {$i}", "Bridgerton Book {$i}", 'Bridgerton', 1, $i);
+		}
+		$this->seedTrack($uid, $libraryId, 'other.mp3', 'Other', 'Elsewhere', 'Other Series');
+
+		/** @var LibraryService $library */
+		$library = \OC::$server->get(LibraryService::class);
+		$series = $library->listCollections($uid, 'audiobook', null, LibraryService::SORT_TITLE, 1, 50, \OCA\AudioCheck\Util\CollectionIdentity::ARCHIVED_EXCLUDE, 'Bridgerton');
+		$this->assertSame(8, $series['total'], 'series filter returns all 8 books of the series');
+
+		$tracks = $library->listTracks($uid, 'audiobook', null, LibraryService::SORT_TRACK, 1, 50, false, null, null, null, 'Bridgerton');
+		$this->assertCount(8, $tracks['items']);
+		$this->assertSame(
+			range(1, 8),
+			array_map(static fn (array $t): int => (int)$t['trackNo'], $tracks['items']),
+			'series detail lists tracks in book order (track_no asc)',
+		);
+	}
+
 	private function createUser(): string
 	{
 		IntegrationTestUsers::create(self::USER, self::PASSWORD);
@@ -116,7 +141,7 @@ final class SeriesCollectionFilterIntegrationTest extends TestCase
 		return (int)$qb->getLastInsertId();
 	}
 
-	private function seedTrack(string $userId, int $libraryId, string $name, string $title, string $album, ?string $series): int
+	private function seedTrack(string $userId, int $libraryId, string $name, string $title, string $album, ?string $series, ?int $discNo = null, ?int $trackNo = null): int
 	{
 		/** @var FileAccessService $access */
 		$access = \OC::$server->get(FileAccessService::class);
@@ -148,6 +173,12 @@ final class SeriesCollectionFilterIntegrationTest extends TestCase
 		];
 		if ($series !== null) {
 			$metaValues['series'] = $qb->createNamedParameter($series);
+		}
+		if ($discNo !== null) {
+			$metaValues['disc_no'] = $qb->createNamedParameter($discNo, \PDO::PARAM_INT);
+		}
+		if ($trackNo !== null) {
+			$metaValues['track_no'] = $qb->createNamedParameter($trackNo, \PDO::PARAM_INT);
 		}
 		$qb->insert('ac_file_meta')->values($metaValues);
 		$qb->executeStatement();
