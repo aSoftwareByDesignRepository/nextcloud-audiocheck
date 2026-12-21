@@ -86,7 +86,7 @@ trait ShareApiTrait
 		});
 	}
 
-	/** api#listSharedWithMe — GET /api/playlists/shared-with-me (recipient surface). */
+	/** api#listSharedWithMe — GET /api/shared-with-me (recipient surface). */
 	#[NoAdminRequired]
 	#[NoCSRFRequired]
 	public function listSharedWithMePlaylists(): JSONResponse
@@ -97,7 +97,7 @@ trait ShareApiTrait
 	}
 
 	/**
-	 * api#searchSharees — GET /api/sharees/search?q=…
+	 * api#searchSharees — GET /api/collaborators?q=…
 	 *
 	 * Recipient picker for the share dialog. Uses the platform collaborator
 	 * search (IN-05 contract) so sharee-enumeration policies apply; users and

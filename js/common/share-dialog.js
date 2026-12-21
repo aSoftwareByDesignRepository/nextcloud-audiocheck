@@ -5,7 +5,7 @@
  *  - GET    /api/playlists/{id}/shares?limit=&offset=  → { shares, total }
  *  - POST   /api/playlists/{id}/shares                { shareType, shareWith, permission }
  *  - DELETE /api/playlists/{id}/shares/{shareId}
- *  - GET    /api/collaborators?q=                     → { users, groups, hasMore }
+ *  - GET    /api/collaborators?q=                     → { results, hasMore }
  *           entries { label, value: { shareType, shareWith } }
  *
  * Only the owner manages shares; edit recipients cannot re-share. The
