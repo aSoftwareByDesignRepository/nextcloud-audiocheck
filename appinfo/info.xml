@@ -21,6 +21,7 @@
 	<summary lang="tr">Nextcloud dosyalarınızdan müzik ve sesli kitap dinleyin: kaldığınız yerden devam, kuyruk, bölüm atlama ve listeler</summary>
 	<summary lang="zh-hans">在 Nextcloud Files 中收听音乐和有声书，支持续播、播放队列、章节跳转和播放列表</summary>
 	<summary lang="zh-hant">從您的 Nextcloud 檔案收聽音樂與有聲書，支援續播、播放佇列、章節跳轉與播放清單。</summary>
+	<summary lang="pt-br">Música e audiolivros direto dos arquivos do Nextcloud, com filas, retomada, capítulos e listas de reprodução.</summary>
 	<description><![CDATA[
 # Listen to your music and audiobooks from your Nextcloud Files
 
@@ -816,14 +817,54 @@ Bu uygulamayı gerçek kullanımla geliştiriyoruz. Hata raporları, pürüzler 
 - PHP 8.2–8.5
 - MySQL или PostgreSQL
 ]]></description>
+	<description lang="pt-br"><![CDATA[# Música e audiolivros a partir dos seus arquivos do Nextcloud
 
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/01.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/02.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/03.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/04.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/05.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/06.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/07.png</screenshot>
+Os arquivos de áudio continuam no Arquivos. No AudioCheck você escolhe quais pastas devem ser indexadas, e a transmissão consulta as permissões a cada acesso.
+
+O AudioCheck é gratuito, sem taxa de licença (AGPL-3.0-or-later). O pacote distribuído deste aplicativo web não inclui licença por assento.
+
+## O que você encontra
+
+- Raízes separadas para a biblioteca de música e a de audiolivros, com navegação por coleções, álbuns e pastas.
+- Audiolivros formados por vários arquivos tocados em uma única fila. A posição de retomada fica guardada por conta no seu servidor.
+- Fila de reprodução que persiste, com opção de retomar ao abrir, e o item "Continuar ouvindo" na página inicial e no widget do painel.
+- Listas de reprodução, com os favoritos sincronizados com as estrelas do Arquivos.
+- Saltos entre capítulos em arquivos M4B e em metadados de capítulo com marcação. A velocidade vai de 0,5× a 4,0×.
+- Ações no Arquivos: reproduzir no AudioCheck e reproduzir a pasta como álbum.
+- Navegação por artistas, autores, gêneros, séries, pastas, tags e favoritos.
+- Restrição de acesso opcional. Administradores do Nextcloud mantêm o acesso em qualquer caso.
+- Escolha do idioma da interface: alemão (forma Sie), inglês, francês, espanhol, dinamarquês, holandês, italiano, polonês, sueco, norueguês Bokmål e português do Brasil. Todas as strings da interface enviadas ficam em `l10n`.
+- Base de acessibilidade voltada à WCAG 2.1 AA. Isso não é uma certificação de terceiros.
+
+## Formatos
+
+**Indexados e transmitidos pelo servidor:** MP3, MP4/M4A/M4B (inclusive podcasts marcados como video/mp4), OGG, Opus, FLAC, WAV, AAC e outros tipos `audio/*` comuns.
+
+**A reprodução no navegador** varia conforme o navegador. MP3, M4A, M4B, AAC, OGG, Opus e WAV costumam funcionar. FLAC e alguns outros formatos podem exigir outro navegador.
+
+## Como começar
+
+1. Abra **Biblioteca**, adicione as pastas de música e de audiolivros e clique em **Analisar agora** (ou rode `occ audiocheck:scan`).
+2. Em **Configurações**, ative **Retomar de onde parou** se quiser a retomada.
+3. Abra **Música** ou **Audiolivros** e clique em Reproduzir.
+
+## Limites declarados
+
+- A reprodução passa por um único ponto de acesso a arquivos, com verificação de permissões em tempo real. Compartilhamentos revogados interrompem a reprodução. O AudioCheck não faz chamadas HTTP externas para tocar áudio.
+- Depois de sair do AudioCheck com uma navegação completa no navegador, pode ser necessário um clique para o áudio voltar.
+- A varredura para em 32 níveis de pasta. A reprodução e a reprodução aleatória de listas têm limite documentado de 2000 faixas.
+- Bancos de dados declarados: somente MySQL e PostgreSQL.
+
+## Sua opinião é bem-vinda
+
+Melhoramos o aplicativo com o uso real. Relatos de erros, pontos ásperos e ideias ajudam. Abra uma issue no GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues) ou escreva para info@software-by-design.de.
+
+## Requisitos
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL ou PostgreSQL]]></description>
+
 	<version>1.3.19</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="info@software-by-design.de" homepage="https://nextcloud.software-by-design.de">Software by Design GbR</author>
@@ -833,41 +874,47 @@ Bu uygulamayı gerçek kullanımla geliştiriyoruz. Hata raporları, pürüzler 
 	<website>https://nextcloud.software-by-design.de</website>
 	<bugs>https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck/issues</bugs>
 	<repository>https://github.com/aSoftwareByDesignRepository/nextcloud-audiocheck.git</repository>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/01.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/02.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/03.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/04.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/05.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-audiocheck/main/screenshots/appstore/06.png</screenshot>
 	<dependencies>
-		<nextcloud min-version="32" max-version="35"/>
 		<php min-version="8.2" max-version="8.5"/>
 		<database>mysql</database>
 		<database>pgsql</database>
-	</dependencies>
-	<settings>
-		<admin>OCA\AudioCheck\Settings\AdminSettings</admin>
-		<personal>OCA\AudioCheck\Settings\PersonalSettings</personal>
-	</settings>
-	<commands>
-		<command>OCA\AudioCheck\Command\UpgradeBackupCommand</command>
-		<command>OCA\AudioCheck\Command\Scan</command>
-		<command>OCA\AudioCheck\Command\ConfigExportCommand</command>
-		<command>OCA\AudioCheck\Command\ConfigImportCommand</command>
-		<command>OCA\AudioCheck\Command\ConfigReconcileCommand</command>
-	</commands>
+	<nextcloud min-version="32" max-version="35"/>
+		</dependencies>
 	<background-jobs>
 		<job>OCA\AudioCheck\BackgroundJob\ScanSchedulerJob</job>
 		<job>OCA\AudioCheck\BackgroundJob\BookmarkIdentityRepairJob</job>
 		<job>OCA\AudioCheck\BackgroundJob\ContinuityRetentionJob</job>
 	</background-jobs>
 	<repair-steps>
-		<install>
-			<step>OCA\AudioCheck\Repair\EnsureAudioCheckSchema</step>
-		</install>
-		<post-migration>
-			<step>OCA\AudioCheck\Repair\EnsureAudioCheckSchema</step>
-		</post-migration>
-		<uninstall>
-			<step>OCA\AudioCheck\Repair\UninstallDropTables</step>
-		</uninstall>
 		<pre-migration>
 			<step>OCA\AudioCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\AudioCheck\Repair\BackupBeforeUpdate</step>
 		</pre-migration>
-</repair-steps>
-</info>
+<post-migration>
+			<step>OCA\AudioCheck\Repair\EnsureAudioCheckSchema</step>
+		</post-migration>
+		<install>
+			<step>OCA\AudioCheck\Repair\EnsureAudioCheckSchema</step>
+		</install>
+		<uninstall>
+			<step>OCA\AudioCheck\Repair\UninstallDropTables</step>
+		</uninstall>
+		</repair-steps>
+<commands>
+		<command>OCA\AudioCheck\Command\UpgradeBackupCommand</command>
+		<command>OCA\AudioCheck\Command\Scan</command>
+		<command>OCA\AudioCheck\Command\ConfigExportCommand</command>
+		<command>OCA\AudioCheck\Command\ConfigImportCommand</command>
+		<command>OCA\AudioCheck\Command\ConfigReconcileCommand</command>
+	</commands>
+	<settings>
+		<admin>OCA\AudioCheck\Settings\AdminSettings</admin>
+		<personal>OCA\AudioCheck\Settings\PersonalSettings</personal>
+	</settings>
+	</info>
