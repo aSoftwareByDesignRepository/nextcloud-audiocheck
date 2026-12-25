@@ -27,6 +27,11 @@ const STATEFUL_SPECS = [
 	// evidence — any parallel spec rendering theme-scoped CSS would observe
 	// the flip. Same serialized class as the other stateful specs.
 	/capture-screenshot-matrix\.spec\.js/,
+	// Queue + playback progress are shared per-user server state: any sibling
+	// spec that loads a queue or writes progress for the same user races these
+	// assertions (e.g. GET /api/queue returning a replaced queue).
+	/queue-sort-ux\.spec\.js/,
+	/scrub-seek\.spec\.js/,
 ]
 
 // The axe a11y matrix gets its own named project (`--project=axe`). It only

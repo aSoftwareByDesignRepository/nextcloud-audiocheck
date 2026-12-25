@@ -38,10 +38,9 @@
 			AudioCheckMessaging.toast(t('audiocheck', 'All tracks are already in the queue.'), 'info');
 			return;
 		}
-		const msg = added === 1
-			? t('audiocheck', '1 track added to queue.')
-			: t('audiocheck', '{count} tracks added to queue.', { count: String(added) });
-		AudioCheckMessaging.toast(msg);
+		AudioCheckMessaging.toast(C.plural(
+			'1 track added to queue.', '%n tracks added to queue.', added,
+		));
 		if (typeof closeModal === 'function') closeModal(true);
 	}
 
@@ -207,6 +206,7 @@
 				async function addIdsToPlaylist(playlistId, button) {
 					let added = 0;
 					let skipped = 0;
+					const showProgress = ids.length > 1;
 					for (const fileId of ids) {
 						if (!alive) return { added, skipped, aborted: true };
 						try {
@@ -226,8 +226,31 @@
 							}
 							throw e;
 						}
+						if (showProgress) {
+							status.textContent = t('audiocheck', 'Adding {done} of {total}…', {
+								done: String(added + skipped),
+								total: String(ids.length),
+							});
+						}
 					}
 					return { added, skipped, aborted: false };
+				}
+
+				function announceAddResult(result) {
+					let msg = '';
+					if (result.added > 0) {
+						msg = C.plural(
+							'1 track added to playlist.', '%n tracks added to playlist.', result.added,
+						);
+					}
+					if (result.skipped > 0) {
+						const dup = C.plural(
+							'1 track was already in the playlist.', '%n tracks were already in the playlist.', result.skipped,
+						);
+						if (msg) msg += ' ' + dup;
+						else msg = dup;
+					}
+					if (msg) AudioCheckMessaging.toast(msg);
 				}
 
 				function renderPlaylists(playlists) {
@@ -260,17 +283,24 @@
 									AudioCheckMessaging.toast(t('audiocheck', 'Request failed.'), 'error');
 									return;
 								}
-								btn.disabled = true;
+								// Lock the whole pick list so a second playlist can't start a
+								// parallel add while this one is still writing.
+								nextList.querySelectorAll('button').forEach((b) => { b.disabled = true; });
 								try {
 									const result = await addIdsToPlaylist(playlistId, btn);
 									if (!alive || result.aborted) return;
-									AudioCheckMessaging.toast(t('audiocheck', 'Added to playlist.'));
+									announceAddResult(result);
+									if (ids.length > 1) {
+										status.textContent = t('audiocheck', 'Choose a playlist.');
+									}
 								} catch (e) {
 									if (alive) {
 										AudioCheckMessaging.toast(e.message || t('audiocheck', 'Request failed.'), 'error');
 									}
 								} finally {
-									if (alive) btn.disabled = false;
+									if (alive) {
+										nextList.querySelectorAll('button').forEach((b) => { b.disabled = false; });
+									}
 								}
 							},
 						});
@@ -325,7 +355,7 @@
 								}
 								const result = await addIdsToPlaylist(playlistId, createBtn);
 								if (!alive || result.aborted) return;
-								AudioCheckMessaging.toast(t('audiocheck', 'Added to playlist.'));
+								announceAddResult(result);
 								const data = await AudioCheckApi.get('/apps/audiocheck/api/playlists', undefined, {
 									signal: abort ? abort.signal : undefined,
 								});

@@ -47,7 +47,7 @@ class Provider implements IProvider
 		$ownerName = $this->userManager->getDisplayName($owner) ?? $owner;
 		$event->setParsedSubject($l->t('Playlist "%1$s" was shared with you by %2$s.', [$name, $ownerName]));
 		$event->setLink($this->urlGenerator->linkToRouteAbsolute('audiocheck.page.playlist', ['id' => $playlistId]));
-		$event->setIcon($this->urlGenerator->getAbsoluteURL($this->urlGenerator->imagePath(Application::APP_ID, 'app.svg')));
+		$event->setIcon($this->urlGenerator->getAbsoluteURL($this->urlGenerator->imagePath(Application::APP_ID, 'app-dark.svg')));
 
 		return $event;
 	}

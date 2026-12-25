@@ -14,8 +14,9 @@ OC.L10N.register(
 	"1 row" : "1 ligne",
 	"1 setting" : "1 paramètre",
 	"1 track" : "1 titre",
-	"1 track added to queue." : "1 titre ajouté à la file d'attente.",
 	"1 track in queue" : "1 titre dans la file d'attente",
+	"Adding the first {count} matching tracks." : "Adding the first {count} matching tracks.",
+	"Adding {done} of {total}…" : "Adding {done} of {total}…",
 	"[ \/ ]" : "[ \/ ]",
 	"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_" : ["(1 valeur liée à l’instance vidée)","(%n valeurs liées à l’instance vidées)"],
 	"_(1 filtered)_::_(%n filtered)_" : ["(1 filtrée)","(%n filtrées)"],
@@ -852,7 +853,6 @@ OC.L10N.register(
 	"{count} folders" : "{count} dossiers",
 	"{count} items" : "{count} éléments",
 	"{count} tracks" : "{count} titres",
-	"{count} tracks added to queue." : "{count} titres ajoutés à la file d'attente.",
 	"{count} tracks in queue" : "{count} titres dans la file d’attente",
 	"{count} tracks indexed here" : "{count} titres indexés ici",
 	"{count} unavailable tracks are hidden." : "{count} titres non disponibles sont masqués.",
@@ -936,8 +936,6 @@ OC.L10N.register(
 	"Add bookmark at current position" : "Ajouter un marque-page à la position actuelle",
 	"No bookmarks yet" : "Aucun marque-page pour l’instant",
 	"Press “Add bookmark” while listening to mark a moment in this track." : "Appuyez sur « Ajouter un marque-page » pendant l’écoute pour marquer un moment dans ce titre.",
-	"1 bookmark" : "1 marque-page",
-	"{count} bookmarks" : "{count} marque-pages",
 	"Could not load bookmarks" : "Impossible de charger les marque-pages",
 	"Archive book?" : "Archiver le livre ?",
 	"You have not finished this book. Archive anyway?" : "Vous n’avez pas terminé ce livre. L’archiver quand même ?",
@@ -991,6 +989,10 @@ OC.L10N.register(
 	"Remove selected recipient" : "Retirer le destinataire sélectionné",
 	"No matches." : "Aucune correspondance.",
 	"Could not reach the server." : "Impossible d’atteindre le serveur.",
-	"Search failed." : "La recherche a échoué."
+	"Search failed." : "La recherche a échoué.",
+	"_1 track added to queue._::_%n tracks added to queue._" : ["1 track added to queue.","%n tracks added to queue."],
+	"_1 track added to playlist._::_%n tracks added to playlist._" : ["1 track added to playlist.","%n tracks added to playlist."],
+	"_1 track was already in the playlist._::_%n tracks were already in the playlist._" : ["1 track was already in the playlist.","%n tracks were already in the playlist."],
+	"_1 bookmark_::_%n bookmarks_" : ["1 bookmark","%n bookmarks"]
 	}
 );

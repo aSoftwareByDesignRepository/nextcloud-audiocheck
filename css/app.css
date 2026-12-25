@@ -197,15 +197,34 @@ body[data-theme-dark-highcontrast] .ac-toast-fallback {
 	position: relative;
 }
 .ac-actions-overflow__toggle {
+	display: inline-flex;
 	cursor: pointer;
 	list-style: none;
 }
 .ac-actions-overflow__toggle::-webkit-details-marker { display: none; }
-.ac-actions-overflow__menu {
+.ac-actions-overflow:not([open]) .ac-actions-overflow__menu {
+	display: none;
+}
+/* The overflow menu is a dropdown at every width — the same progressive
+   disclosure the playlist detail page ships. */
+.ac-actions-overflow[open] .ac-actions-overflow__menu {
+	position: absolute;
+	top: calc(100% + var(--ac-space-1));
+	inset-inline-end: 0;
+	z-index: 200;
 	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: var(--ac-space-2);
+	flex-direction: column;
+	align-items: stretch;
+	min-width: min(100vw - var(--ac-space-8), 16rem);
+	padding: var(--ac-space-2);
+	border: 1px solid var(--ac-border-strong);
+	border-radius: var(--ac-radius-md);
+	background: var(--ac-bg-card);
+	box-shadow: 0 8px 24px color-mix(in srgb, var(--color-main-text) 12%, transparent);
+}
+.ac-actions-overflow__menu .ac-btn {
+	width: 100%;
+	justify-content: flex-start;
 }
 
 .ac-scope-strip {
@@ -2521,44 +2540,6 @@ dialog.ac-native-dialog button.ac-modal__close:focus-visible,
 		background: transparent;
 		box-shadow: none;
 		padding: var(--ac-space-3);
-	}
-	.ac-actions-overflow__toggle {
-		display: inline-flex;
-	}
-	.ac-actions-overflow:not([open]) .ac-actions-overflow__menu {
-		display: none;
-	}
-	.ac-actions-overflow[open] .ac-actions-overflow__menu {
-		position: absolute;
-		top: calc(100% + var(--ac-space-1));
-		inset-inline-end: 0;
-		z-index: 200;
-		flex-direction: column;
-		align-items: stretch;
-		min-width: min(100vw - var(--ac-space-8), 16rem);
-		padding: var(--ac-space-2);
-		border: 1px solid var(--ac-border-strong);
-		border-radius: var(--ac-radius-md);
-		background: var(--ac-bg-card);
-		box-shadow: 0 8px 24px color-mix(in srgb, var(--color-main-text) 12%, transparent);
-	}
-	.ac-actions-overflow__menu .ac-btn {
-		width: 100%;
-		justify-content: flex-start;
-	}
-}
-@media (min-width: 769px) {
-	.ac-actions-overflow {
-		display: contents;
-	}
-	.ac-actions-overflow__toggle {
-		display: none;
-	}
-	.ac-actions-overflow__menu {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--ac-space-2);
 	}
 }
 
@@ -5013,6 +4994,7 @@ body.ac-modal-open { overflow: hidden; }
 .ac-playback-start__choice-list {
 	margin: 0;
 	padding-left: 1.25rem;
+	list-style: disc;
 	color: var(--ac-muted);
 	display: flex;
 	flex-direction: column;

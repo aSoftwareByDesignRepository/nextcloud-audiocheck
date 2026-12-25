@@ -336,7 +336,7 @@ final class PlaylistShareIntegrationTest extends TestCase
 			$this->shares->upsertShare(self::OWNER, $pid, 'user', self::EXTRA, 1);
 			$this->fail('51st share must be refused');
 		} catch (\InvalidArgumentException $e) {
-			$this->assertSame('share_limit_reached', $e->getMessage());
+			$this->assertSame('Share limit reached for this playlist.', $e->getMessage());
 		}
 	}
 

@@ -8,4 +8,5 @@ test('ATLAS_SHELL_BOTTOM_GAP_CONTRACT', atlasShellBottomGapBody({
 	appId: 'audiocheck',
 	basePath: '/index.php/apps/audiocheck',
 	main: '#ac-main-content',
+	scrollport: '.ac-shell',
 }));

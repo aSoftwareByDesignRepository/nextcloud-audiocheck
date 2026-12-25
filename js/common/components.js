@@ -207,6 +207,18 @@
 		el,
 		createElement,
 		kindIcon,
+		/**
+		 * Plural-aware translate — window.n resolves the _sg_::_pl_ combined
+		 * catalog key and substitutes %n. Singular msgids carry the literal
+		 * '1' (catalog convention), plurals carry %n.
+		 */
+		plural(singular, plural, count) {
+			const c = Number.isFinite(Number(count)) ? Number(count) : 0;
+			if (typeof window.n === 'function') {
+				return window.n('audiocheck', singular, plural, c);
+			}
+			return String(c === 1 ? singular : plural).replace('%n', String(c));
+		},
 		browserCompatNote,
 		coverImageWrap(fileId, wrapClass) {
 			const wrap = el('div', { className: wrapClass || 'ac-card__cover-wrap' });

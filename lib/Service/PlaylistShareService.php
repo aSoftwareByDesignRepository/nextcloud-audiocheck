@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\AudioCheck\Service;
 
 use OCA\AudioCheck\Exception\NotFoundException;
+use OCA\AudioCheck\Exception\ValidationException;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\DB\Exception as DBException;
 use OCP\DB\QueryBuilder\IQueryBuilder;
@@ -107,7 +108,7 @@ class PlaylistShareService
 		$existing = $this->findShare($playlistId, $shareType, $shareWith);
 		if ($existing === null && $this->countShares($playlistId) >= self::MAX_SHARES_PER_PLAYLIST) {
 			// Keep the message free of raw input (TH-05).
-			throw new \InvalidArgumentException('share_limit_reached');
+			throw new ValidationException('Share limit reached for this playlist.');
 		}
 
 		if ($existing === null) {
@@ -384,7 +385,7 @@ class PlaylistShareService
 	{
 		$shareType = strtolower(trim($shareType));
 		if (!in_array($shareType, self::TYPES, true)) {
-			throw new \InvalidArgumentException('invalid_share_type');
+			throw new ValidationException('Choose a valid share type.', 0, null, ['shareType' => 'Choose a valid share type.']);
 		}
 		return $shareType;
 	}
@@ -392,7 +393,7 @@ class PlaylistShareService
 	private function normalizePermission(int $permission): int
 	{
 		if (!in_array($permission, self::PERMISSIONS, true)) {
-			throw new \InvalidArgumentException('invalid_share_permission');
+			throw new ValidationException('Choose a valid permission.', 0, null, ['permission' => 'Choose a valid permission.']);
 		}
 		return $permission;
 	}
@@ -405,19 +406,19 @@ class PlaylistShareService
 	private function assertPrincipal(string $shareType, string $shareWith, string $ownerId): void
 	{
 		if ($shareWith === '' || mb_strlen($shareWith) > 64) {
-			throw new \InvalidArgumentException('invalid_share_recipient');
+			throw new ValidationException('Pick a person or group that exists.', 0, null, ['shareWith' => 'Pick a person or group that exists.']);
 		}
 		if ($shareType === self::TYPE_USER) {
 			if ($shareWith === $ownerId) {
-				throw new \InvalidArgumentException('cannot_share_with_self');
+				throw new ValidationException('You cannot share a playlist with yourself.', 0, null, ['shareWith' => 'You cannot share a playlist with yourself.']);
 			}
 			if (!$this->userManager->userExists($shareWith)) {
-				throw new \InvalidArgumentException('invalid_share_recipient');
+				throw new ValidationException('Pick a person or group that exists.', 0, null, ['shareWith' => 'Pick a person or group that exists.']);
 			}
 			return;
 		}
 		if (!$this->groupManager->groupExists($shareWith)) {
-			throw new \InvalidArgumentException('invalid_share_recipient');
+			throw new ValidationException('Pick a person or group that exists.', 0, null, ['shareWith' => 'Pick a person or group that exists.']);
 		}
 	}
 

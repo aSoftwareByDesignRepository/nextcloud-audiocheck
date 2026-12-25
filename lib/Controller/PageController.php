@@ -240,6 +240,7 @@ class PageController extends Controller
 			'common/seek-jump',
 			'common/router',
 			'common/player',
+			'common/selection-actions',
 			'common/media-library-page',
 			'common/facet-browse-page',
 			'common/mobile-nav',

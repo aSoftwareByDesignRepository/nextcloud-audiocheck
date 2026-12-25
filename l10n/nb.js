@@ -14,8 +14,9 @@ OC.L10N.register(
 	"1 row" : "1 rad",
 	"1 setting" : "1 innstilling",
 	"1 track" : "1 spor",
-	"1 track added to queue." : "1 spor lagt til i køen.",
 	"1 track in queue" : "1 spor i kø",
+	"Adding the first {count} matching tracks." : "Adding the first {count} matching tracks.",
+	"Adding {done} of {total}…" : "Adding {done} of {total}…",
 	"[ \/ ]" : "[ \/ ]",
 	"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_" : ["(1 instansbunden verdi tømt)","(%n instansbundne verdier tømt)"],
 	"_(1 filtered)_::_(%n filtered)_" : ["(1 filtrert)","(%n filtrert)"],
@@ -852,7 +853,6 @@ OC.L10N.register(
 	"{count} folders" : "{count}-mapper",
 	"{count} items" : "{count} elementer",
 	"{count} tracks" : "{count} spor",
-	"{count} tracks added to queue." : "{count} spor lagt til i køen.",
 	"{count} tracks in queue" : "{count} spor i kø",
 	"{count} tracks indexed here" : "{count}-spor indeksert her",
 	"{count} unavailable tracks are hidden." : "{count} utilgjengelige spor er skjult.",
@@ -936,8 +936,6 @@ OC.L10N.register(
 	"Add bookmark at current position" : "Legg til bokmerke ved gjeldende posisjon",
 	"No bookmarks yet" : "Ingen bokmerker ennå",
 	"Press “Add bookmark” while listening to mark a moment in this track." : "Trykk på «Legg til bokmerke» mens du lytter for å markere et sted i dette sporet.",
-	"1 bookmark" : "1 bokmerke",
-	"{count} bookmarks" : "{count} bokmerker",
 	"Could not load bookmarks" : "Klarte ikke å laste bokmerker",
 	"Archive book?" : "Arkivere bok?",
 	"You have not finished this book. Archive anyway?" : "Du har ikke fullført denne boken. Arkivere likevel?",
@@ -991,6 +989,10 @@ OC.L10N.register(
 	"Remove selected recipient" : "Fjern valgt mottaker",
 	"No matches." : "Ingen treff.",
 	"Could not reach the server." : "Klarte ikke å nå serveren.",
-	"Search failed." : "Søket mislyktes."
+	"Search failed." : "Søket mislyktes.",
+	"_1 track added to queue._::_%n tracks added to queue._" : ["1 track added to queue.","%n tracks added to queue."],
+	"_1 track added to playlist._::_%n tracks added to playlist._" : ["1 track added to playlist.","%n tracks added to playlist."],
+	"_1 track was already in the playlist._::_%n tracks were already in the playlist._" : ["1 track was already in the playlist.","%n tracks were already in the playlist."],
+	"_1 bookmark_::_%n bookmarks_" : ["1 bookmark","%n bookmarks"]
 	}
 );

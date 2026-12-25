@@ -7,6 +7,9 @@ const JS_DIR = path.join(ROOT, 'js');
 const FORBIDDEN = [
 	{ pattern: /\.innerHTML\s*=\s*(?!['"]\s*['"]\s*[;,)])/u, message: 'innerHTML assignment forbidden' },
 	{ pattern: /\beval\s*\(/u, message: 'eval forbidden' },
+	// English singular/plural ternary (`x === 1 ? t('1 …') : t('{count} …')`)
+	// breaks 3-form locales (pl/ru) — use AudioCheckComponents.plural().
+	{ pattern: /===\s*1\s*\?[\s\S]{0,200}?\{count\}/u, message: 'count ternary with {count} — use AudioCheckComponents.plural() (window.n)' },
 ];
 const errors = [];
 

@@ -14,8 +14,9 @@ OC.L10N.register(
 	"1 row" : "1 rij",
 	"1 setting" : "1 instelling",
 	"1 track" : "1 nummer",
-	"1 track added to queue." : "1 nummer toegevoegd aan wachtrij.",
 	"1 track in queue" : "1 nummer in wachtrij",
+	"Adding the first {count} matching tracks." : "Adding the first {count} matching tracks.",
+	"Adding {done} of {total}…" : "Adding {done} of {total}…",
 	"[ \/ ]" : "[ \/ ]",
 	"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_" : ["(1 installatiegebonden waarde geleegd)","(%n installatiegebonden waarden geleegd)"],
 	"_(1 filtered)_::_(%n filtered)_" : ["(1 gefilterd)","(%n gefilterd)"],
@@ -852,7 +853,6 @@ OC.L10N.register(
 	"{count} folders" : "{count}-mappen",
 	"{count} items" : "{count}-items",
 	"{count} tracks" : "{count} nummers",
-	"{count} tracks added to queue." : "{count} nummers toegevoegd aan wachtrij.",
 	"{count} tracks in queue" : "{count} nummers in wachtrij",
 	"{count} tracks indexed here" : "{count} nummers hier geïndexeerd",
 	"{count} unavailable tracks are hidden." : "{count} niet beschikbare nummers zijn verborgen.",
@@ -936,8 +936,6 @@ OC.L10N.register(
 	"Add bookmark at current position" : "Bladwijzer op huidige positie toevoegen",
 	"No bookmarks yet" : "Nog geen bladwijzers",
 	"Press “Add bookmark” while listening to mark a moment in this track." : "Druk tijdens het luisteren op \"Bladwijzer toevoegen\" om een moment in dit nummer te markeren.",
-	"1 bookmark" : "1 bladwijzer",
-	"{count} bookmarks" : "{count} bladwijzers",
 	"Could not load bookmarks" : "Kon bladwijzers niet laden",
 	"Archive book?" : "Boek archiveren?",
 	"You have not finished this book. Archive anyway?" : "U heeft dit boek nog niet uit. Toch archiveren?",
@@ -991,6 +989,10 @@ OC.L10N.register(
 	"Remove selected recipient" : "Geselecteerde ontvanger verwijderen",
 	"No matches." : "Geen resultaten.",
 	"Could not reach the server." : "Kon de server niet bereiken.",
-	"Search failed." : "Zoeken mislukt."
+	"Search failed." : "Zoeken mislukt.",
+	"_1 track added to queue._::_%n tracks added to queue._" : ["1 track added to queue.","%n tracks added to queue."],
+	"_1 track added to playlist._::_%n tracks added to playlist._" : ["1 track added to playlist.","%n tracks added to playlist."],
+	"_1 track was already in the playlist._::_%n tracks were already in the playlist._" : ["1 track was already in the playlist.","%n tracks were already in the playlist."],
+	"_1 bookmark_::_%n bookmarks_" : ["1 bookmark","%n bookmarks"]
 	}
 );

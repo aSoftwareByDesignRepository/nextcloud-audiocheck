@@ -59,7 +59,8 @@ final class ShareApiStubController
 			$userId = $this->access->currentUserId();
 			return $this->ok($operation($userId));
 		} catch (ValidationException $e) {
-			return $this->error($this->l10n->t($e->getMessage()), Http::STATUS_UNPROCESSABLE_ENTITY, 'invalid_input');
+			$fields = $e->getFields();
+			return $this->error($this->l10n->t($e->getMessage()), Http::STATUS_UNPROCESSABLE_ENTITY, 'invalid_input', $fields !== null ? ['fields' => $fields] : []);
 		} catch (ConflictException $e) {
 			return $this->error($e->getMessage(), Http::STATUS_CONFLICT, 'conflict');
 		} catch (\InvalidArgumentException $e) {
@@ -204,11 +205,12 @@ final class ShareApiTraitTest extends TestCase
 		$GLOBALS['__AC_SHARE_JSON_BODY'] = ['shareType' => 'user', 'shareWith' => 'bob', 'permission' => ['evil']];
 		$this->shares->expects($this->once())->method('upsertShare')
 			->with('alice', 7, 'user', 'bob', -1)
-			->willThrowException(new \InvalidArgumentException('invalid_share_permission'));
+			->willThrowException(new ValidationException('Choose a valid permission.', 0, null, ['permission' => 'Choose a valid permission.']));
 
 		$response = $this->controller->createPlaylistShare(7);
-		self::assertSame(Http::STATUS_BAD_REQUEST, $response->getStatus());
+		self::assertSame(Http::STATUS_UNPROCESSABLE_ENTITY, $response->getStatus());
 		self::assertSame('invalid_input', $response->getData()['error']['code']);
+		self::assertSame(['permission' => 'Choose a valid permission.'], $response->getData()['fields']);
 	}
 
 	public function testUpdateAndDeleteApplyRateLimit(): void

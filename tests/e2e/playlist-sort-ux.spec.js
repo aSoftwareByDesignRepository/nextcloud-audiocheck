@@ -56,10 +56,21 @@ async function api(page, method, path, body) {
 	return { status: r.status, json: r.body ? JSON.parse(r.body) : null };
 }
 
-/** Set/clear track numbers on the meta rows of the given fileIds. */
-function seedTrackNos(assignments) {
-	const statements = Object.entries(assignments)
-		.map(([metaId, no]) => `UPDATE oc_ac_file_meta SET track_no=${no === null ? 'NULL' : Number(no)} WHERE id=${Number(metaId)};`)
+/** Give each fileId a real meta row when ac_tracks.meta_id dangles or is NULL. */
+function ensureMetaRows(fileIds) {
+	const uid = process.env.E2E_USER || process.env.NC_ADMIN_USER || 'admin';
+	const now = Math.floor(Date.now() / 1000);
+	const statements = fileIds.map((fid) => `
+		INSERT INTO oc_ac_file_meta (file_id, etag, mimetype, kind, duration_ms, bitrate, has_chapters, cover_state, analyzed_at, source_mtime, source_size)
+		SELECT ${Number(fid)}, CONCAT(\\"e2e-\\", ${Number(fid)}), \\"audio/mpeg\\", \\"music\\", 0, 0, 0, \\"none\\", ${now}, ${now}, 0
+		FROM DUAL WHERE NOT EXISTS (
+			SELECT 1 FROM oc_ac_file_meta m JOIN oc_ac_tracks t ON t.meta_id = m.id
+			WHERE t.user_id=\\"${uid}\\" AND t.file_id=${Number(fid)}
+		);
+		UPDATE oc_ac_tracks t JOIN oc_ac_file_meta m ON m.file_id = t.file_id
+			SET t.meta_id = m.id
+		WHERE t.user_id=\\"${uid}\\" AND t.file_id=${Number(fid)}
+			AND (t.meta_id IS NULL OR t.meta_id NOT IN (SELECT id FROM oc_ac_file_meta));`)
 		.join(' ');
 	execSync(
 		`docker compose exec -T mariadb sh -c 'echo "${statements}" | mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"'`,
@@ -67,9 +78,48 @@ function seedTrackNos(assignments) {
 	);
 }
 
-function metaIdsFor(fileIds) {
+/** Read {metaId: {track_no, disc_no}} for restore — disc_no is sorted before track_no. */
+function readMetaState(fileIds) {
+	const uid = process.env.E2E_USER || process.env.NC_ADMIN_USER || 'admin';
 	const out = execSync(
-		`docker compose exec -T mariadb sh -c 'echo "SELECT file_id,meta_id FROM oc_ac_tracks WHERE file_id IN (${fileIds.join(',')});" | mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" -N'`,
+		`docker compose exec -T mariadb sh -c 'echo "SELECT t.meta_id,m.track_no,m.disc_no FROM oc_ac_tracks t JOIN oc_ac_file_meta m ON m.id=t.meta_id WHERE t.user_id=\\"${uid}\\" AND t.file_id IN (${fileIds.join(',')});" | mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" -N'`,
+		{ cwd: NC_DIR, stdio: 'pipe' },
+	).toString();
+	const state = {};
+	out.trim().split('\n').forEach((line) => {
+		const [mid, tn, dn] = line.split('\t');
+		if (mid) state[Number(mid)] = { track_no: tn === 'NULL' ? null : Number(tn), disc_no: dn === 'NULL' ? null : Number(dn) };
+	});
+	return state;
+}
+
+/** Set/clear track numbers on the meta rows of the given fileIds. `disc` equalizes disc_no (sorted before track_no). */
+function seedTrackNos(assignments, disc = 'NULL') {
+	const statements = Object.entries(assignments)
+		.map(([metaId, no]) => `UPDATE oc_ac_file_meta SET track_no=${no === null ? 'NULL' : Number(no)}, disc_no=${disc === null || disc === 'NULL' ? 'NULL' : Number(disc)} WHERE id=${Number(metaId)};`)
+		.join(' ');
+	execSync(
+		`docker compose exec -T mariadb sh -c 'echo "${statements}" | mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"'`,
+		{ cwd: NC_DIR, stdio: 'pipe' },
+	);
+}
+
+/** Restore track_no + disc_no captured by readMetaState. */
+function restoreMetaState(state) {
+	const statements = Object.entries(state)
+		.map(([mid, s]) => `UPDATE oc_ac_file_meta SET track_no=${s.track_no === null ? 'NULL' : s.track_no}, disc_no=${s.disc_no === null ? 'NULL' : s.disc_no} WHERE id=${Number(mid)};`)
+		.join(' ');
+	if (!statements) return;
+	execSync(
+		`docker compose exec -T mariadb sh -c 'echo "${statements}" | mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"'`,
+		{ cwd: NC_DIR, stdio: 'pipe' },
+	);
+}
+
+function metaIdsFor(fileIds) {
+	const uid = process.env.E2E_USER || process.env.NC_ADMIN_USER || 'admin';
+	const out = execSync(
+		`docker compose exec -T mariadb sh -c 'echo "SELECT t.file_id,m.id FROM oc_ac_tracks t JOIN oc_ac_file_meta m ON m.id=t.meta_id WHERE t.user_id=\\"${uid}\\" AND t.file_id IN (${fileIds.join(',')});" | mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" -N'`,
 		{ cwd: NC_DIR, stdio: 'pipe' },
 	).toString();
 	const map = {};
@@ -89,15 +139,19 @@ test.describe('Playlist sort picker', () => {
 		await expect(page.locator('#ac-main-content')).toBeVisible({ timeout: 30_000 });
 
 		// ── scratch fixture: playlist + 3 real tracks ──────────────────────
-		const tracksRes = await api(page, 'GET', '/api/tracks?limit=6&sort=title');
+		const tracksRes = await api(page, 'GET', '/api/tracks?limit=12&sort=title');
 		expect(tracksRes.status).toBe(200);
-		const tracks = (tracksRes.json.items || []).filter((t) => t && !t.unavailable).slice(0, 3);
-		expect(tracks.length, 'need >=3 indexed tracks for the sort fixture').toBe(3);
+		const candidates = (tracksRes.json.items || []).filter((t) => t && !t.unavailable).slice(0, 6);
+		ensureMetaRows(candidates.map((t) => t.fileId));
+		const metaMapAll = metaIdsFor(candidates.map((t) => t.fileId));
+		const tracks = candidates.filter((t) => metaMapAll[t.fileId]).slice(0, 3);
+		expect(tracks.length, 'need >=3 indexed tracks with meta rows for the sort fixture').toBe(3);
 
 		const created = await api(page, 'POST', '/api/playlists', { name: STAMP });
 		expect(created.status).toBe(200);
 		const plId = created.json.playlist.id;
 		let metaMap = {};
+		let originalMeta = {};
 		try {
 			for (const tr of tracks) {
 				const add = await api(page, 'POST', `/api/playlists/${plId}/items`, { fileId: tr.fileId });
@@ -106,9 +160,10 @@ test.describe('Playlist sort picker', () => {
 			// Seed track numbers that INVERT the title order — a 'track' sort that
 			// secretly falls back to title ordering fails this arrangement.
 			metaMap = metaIdsFor(tracks.map((t) => t.fileId));
+			originalMeta = readMetaState(tracks.map((t) => t.fileId));
 			const assignments = {};
 			tracks.forEach((tr, i) => { assignments[metaMap[tr.fileId]] = tracks.length - i; });
-			seedTrackNos(assignments);
+			seedTrackNos(assignments, 1); // equalize disc_no so track_no alone drives the order
 
 			// ── open the group: search isolates the scratch playlist ────────
 			const search = page.locator('#ac-global-search-input');
@@ -134,7 +189,7 @@ test.describe('Playlist sort picker', () => {
 
 			const apiOrder = async () => {
 				const r = await api(page, 'GET', `/api/playlists/${plId}`);
-				return (r.json.playlist.items || []).map((it) => it.title || '');
+				return (r.json.playlist.items || []).map((it) => it.title || it.fileName || '');
 			};
 			const titles = tracks.map((t) => t.title || t.fileName);
 			const byTitleDesc = [...titles].sort((a, b) => b.localeCompare(a));
@@ -222,10 +277,8 @@ test.describe('Playlist sort picker', () => {
 					);
 				}
 			}
-			const cleared = {};
-			Object.values(metaMap).forEach((mid) => { cleared[mid] = null; });
-			if (Object.keys(cleared).length) {
-				try { seedTrackNos(cleared); } catch (e) { console.warn(`[e2e] track_no restore failed (fixture pollution possible): ${e}`); }
+			if (Object.keys(originalMeta).length) {
+				try { restoreMetaState(originalMeta); } catch (e) { console.warn(`[e2e] meta restore failed (fixture pollution possible): ${e}`); }
 			}
 		}
 	});

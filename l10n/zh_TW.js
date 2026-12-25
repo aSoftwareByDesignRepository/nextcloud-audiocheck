@@ -14,8 +14,9 @@ OC.L10N.register(
 	"1 row" : "1 列",
 	"1 setting" : "1 項設定",
 	"1 track" : "1 首",
-	"1 track added to queue." : "1 首已加入佇列。",
 	"1 track in queue" : "佇列中 1 首",
+	"Adding the first {count} matching tracks." : "Adding the first {count} matching tracks.",
+	"Adding {done} of {total}…" : "Adding {done} of {total}…",
 	"[ \/ ]" : "[ \/ ]",
 	"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_" : ["（已清空 %n 個實例綁定值）"],
 	"_(1 filtered)_::_(%n filtered)_" : ["（已篩選 %n 項）"],
@@ -852,7 +853,6 @@ OC.L10N.register(
 	"{count} folders" : "{count} 個資料夾",
 	"{count} items" : "{count} 項",
 	"{count} tracks" : "{count} 首",
-	"{count} tracks added to queue." : "{count} 首已加入佇列。",
 	"{count} tracks in queue" : "佇列中 {count} 首",
 	"{count} tracks indexed here" : "此處已索引 {count} 首",
 	"{count} unavailable tracks are hidden." : "已隱藏 {count} 首不可用曲目。",
@@ -936,8 +936,6 @@ OC.L10N.register(
 	"Add bookmark at current position" : "在目前位置新增書籤",
 	"No bookmarks yet" : "還沒有書籤",
 	"Press “Add bookmark” while listening to mark a moment in this track." : "收聽時按“新增書籤”可標記此曲目中的某個時刻。",
-	"1 bookmark" : "1 個書籤",
-	"{count} bookmarks" : "{count} 個書籤",
 	"Could not load bookmarks" : "無法載入書籤",
 	"Archive book?" : "歸檔此書籍？",
 	"You have not finished this book. Archive anyway?" : "您尚未聽完這本書。仍要歸檔嗎？",
@@ -991,6 +989,10 @@ OC.L10N.register(
 	"Remove selected recipient" : "移除所選接收者",
 	"No matches." : "沒有匹配項。",
 	"Could not reach the server." : "無法連線伺服器。",
-	"Search failed." : "搜尋失敗。"
+	"Search failed." : "搜尋失敗。",
+	"_1 track added to queue._::_%n tracks added to queue._" : ["1 track added to queue."],
+	"_1 track added to playlist._::_%n tracks added to playlist._" : ["1 track added to playlist."],
+	"_1 track was already in the playlist._::_%n tracks were already in the playlist._" : ["1 track was already in the playlist."],
+	"_1 bookmark_::_%n bookmarks_" : ["1 bookmark"]
 	}
 );

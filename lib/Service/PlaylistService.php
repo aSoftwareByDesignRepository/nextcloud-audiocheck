@@ -289,7 +289,7 @@ class PlaylistService
 	 */
 	public function sortItems(string $userId, int $playlistId, string $mode): array
 	{
-		$this->resolvePlaylistAccess($userId, $playlistId, false, PlaylistShareService::PERMISSION_EDIT);
+		$access = $this->resolvePlaylistAccess($userId, $playlistId, false, PlaylistShareService::PERMISSION_EDIT);
 		$mode = trim($mode);
 		if (!in_array($mode, self::SORT_MODES, true)) {
 			throw new ValidationException('Invalid sort mode.');
@@ -298,7 +298,7 @@ class PlaylistService
 			$this->setUiSort($playlistId, 'manual');
 			return $this->getPlaylist($userId, $playlistId);
 		}
-		$items = $this->listItemsWithMeta($playlistId);
+		$items = $this->listItemsWithMeta($playlistId, (string)$access['row']['user_id']);
 		if (count($items) < 2) {
 			$this->setUiSort($playlistId, $mode);
 			return $this->getPlaylist($userId, $playlistId);
@@ -348,13 +348,16 @@ class PlaylistService
 	}
 
 	/** @return list<array<string,mixed>> Items with sort metadata (id, title, file_name, track_no, disc_no). */
-	private function listItemsWithMeta(int $playlistId): array
+	private function listItemsWithMeta(int $playlistId, string $catalogUserId): array
 	{
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('pi.id', 'pi.file_id', 'm.title', 'm.track_no', 'm.disc_no')
 			->selectAlias('t.file_name', 'file_name')
 			->from('ac_playlist_items', 'pi')
-			->innerJoin('pi', 'ac_tracks', 't', $qb->expr()->eq('pi.file_id', 't.file_id'))
+			->innerJoin('pi', 'ac_tracks', 't', $qb->expr()->andX(
+				$qb->expr()->eq('t.file_id', 'pi.file_id'),
+				$qb->expr()->eq('t.user_id', $qb->createNamedParameter($catalogUserId)),
+			))
 			->leftJoin('t', 'ac_file_meta', 'm', $qb->expr()->eq('t.meta_id', 'm.id'))
 			->where($qb->expr()->eq('pi.playlist_id', $qb->createNamedParameter($playlistId, \PDO::PARAM_INT)))
 			->orderBy('pi.sort_order', 'ASC');
@@ -430,6 +433,7 @@ class PlaylistService
 		$catalogUserId ??= $userId;
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('pi.id', 'pi.file_id', 'pi.sort_order', 'm.title', 'm.artist', 'm.album', 'm.duration_ms', 'm.mimetype', 'm.kind', 'm.track_no', 'm.disc_no')
+			->selectAlias('t.file_name', 'file_name')
 			->from('ac_playlist_items', 'pi')
 			->leftJoin('pi', 'ac_tracks', 't', $qb->expr()->andX(
 				$qb->expr()->eq('t.user_id', $qb->createNamedParameter($catalogUserId)),
@@ -450,6 +454,7 @@ class PlaylistService
 				'fileId' => $fileId,
 				'sortOrder' => (int)$row['sort_order'],
 				'title' => $accessible ? (string)($row['title'] ?? '') : '',
+				'fileName' => $accessible ? (string)($row['file_name'] ?? '') : '',
 				'artist' => $accessible ? (string)($row['artist'] ?? '') : '',
 				'album' => $accessible ? (string)($row['album'] ?? '') : '',
 				'durationMs' => (int)($row['duration_ms'] ?? 0),

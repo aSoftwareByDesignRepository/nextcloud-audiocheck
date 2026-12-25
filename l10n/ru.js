@@ -14,8 +14,9 @@ OC.L10N.register(
 	"1 row" : "1 строка",
 	"1 setting" : "1 настройка",
 	"1 track" : "1 трек",
-	"1 track added to queue." : "1 трек добавлен в очередь.",
 	"1 track in queue" : "1 трек в очереди",
+	"Adding the first {count} matching tracks." : "Adding the first {count} matching tracks.",
+	"Adding {done} of {total}…" : "Adding {done} of {total}…",
 	"[ \/ ]" : "[ \/ ]",
 	"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_" : ["(1 привязанное к инстансу значение очищено)","(%n привязанных к инстансу значения очищены)","(%n привязанных к инстансу значений очищено)"],
 	"_(1 filtered)_::_(%n filtered)_" : ["(отфильтрована 1 строка)","(отфильтрованы %n строки)","(отфильтровано %n строк)"],
@@ -852,7 +853,6 @@ OC.L10N.register(
 	"{count} folders" : "{count} папок",
 	"{count} items" : "{count} элементов",
 	"{count} tracks" : "{count} треков",
-	"{count} tracks added to queue." : "{count} треков добавлено в очередь.",
 	"{count} tracks in queue" : "{count} треков в очереди",
 	"{count} tracks indexed here" : "{count} треков проиндексировано здесь",
 	"{count} unavailable tracks are hidden." : "{count} недоступных треков скрыто.",
@@ -936,8 +936,6 @@ OC.L10N.register(
 	"Add bookmark at current position" : "Добавить закладку в текущей позиции",
 	"No bookmarks yet" : "Пока нет закладок",
 	"Press “Add bookmark” while listening to mark a moment in this track." : "Нажмите «Добавить закладку» во время прослушивания, чтобы отметить момент в этом треке.",
-	"1 bookmark" : "1 закладка",
-	"{count} bookmarks" : "{count} закладок",
 	"Could not load bookmarks" : "Не удалось загрузить закладки",
 	"Archive book?" : "Архивировать книгу?",
 	"You have not finished this book. Archive anyway?" : "Вы не дослушали эту книгу. Всё равно архивировать?",
@@ -991,6 +989,10 @@ OC.L10N.register(
 	"Remove selected recipient" : "Удалить выбранного получателя",
 	"No matches." : "Совпадений нет.",
 	"Could not reach the server." : "Не удалось связаться с сервером.",
-	"Search failed." : "Поиск не удался."
+	"Search failed." : "Поиск не удался.",
+	"_1 track added to queue._::_%n tracks added to queue._" : ["1 track added to queue.","%n tracks added to queue.","%n tracks added to queue."],
+	"_1 track added to playlist._::_%n tracks added to playlist._" : ["1 track added to playlist.","%n tracks added to playlist.","%n tracks added to playlist."],
+	"_1 track was already in the playlist._::_%n tracks were already in the playlist._" : ["1 track was already in the playlist.","%n tracks were already in the playlist.","%n tracks were already in the playlist."],
+	"_1 bookmark_::_%n bookmarks_" : ["1 bookmark","%n bookmarks","%n bookmarks"]
 	}
 );

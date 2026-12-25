@@ -14,8 +14,9 @@ OC.L10N.register(
 	"1 row" : "1 Zeile",
 	"1 setting" : "1 Einstellung",
 	"1 track" : "1 Titel",
-	"1 track added to queue." : "1 Titel zur Warteschlange hinzugefügt.",
 	"1 track in queue" : "1 Titel in der Warteschlange",
+	"Adding the first {count} matching tracks." : "Die ersten {count} passenden Titel werden hinzugefügt.",
+	"Adding {done} of {total}…" : "{done} von {total} werden hinzugefügt…",
 	"[ \/ ]" : "[ \/ ]",
 	"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_" : ["(1 instanzgebundener Wert geleert)","(%n instanzgebundene Werte geleert)"],
 	"_(1 filtered)_::_(%n filtered)_" : ["(1 gefiltert)","(%n gefiltert)"],
@@ -852,7 +853,6 @@ OC.L10N.register(
 	"{count} folders" : "{count} Ordner",
 	"{count} items" : "{count} Einträge",
 	"{count} tracks" : "{count} Titel",
-	"{count} tracks added to queue." : "{count} Titel zur Warteschlange hinzugefügt.",
 	"{count} tracks in queue" : "{count} Titel in der Warteschlange",
 	"{count} tracks indexed here" : "{count} Titel hier indexiert",
 	"{count} unavailable tracks are hidden." : "{count} nicht verfügbare Titel werden ausgeblendet.",
@@ -936,8 +936,6 @@ OC.L10N.register(
 	"Add bookmark at current position" : "Lesezeichen an aktueller Position hinzufügen",
 	"No bookmarks yet" : "Noch keine Lesezeichen",
 	"Press “Add bookmark” while listening to mark a moment in this track." : "Drücken Sie beim Hören auf „Lesezeichen hinzufügen“, um eine Stelle in diesem Titel zu markieren.",
-	"1 bookmark" : "1 Lesezeichen",
-	"{count} bookmarks" : "{count} Lesezeichen",
 	"Could not load bookmarks" : "Lesezeichen konnten nicht geladen werden",
 	"Archive book?" : "Buch archivieren?",
 	"You have not finished this book. Archive anyway?" : "Sie haben dieses Buch noch nicht beendet. Trotzdem archivieren?",
@@ -991,6 +989,10 @@ OC.L10N.register(
 	"Remove selected recipient" : "Ausgewählten Empfänger entfernen",
 	"No matches." : "Keine Treffer.",
 	"Could not reach the server." : "Der Server ist nicht erreichbar.",
-	"Search failed." : "Suche fehlgeschlagen."
+	"Search failed." : "Suche fehlgeschlagen.",
+	"_1 track added to queue._::_%n tracks added to queue._" : ["1 Titel zur Warteschlange hinzugefügt.","%n Titel zur Warteschlange hinzugefügt."],
+	"_1 track added to playlist._::_%n tracks added to playlist._" : ["1 Titel zur Playlist hinzugefügt.","%n Titel zur Playlist hinzugefügt."],
+	"_1 track was already in the playlist._::_%n tracks were already in the playlist._" : ["1 Titel war bereits in der Playlist.","%n Titel waren bereits in der Playlist."],
+	"_1 bookmark_::_%n bookmarks_" : ["1 Lesezeichen","%n Lesezeichen"]
 	}
 );

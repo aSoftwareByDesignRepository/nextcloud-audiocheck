@@ -127,7 +127,8 @@ test.describe('Queue sort chips (Now playing)', () => {
 			// Derived-state invariant: the active chip (if any) must equal the
 			// mode the app's own comparator computes for the rendered order.
 			const queueItemsFromApi = async () => (await api(page, 'GET', '/api/queue')).json.queue.items;
-			const seededItems = await queueItemsFromApi();
+			// Derive from the player's live queue — the same objects the UI sorts.
+			const seededItems = await page.evaluate(() => window.AudioCheckPlayer.getQueue());
 			const derived = NS.queueSortModeFor(seededItems);
 			const activeCount = await sortRow.locator('.ac-filter-chip--active').count();
 			const activeNow = activeCount
@@ -154,9 +155,9 @@ test.describe('Queue sort chips (Now playing)', () => {
 			// current pointer still addresses the same element.
 			const after = await api(page, 'GET', '/api/queue');
 			expect(after.status).toBe(200);
-			expect(after.json.queue.items.map((it) => it.title)).toEqual(expectedOrder);
+			expect(after.json.queue.items.map((it) => it.title || it.fileName)).toEqual(expectedOrder);
 			const curItem = after.json.queue.items[after.json.queue.currentIndex];
-			expect(curItem.title, 'current track must stay the same element after sort').toBe(currentTitle);
+			expect(curItem.title || curItem.fileName, 'current track must stay the same element after sort').toBe(currentTitle);
 
 			// ── trackNo/discNo now ride the queue payload ───────────────────
 			expect(after.json.queue.items[0]).toHaveProperty('trackNo');
@@ -166,7 +167,7 @@ test.describe('Queue sort chips (Now playing)', () => {
 			//    the new order still equals a sort mode (recompute, don't assume)
 			const downBtn = list.locator('.ac-track-list__item').nth(1).locator('button').nth(1);
 			if (await downBtn.count()) await downBtn.click();
-			const postItems = await queueItemsFromApi();
+			const postItems = await page.evaluate(() => window.AudioCheckPlayer.getQueue());
 			const postDerived = NS.queueSortModeFor(postItems);
 			await expect
 				.poll(async () => (await sortRow.locator('.ac-filter-chip--active').count())

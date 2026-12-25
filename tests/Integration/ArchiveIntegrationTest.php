@@ -36,6 +36,11 @@ final class ArchiveIntegrationTest extends TestCase
 		if (!class_exists(\OC::class) || !isset(\OC::$server)) {
 			$this->markTestSkipped('Nextcloud is not bootstrapped (run inside Docker with NEXTCLOUD_ROOT).');
 		}
+		// A crashed/aborted run leaves archive rows behind — tearDown only purges
+		// on normal exit, so setUp must clean too (`archived=only` asserts an
+		// exact roster and stale leftovers break it).
+		$this->purgeArchiveRows(self::USER_A);
+		$this->purgeArchiveRows(self::USER_B);
 		IntegrationTestUsers::remove(self::USER_A, self::USER_B);
 	}
 

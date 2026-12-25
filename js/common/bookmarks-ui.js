@@ -335,9 +335,9 @@
 				const list = el('ul', { className: 'ac-bookmark-list' });
 				rows.forEach((bm) => list.appendChild(bookmarkRow(bm, load)));
 				listHost.appendChild(list);
-				statusEl.textContent = rows.length === 1
-					? t('audiocheck', '1 bookmark')
-					: t('audiocheck', '{count} bookmarks', { count: String(rows.length) });
+				statusEl.textContent = C().plural(
+					'1 bookmark', '%n bookmarks', rows.length,
+				);
 			}).catch((e) => {
 				if (!section.isConnected) return;
 				listHost.replaceChildren();

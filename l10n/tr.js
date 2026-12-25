@@ -14,8 +14,9 @@ OC.L10N.register(
 	"1 row" : "1 satır",
 	"1 setting" : "1 ayar",
 	"1 track" : "1 parça",
-	"1 track added to queue." : "1 parça kuyruğa eklendi.",
 	"1 track in queue" : "Kuyrukta 1 parça",
+	"Adding the first {count} matching tracks." : "Adding the first {count} matching tracks.",
+	"Adding {done} of {total}…" : "Adding {done} of {total}…",
 	"[ \/ ]" : "[ \/ ]",
 	"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_" : ["(%n örneğe bağlı değer boşaltıldı)"],
 	"_(1 filtered)_::_(%n filtered)_" : ["(%n filtrelendi)"],
@@ -852,7 +853,6 @@ OC.L10N.register(
 	"{count} folders" : "{count} klasör",
 	"{count} items" : "{count} öğe",
 	"{count} tracks" : "{count} parça",
-	"{count} tracks added to queue." : "{count} parça kuyruğa eklendi.",
 	"{count} tracks in queue" : "Kuyrukta {count} parça",
 	"{count} tracks indexed here" : "Burada {count} parça dizine eklendi",
 	"{count} unavailable tracks are hidden." : "{count} kullanılamayan parça gizli.",
@@ -936,8 +936,6 @@ OC.L10N.register(
 	"Add bookmark at current position" : "Geçerli konumda yer imi ekle",
 	"No bookmarks yet" : "Henüz yer imi yok",
 	"Press “Add bookmark” while listening to mark a moment in this track." : "Bu parçadaki bir anı işaretlemek için dinlerken \"Yer imi ekle\"ye basın.",
-	"1 bookmark" : "1 yer imi",
-	"{count} bookmarks" : "{count} yer imi",
 	"Could not load bookmarks" : "Yer imleri yüklenemedi",
 	"Archive book?" : "Kitap arşivlensin mi?",
 	"You have not finished this book. Archive anyway?" : "Bu kitabı bitirmediniz. Yine de arşivlensin mi?",
@@ -991,6 +989,10 @@ OC.L10N.register(
 	"Remove selected recipient" : "Seçilen alıcıyı kaldır",
 	"No matches." : "Eşleşme yok.",
 	"Could not reach the server." : "Sunucuya ulaşılamadı.",
-	"Search failed." : "Arama başarısız oldu."
+	"Search failed." : "Arama başarısız oldu.",
+	"_1 track added to queue._::_%n tracks added to queue._" : ["1 track added to queue."],
+	"_1 track added to playlist._::_%n tracks added to playlist._" : ["1 track added to playlist."],
+	"_1 track was already in the playlist._::_%n tracks were already in the playlist._" : ["1 track was already in the playlist."],
+	"_1 bookmark_::_%n bookmarks_" : ["1 bookmark"]
 	}
 );

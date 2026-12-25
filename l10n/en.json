@@ -13,8 +13,9 @@
 		"1 row": "1 row",
 		"1 setting": "1 setting",
 		"1 track": "1 track",
-		"1 track added to queue.": "1 track added to queue.",
 		"1 track in queue": "1 track in queue",
+		"Adding the first {count} matching tracks.": "Adding the first {count} matching tracks.",
+		"Adding {done} of {total}…": "Adding {done} of {total}…",
 		"[ / ]": "[ / ]",
 		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
 			"(1 env-bound value emptied)",
@@ -881,7 +882,6 @@
 		"{count} folders": "{count} folders",
 		"{count} items": "{count} items",
 		"{count} tracks": "{count} tracks",
-		"{count} tracks added to queue.": "{count} tracks added to queue.",
 		"{count} tracks in queue": "{count} tracks in queue",
 		"{count} tracks indexed here": "{count} tracks indexed here",
 		"{count} unavailable tracks are hidden.": "{count} unavailable tracks are hidden.",
@@ -965,8 +965,6 @@
 		"Add bookmark at current position": "Add bookmark at current position",
 		"No bookmarks yet": "No bookmarks yet",
 		"Press “Add bookmark” while listening to mark a moment in this track.": "Press “Add bookmark” while listening to mark a moment in this track.",
-		"1 bookmark": "1 bookmark",
-		"{count} bookmarks": "{count} bookmarks",
 		"Could not load bookmarks": "Could not load bookmarks",
 		"Archive book?": "Archive book?",
 		"You have not finished this book. Archive anyway?": "You have not finished this book. Archive anyway?",
@@ -1020,7 +1018,23 @@
 		"Remove selected recipient": "Remove selected recipient",
 		"No matches.": "No matches.",
 		"Could not reach the server.": "Could not reach the server.",
-		"Search failed.": "Search failed."
+		"Search failed.": "Search failed.",
+		"_1 track added to queue._::_%n tracks added to queue._": [
+			"1 track added to queue.",
+			"%n tracks added to queue."
+		],
+		"_1 track added to playlist._::_%n tracks added to playlist._": [
+			"1 track added to playlist.",
+			"%n tracks added to playlist."
+		],
+		"_1 track was already in the playlist._::_%n tracks were already in the playlist._": [
+			"1 track was already in the playlist.",
+			"%n tracks were already in the playlist."
+		],
+		"_1 bookmark_::_%n bookmarks_": [
+			"1 bookmark",
+			"%n bookmarks"
+		]
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

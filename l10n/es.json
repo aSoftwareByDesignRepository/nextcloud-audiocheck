@@ -13,8 +13,9 @@
 		"1 row": "1 fila",
 		"1 setting": "1 ajuste",
 		"1 track": "1 pista",
-		"1 track added to queue.": "1 pista agregada a cola.",
 		"1 track in queue": "1 pista en cola",
+		"Adding the first {count} matching tracks.": "Adding the first {count} matching tracks.",
+		"Adding {done} of {total}…": "Adding {done} of {total}…",
 		"[ / ]": "[ / ]",
 		"_(1 env-bound value emptied)_::_(%n env-bound values emptied)_": [
 			"(1 valor ligado a la instancia vaciado)",
@@ -881,7 +882,6 @@
 		"{count} folders": "{count} carpetas",
 		"{count} items": "{count} elementos",
 		"{count} tracks": "{count} pistas",
-		"{count} tracks added to queue.": "{count} pistas agregadas a la cola.",
 		"{count} tracks in queue": "{count} pistas en la cola",
 		"{count} tracks indexed here": "{count} pistas indexadas aquí",
 		"{count} unavailable tracks are hidden.": "{count} pistas no disponibles están ocultas.",
@@ -965,8 +965,6 @@
 		"Add bookmark at current position": "Añadir marcador en la posición actual",
 		"No bookmarks yet": "Aún no hay marcadores",
 		"Press “Add bookmark” while listening to mark a moment in this track.": "Pulse «Añadir marcador» mientras escucha para marcar un momento en esta pista.",
-		"1 bookmark": "1 marcador",
-		"{count} bookmarks": "{count} marcadores",
 		"Could not load bookmarks": "No se pudieron cargar los marcadores",
 		"Archive book?": "¿Archivar libro?",
 		"You have not finished this book. Archive anyway?": "No ha terminado este libro. ¿Archivar de todos modos?",
@@ -1020,7 +1018,23 @@
 		"Remove selected recipient": "Eliminar destinatario seleccionado",
 		"No matches.": "No hay coincidencias.",
 		"Could not reach the server.": "No se pudo contactar con el servidor.",
-		"Search failed.": "La búsqueda falló."
+		"Search failed.": "La búsqueda falló.",
+		"_1 track added to queue._::_%n tracks added to queue._": [
+			"1 track added to queue.",
+			"%n tracks added to queue."
+		],
+		"_1 track added to playlist._::_%n tracks added to playlist._": [
+			"1 track added to playlist.",
+			"%n tracks added to playlist."
+		],
+		"_1 track was already in the playlist._::_%n tracks were already in the playlist._": [
+			"1 track was already in the playlist.",
+			"%n tracks were already in the playlist."
+		],
+		"_1 bookmark_::_%n bookmarks_": [
+			"1 bookmark",
+			"%n bookmarks"
+		]
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

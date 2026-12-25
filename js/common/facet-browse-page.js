@@ -11,8 +11,7 @@
 	const SP = () => window.AudioCheckSortPrefs;
 	const PAGE_SIZE = 48;
 	const FACET_LIST_PAGE_SIZE = 48;
-	const PLAY_ALL_PAGE_SIZE = 100;
-	const PLAY_ALL_MAX_TRACKS = 500;
+	const SA = () => window.AudioCheckSelectionActions;
 
 	function displayFolderLabel(path) {
 		if (!path) return t('audiocheck', 'Folder');
@@ -106,7 +105,6 @@
 				let status = null;
 				let moreWrap = null;
 				let playableCache = [];
-				let playAllBtn = null;
 
 				function showLoadError(err, retryFn) {
 					panel.replaceChildren();
@@ -120,65 +118,36 @@
 					));
 				}
 
-				function updatePlayAllVisibility() {
-					const show = activeTab === 'favorites';
-					if (window.AudioCheckPageChrome) {
-						if (show) AudioCheckPageChrome.setActions(playAllBtn);
-						else AudioCheckPageChrome.clearActions();
-					}
-				}
+				// Header cluster acts on the live filtered selection — every tab's
+				// matching tracks, read lazily at click time so the current search
+				// query and sort are always what play.
+				const sel = SA()
+					? SA().buildButtons({
+						kindLabel: () => (activeTab === 'favorites'
+							? t('audiocheck', 'Favorites')
+							: t('audiocheck', 'Tracks')),
+						getParams: () => {
+							const params = { sort };
+							const q = searchQuery();
+							if (q) params.q = q;
+							if (activeTab === 'favorites') {
+								params.favorite = '1';
+								if (hideListened) params.hideListened = 1;
+							}
+							return params;
+						},
+					})
+					: null;
 
-				async function playAllFavorites() {
-					if (!playAllBtn) return;
-					playAllBtn.disabled = true;
-					try {
-						const baseParams = { favorite: '1', sort, limit: PLAY_ALL_PAGE_SIZE };
-						const q = searchQuery();
-						if (q) baseParams.q = q;
-						if (hideListened) baseParams.hideListened = 1;
-						const tracks = [];
-						let pageNum = 1;
-						let totalTracks = Infinity;
-						while (tracks.length < totalTracks && tracks.length < PLAY_ALL_MAX_TRACKS) {
-							const data = await AudioCheckApi.get('/apps/audiocheck/api/tracks', { ...baseParams, page: pageNum });
-							const batch = data.items || [];
-							batch.forEach((tr) => {
-								if (tr && !tr.unavailable) tracks.push(tr);
-							});
-							totalTracks = data.total != null ? data.total : tracks.length;
-							if (batch.length < PLAY_ALL_PAGE_SIZE) break;
-							pageNum += 1;
-						}
-						if (!tracks.length) {
-							AudioCheckMessaging.toast(t('audiocheck', 'Nothing here yet'), 'warning');
-							return;
-						}
-						if (totalTracks > PLAY_ALL_MAX_TRACKS) {
-							AudioCheckMessaging.toast(
-								t('audiocheck', 'Playing first {count} tracks.', { count: String(tracks.length) }),
-								'info',
-							);
-						}
-						if (window.AudioCheckPlaybackStart) {
-							await AudioCheckPlaybackStart.playAllWithStartChoice(tracks);
-						} else {
-							AudioCheckPlayer.playQueue(tracks, 0);
-							AudioCheckRouter.navigate('now-playing', {}, true);
-						}
-					} catch (e) {
-						AudioCheckMessaging.toast(e.message || t('audiocheck', 'Request failed.'), 'error');
-					} finally {
-						playAllBtn.disabled = false;
+				function syncChromeActions() {
+					if (!window.AudioCheckPageChrome) return;
+					if (!sel) {
+						AudioCheckPageChrome.clearActions();
+						return;
 					}
+					sel.syncLabels();
+					AudioCheckPageChrome.setActionsGrouped(sel.primary, sel.secondary);
 				}
-
-				playAllBtn = C.el('button', {
-					type: 'button',
-					className: 'ac-btn ac-btn--primary',
-					text: t('audiocheck', 'Play all'),
-					attrs: { 'aria-label': t('audiocheck', 'Play all {kind}', { kind: t('audiocheck', 'Favorites') }) },
-					onClick: () => playAllFavorites(),
-				});
 
 				function setActiveTab(type) {
 					activeTab = type;
@@ -188,7 +157,7 @@
 						btn.setAttribute('tabindex', on ? '0' : '-1');
 					});
 					if (panel) panel.setAttribute('aria-labelledby', idPrefix + '-tab-' + type);
-					updatePlayAllVisibility();
+					syncChromeActions();
 				}
 
 				function focusTabByOffset(offset) {
@@ -281,27 +250,17 @@
 						inlinePlayActions: true,
 						loadTracks: (pageNum, groupSort) => AudioCheckApi.get('/apps/audiocheck/api/tracks', trackParams(pageNum, groupSort)),
 						playAllTracks: async (groupSort) => {
-							const tracks = [];
-							let pageNum = 1;
-							let totalTracks = Infinity;
-							const params = (p) => trackParams(p, groupSort);
-							while (tracks.length < totalTracks && tracks.length < PLAY_ALL_MAX_TRACKS) {
-								const data = await AudioCheckApi.get('/apps/audiocheck/api/tracks', params(pageNum));
-								const batch = data.items || [];
-								totalTracks = data.total != null ? data.total : batch.length;
-								batch.forEach((tr) => {
-									if (tr && !tr.unavailable) tracks.push(tr);
-								});
-								if (batch.length === 0 || tracks.length >= totalTracks) break;
-								pageNum += 1;
-							}
-							if (totalTracks > PLAY_ALL_MAX_TRACKS) {
+							const params = trackParams(1, groupSort);
+							delete params.page;
+							delete params.limit;
+							const result = await SA().fetchMatchingTracks(params);
+							if (result.capped) {
 								AudioCheckMessaging.toast(
-									t('audiocheck', 'Playing first {count} tracks.', { count: String(tracks.length) }),
+									t('audiocheck', 'Playing first {count} tracks.', { count: String(result.tracks.length) }),
 									'info',
 								);
 							}
-							return tracks;
+							return result.tracks;
 						},
 						mountBodyExtra: type === 'folders' && PA() && typeof PA().mountFolderListenedBar === 'function'
 							? (bodyWrap, reload) => {
