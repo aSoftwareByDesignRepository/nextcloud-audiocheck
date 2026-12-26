@@ -1,0 +1,451 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#1 \$container of static method OCA\\AudioCheck\\Support\\NavGate\:\:register\(\) expects OCP\\AppFramework\\IAppContainer, Psr\\Container\\ContainerInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method OCP\\IUserManager\:\:callForSeenUsers\(\) expects Closure\(OCP\\IUser\)\: \(bool\|null\), Closure\(mixed\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Command/Scan.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\ConfigTransfer\\TransferHooks\:\:decodePolicy\(\) has parameter \$kv with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Call to method getTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Call to method hasTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\ConfigTransfer\\TransferService\:\:planRow\(\) has parameter \$bundleTables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Property OCA\\AudioCheck\\ConfigTransfer\\TransferService\:\:\$schemaCache has unknown class Doctrine\\DBAL\\Schema\\Schema as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#2 \$fileIds of method OCA\\AudioCheck\\Service\\LibraryService\:\:setListenedBulk\(\) expects list\<int\>, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#3 \$itemIds of method OCA\\AudioCheck\\Service\\PlaylistService\:\:reorderItems\(\) expects list\<int\>, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Controller\\CoverController\:\:get\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Controller/CoverController.php
+
+		-
+			message: '#^Parameter \#1 \$routeName of method OCP\\IURLGenerator\:\:linkToRoute\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Controller\\StreamController\:\:play\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Controller/StreamController.php
+
+		-
+			message: '#^Call to method getTable\(\) on an unknown class OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 5
+			path: lib/Repair/EnsureAudioCheckSchema.php
+
+		-
+			message: '#^Call to method hasTable\(\) on an unknown class OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 5
+			path: lib/Repair/EnsureAudioCheckSchema.php
+
+		-
+			message: '#^Instantiated class OC\\DB\\SchemaWrapper not found\.$#'
+			identifier: class.notFound
+			count: 4
+			path: lib/Repair/EnsureAudioCheckSchema.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Search\\AudioSearchProvider\:\:getOrder\(\) has parameter \$routeParameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Search/AudioSearchProvider.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\AccessControlService\:\:getAppPolicy\(\) should return array\{appAdminUserIds\: list\<string\>, appAdminsPreview\: list\<array\{id\: string, displayName\: string\}\>, accessRestrictionEnabled\: bool, allowedUserIds\: list\<string\>, allowedGroupIds\: list\<string\>, allowedUsersPreview\: list\<array\{id\: string, displayName\: string\}\>, allowedGroupsPreview\: list\<array\{id\: string, displayName\: string\}\>, defaultLibraryFolder\: string, \.\.\.\} but returns array\{appAdminUserIds\: list\<string\>, appAdminsPreview\: array, accessRestrictionEnabled\: bool, allowedUserIds\: list\<string\>, allowedGroupIds\: list\<string\>, allowedUsersPreview\: array, allowedGroupsPreview\: array, defaultLibraryFolder\: string, \.\.\.\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Parameter \#1 \$raw of method OCA\\AudioCheck\\Service\\AccessControlService\:\:normalizeGroupIds\(\) expects list\<mixed\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Parameter \#1 \$raw of method OCA\\AudioCheck\\Service\\AccessControlService\:\:normalizeUserIds\(\) expects list\<mixed\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityMerge\:\:bookmarkDiffers\(\) has parameter \$old with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityMerge.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityMerge\:\:bookmarkDiffers\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityMerge.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityMerge\:\:exactKeys\(\) has parameter \$allowed with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityMerge.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityMerge\:\:playlistDiffers\(\) has parameter \$old with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityMerge.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityMerge\:\:playlistDiffers\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityMerge.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityMerge\:\:progressDiffers\(\) has parameter \$old with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityMerge.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityMerge\:\:progressDiffers\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityMerge.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityMerge\:\:tombstoneDiffers\(\) has parameter \$old with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityMerge.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityService\:\:bookmarkRowIn\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityService\:\:bookmarkRowOut\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityService\:\:insertBookmark\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityService\:\:insertPlaylist\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityService\:\:playlistRowIn\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityService\:\:playlistRowOut\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityService\:\:progressRowIn\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityService\:\:progressRowOut\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityService\:\:updatePlaylist\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityService\:\:writeBookmarkRow\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityService\:\:writePlaylistRow\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ContinuityService\:\:writeProgressRow\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ContinuityService.php
+
+		-
+			message: '#^Parameter &\$tempPath by\-ref type of method OCA\\AudioCheck\\Service\\CoverService\:\:resolveTempPath\(\) expects string\|null, \(string\|false\) given\.$#'
+			identifier: parameterByRef.type
+			count: 1
+			path: lib/Service/CoverService.php
+
+		-
+			message: '#^Call to an undefined method OCP\\Files\\Folder\:\:searchRaw\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/FileAccessService.php
+
+		-
+			message: '#^Class OC\\Files\\Storage\\Local not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Service/FileAccessService.php
+
+		-
+			message: '#^Parameter \#1 \$class of method OCP\\Files\\Storage\\IStorage\:\:instanceOfStorage\(\) expects class\-string\<OCP\\Files\\Storage\\IStorage\>, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/FileAccessService.php
+
+		-
+			message: '#^Parameter \#1 \$nodes of method OCA\\AudioCheck\\Service\\FileAccessService\:\:pickReadableFile\(\) expects list\<OCP\\Files\\Node\>, array\<OCP\\Files\\Node\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/FileAccessService.php
+
+		-
+			message: '#^Match arm comparison between ''folders'' and ''folders'' is always true\.$#'
+			identifier: match.alwaysTrue
+			count: 1
+			path: lib/Service/LibraryService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\LibraryService\:\:applyFixedContentKindToLibrary\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/LibraryService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\LibraryService\:\:enrichCollectionListenedStats\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/LibraryService.php
+
+		-
+			message: '#^Parameter \#1 \$array of function usort contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 2
+			path: lib/Service/LibraryService.php
+
+		-
+			message: '#^Parameter \#1 \$folderItems of method OCA\\AudioCheck\\Service\\LibraryService\:\:filterFolderFacetItems\(\) expects list\<array\{name\: string, count\: int\}\>, list\<array\{name\: int\|non\-empty\-string, count\: mixed\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/LibraryService.php
+
+		-
+			message: '#^Parameter \#1 \$string1 of function strcmp expects string, int\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/LibraryService.php
+
+		-
+			message: '#^Parameter \#1 \$tagIds of method OCP\\SystemTag\\ISystemTagObjectMapper\:\:getObjectIdsForTags\(\) expects list\<string\>\|string, array\{int\<1, max\>\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/LibraryService.php
+
+		-
+			message: '#^Parameter \#1 \$tagIds of method OCP\\SystemTag\\ISystemTagObjectMapper\:\:getObjectIdsForTags\(\) expects list\<string\>\|string, array\{int\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/LibraryService.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function usort contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: lib/Service/LibraryService.php
+
+		-
+			message: '#^Parameter \#2 \$string2 of function strcmp expects string, int\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/LibraryService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\MetadataService\:\:firstTag\(\) has parameter \$keys with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/MetadataService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\MetadataService\:\:firstTagInt\(\) has parameter \$keys with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/MetadataService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\MetadataService\:\:guessKind\(\) has parameter \$tags with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/MetadataService.php
+
+		-
+			message: '#^Parameter &\$tempPath by\-ref type of method OCA\\AudioCheck\\Service\\MetadataService\:\:resolveAnalyzePath\(\) expects string\|null, \(string\|false\) given\.$#'
+			identifier: parameterByRef.type
+			count: 1
+			path: lib/Service/MetadataService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\PlayQueueService\:\:currentPosition\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/PlayQueueService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\PlaylistService\:\:updatePlaylist\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/PlaylistService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/PlaylistShareService.php
+
+		-
+			message: '#^Class Doctrine\\DBAL\\Exception\\DeadlockException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Service/RateLimitService.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: lib/Service/RateLimitService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\ScanService\:\:userWantsScanSubfolders\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/ScanService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\RangeStreamResponse\:\:__construct\(\) has parameter \$range with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/StreamResponseFactory.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\RangeStreamResponse\:\:__construct\(\) has parameter \$stream with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Service/StreamResponseFactory.php
+
+		-
+			message: '#^Parameter \#1 \$status of method OCP\\AppFramework\\Http\\Response\<int,array\<string, mixed\>\>\:\:__construct\(\) expects 100\|101\|102\|200\|201\|202\|203\|204\|205\|206\|207\|208\|226\|300\|301\|302\|303\|304\|305\|306\|307\|400\|401\|402\|403\|404\|405\|406\|407\|408\|409\|410\|411\|412\|413\|414\|415\|416\|417\|418\|422\|423\|424\|426\|428\|429\|431\|500\|501\|502\|503\|504\|505\|506\|507\|508\|509\|510\|511, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/StreamResponseFactory.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function fread expects resource, resource\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/StreamResponseFactory.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function fseek expects resource, resource\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/StreamResponseFactory.php
+
+		-
+			message: '#^Parameter \#2 \$fileSize of method OCA\\AudioCheck\\Service\\StreamResponseFactory\:\:parseRange\(\) expects int, float\|int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/StreamResponseFactory.php
+
+		-
+			message: '#^Parameter \#2 \$length of function fread expects int\<1, max\>, int\<min, 8192\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/StreamResponseFactory.php
+
+		-
+			message: '#^Parameter \#3 \$fileSize of class OCA\\AudioCheck\\Service\\RangeStreamResponse constructor expects int, float\|int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/StreamResponseFactory.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Service\\UserPrefsService\:\:savePrefs\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/UserPrefsService.php
+
+		-
+			message: '#^Method OCA\\AudioCheck\\Util\\NaturalSort\:\:compareToken\(\) has parameter \$b with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Util/NaturalSort.php
