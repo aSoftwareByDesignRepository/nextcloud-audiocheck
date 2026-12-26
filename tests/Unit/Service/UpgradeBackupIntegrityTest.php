@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OCA\AudioCheck\Tests\Unit\Service;
 
 use OCA\AudioCheck\Exception\UpgradeBackupException;
-use OCA\AudioCheck\Migration\AudioCheckTableCatalog;
 use OCA\AudioCheck\Service\UpgradeBackupCatalog;
 use OCA\AudioCheck\Service\UpgradeBackupIntegrity;
 use PHPUnit\Framework\TestCase;
