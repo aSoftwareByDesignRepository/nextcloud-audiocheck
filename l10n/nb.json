@@ -161,7 +161,7 @@
 		"Auto-detect": "Oppdag automatisk",
 		"Automatic lists that stay in sync with your library.": "Automatiske lister som blir synkronisert med biblioteket ditt.",
 		"Automatically mark tracks as listened when you reach this percentage.": "Spor markeres automatisk som lyttet når denne prosenten nås.",
-		"Back to %s": "Tilbake til Nextcloud",
+		"Back to %s": "Tilbake til %s",
 		"Back to playlists": "Tilbake til spillelister",
 		"Background playback controls": "Bakgrunnsavspillingskontroller",
 		"Books and chapter folders (MP3, M4B, and more).": "Bøker og kapittel mapper (MP3, M4B og mer).",

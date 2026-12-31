@@ -132,7 +132,7 @@ OC.L10N.register(
 	"Auto-detect" : "Автоопределение",
 	"Automatic lists that stay in sync with your library." : "Автоматические списки, синхронизированные с вашей библиотекой.",
 	"Automatically mark tracks as listened when you reach this percentage." : "Автоматически отмечать треки как прослушанные при достижении этого процента.",
-	"Back to %s" : "Назад в Nextcloud",
+	"Back to %s" : "Назад в %s",
 	"Back to playlists" : "Назад к плейлистам",
 	"Background playback controls" : "Управление фоновым воспроизведением",
 	"Books and chapter folders (MP3, M4B, and more)." : "Книги и папки глав (MP3, M4B и др.).",
