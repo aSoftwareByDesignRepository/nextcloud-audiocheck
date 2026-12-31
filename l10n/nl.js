@@ -132,7 +132,7 @@ OC.L10N.register(
 	"Auto-detect" : "Automatisch detecteren",
 	"Automatic lists that stay in sync with your library." : "Automatische lijsten die synchroon blijven met uw bibliotheek.",
 	"Automatically mark tracks as listened when you reach this percentage." : "Markeer nummers automatisch als geluisterd wanneer u dit percentage bereikt.",
-	"Back to Nextcloud" : "Terug naar Nextcloud",
+	"Back to %s" : "Terug naar Nextcloud",
 	"Back to playlists" : "Terug naar afspeellijsten",
 	"Background playback controls" : "Achtergrondweergave",
 	"Books and chapter folders (MP3, M4B, and more)." : "Boeken en hoofdstukmappen (MP3, M4B, en meer).",

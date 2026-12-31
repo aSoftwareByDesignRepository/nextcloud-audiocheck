@@ -12,7 +12,11 @@
 			<h1 id="ac-denied-title" class="ac-empty-state__title"><?php p($l->t('Access denied')); ?></h1>
 			<p class="ac-empty-state__text"><?php p($_['message'] ?? $l->t('You are not allowed to use AudioCheck right now.')); ?></p>
 			<p class="ac-empty-state__actions">
-				<a class="ac-btn ac-btn--primary" href="<?php p((string)($_['homeUrl'] ?? '/')); ?>"><?php p($l->t('Back to Nextcloud')); ?></a>
+				<a class="ac-btn ac-btn--primary" href="<?php p((string)($_['homeUrl'] ?? '/')); ?>"><?php
+				$instanceName = trim((string)($_['instanceName'] ?? '')) !== '' ? (string)$_['instanceName'] : 'Nextcloud';
+				$homeLabel = (string)($_['homeLabel'] ?? $l->t('Back to %s', [$instanceName]));
+				p($homeLabel);
+			?></a>
 			</p>
 		</section>
 	</div>

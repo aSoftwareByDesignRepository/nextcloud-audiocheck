@@ -132,7 +132,7 @@ OC.L10N.register(
 	"Auto-detect" : "自动检测",
 	"Automatic lists that stay in sync with your library." : "与您的媒体库保持同步的自动列表。",
 	"Automatically mark tracks as listened when you reach this percentage." : "播放到此百分比时自动标记为已听完。",
-	"Back to Nextcloud" : "返回 Nextcloud",
+	"Back to %s" : "返回 Nextcloud",
 	"Back to playlists" : "返回播放列表",
 	"Background playback controls" : "后台播放控制",
 	"Books and chapter folders (MP3, M4B, and more)." : "书籍和章节文件夹（MP3、M4B 等）。",
