@@ -132,7 +132,7 @@ OC.L10N.register(
 	"Auto-detect" : "Otomatik algıla",
 	"Automatic lists that stay in sync with your library." : "Kitaplığınızla eşitlenmiş kalan otomatik listeler.",
 	"Automatically mark tracks as listened when you reach this percentage." : "Bu yüzdeye ulaştığınızda parçaları otomatik olarak dinlendi işaretle.",
-	"Back to Nextcloud" : "Nextcloud'a dön",
+	"Back to %s" : "Nextcloud'a dön",
 	"Back to playlists" : "Çalma listelerine dön",
 	"Background playback controls" : "Arka plan oynatma denetimleri",
 	"Books and chapter folders (MP3, M4B, and more)." : "Kitaplar ve bölüm klasörleri (MP3, M4B ve daha fazlası).",

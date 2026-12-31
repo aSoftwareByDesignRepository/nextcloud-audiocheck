@@ -32,6 +32,7 @@ use OCA\AudioCheck\Support\NavGate;
 use OCA\AudioCheck\Service\AppIconService;
 use OCA\AudioCheck\Service\CoverService;
 use OCA\AudioCheck\Service\FileAccessService;
+use OCA\AudioCheck\Service\InstanceBrandService;
 use OCA\AudioCheck\Service\LibraryService;
 use OCA\AudioCheck\Service\MetadataService;
 use OCA\AudioCheck\Service\PlaybackStateService;
@@ -95,6 +96,9 @@ class Application extends App implements IBootstrap
 			);
 		});
 
+		$context->registerService(InstanceBrandService::class, function ($c): InstanceBrandService {
+			return new InstanceBrandService($c->query(\OCP\IConfig::class));
+		});
 		$context->registerService(AppAccessMiddleware::class, function ($c): AppAccessMiddleware {
 			return new AppAccessMiddleware(
 				$c->query(\OCP\IUserSession::class),
@@ -103,6 +107,7 @@ class Application extends App implements IBootstrap
 				$c->query(\OCP\IURLGenerator::class),
 				$c->query(IFactory::class),
 				$c->query(\Psr\Log\LoggerInterface::class),
+				$c->query(InstanceBrandService::class),
 			);
 		});
 		$context->registerMiddleware(AppAccessMiddleware::class);

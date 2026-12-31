@@ -7,6 +7,7 @@ namespace OCA\AudioCheck\Middleware;
 use OCA\AudioCheck\AppInfo\Application;
 use OCA\AudioCheck\Exception\AppAccessDeniedException;
 use OCA\AudioCheck\Service\AccessControlService;
+use OCA\AudioCheck\Service\InstanceBrandService;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\TemplateResponse;
@@ -26,7 +27,13 @@ class AppAccessMiddleware extends Middleware
 		private IURLGenerator $urlGenerator,
 		private IFactory $l10nFactory,
 		private LoggerInterface $logger,
+		private readonly ?InstanceBrandService $instanceBrand = null,
 	) {
+	}
+
+	private function brandName(): string
+	{
+		return $this->instanceBrand?->name() ?? InstanceBrandService::FALLBACK_NAME;
 	}
 
 	public function beforeController($controller, $methodName): void
@@ -82,6 +89,8 @@ class AppAccessMiddleware extends Middleware
 		$response = new TemplateResponse(Application::APP_ID, 'access-denied', [
 			'message' => $message,
 			'homeUrl' => $this->urlGenerator->linkToDefaultPageUrl(),
+			'homeLabel' => $l->t('Back to %s', [$this->brandName()]),
+			'instanceName' => $this->brandName(),
 		]);
 		$response->setStatus(Http::STATUS_FORBIDDEN);
 		$response->renderAs(TemplateResponse::RENDER_AS_USER);
